@@ -435,6 +435,13 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .L27 .cambiaDati,.L27 .cambiaDatiFondo{background:none;border:0;color:#f3d38a;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0;letter-spacing:inherit;text-transform:inherit}
 .L27 .cambiaDatiFondo{display:block;margin:18px auto 0;font-size:13px;opacity:.85}
 .L27 .cambiaDatiFondo[hidden]{display:none}
+.L27 .stOv{position:fixed;inset:0;z-index:90;background:rgba(3,5,14,.92);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.L27 .stBox{max-width:420px;width:100%;text-align:center}
+.L27 .stBox img{width:auto;max-width:100%;max-height:62vh;border-radius:14px;border:1.5px solid #f3d38a;box-shadow:0 0 40px rgba(243,211,138,.25);-webkit-touch-callout:default}
+.L27 .stTip{font-size:14px;line-height:1.5;margin:12px 4px}
+.L27 .stBt{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.L27 .stBt button,.L27 .stBt a{padding:12px 20px;border-radius:999px;border:0;font:500 14px Inter,sans-serif;cursor:pointer;text-decoration:none;background:linear-gradient(90deg,#b8923a,#fff1c4,#b8923a);color:#1a1408}
+.L27 .stBt .stX{background:none;border:1px solid #f3d38a;color:#f3d38a}
 /* meditazioni */
 .L27 .medi{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:34px}
 .L27 .md{position:relative;height:230px;border-radius:18px;overflow:hidden;border:1px solid rgba(201,168,76,.25)}
@@ -1030,7 +1037,8 @@ function toast(t){const d=document.createElement('div');d.className='toast';d.te
 const L27S={};
 function carica(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
 function righe(c,t,max){const w=t.split(' '),out=[];let l='';w.forEach(p=>{const n=l?l+' '+p:p;if(c.measureText(n).width>max&&l){out.push(l);l=p}else l=n});if(l)out.push(l);return out}
-async function storia(o){try{await document.fonts.load('90px "Instrument Serif"');await document.fonts.load('500 30px Inter')}catch(e){}
+const conTempo=(pr,ms)=>Promise.race([pr,new Promise(r=>setTimeout(r,ms))]);
+async function storia(o){toast('Sto preparando la tua immagine…');try{await conTempo(Promise.all([document.fonts.load('90px "Instrument Serif"'),document.fonts.load('500 30px Inter'),document.fonts.load('300 40px Inter')]),2500)}catch(e){}
  const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
  const bg=await carica('img/'+(o.bg||'notte.jpg')),av=await carica('img/elena.jpg');
  c.fillStyle='#050812';c.fillRect(0,0,W,H);
@@ -1044,9 +1052,17 @@ async function storia(o){try{await document.fonts.load('90px "Instrument Serif"'
  y+=30;c.fillStyle='#ece6d8';c.font='300 40px Inter, sans-serif';righe(c,o.testo||'',880).slice(0,9).forEach(l=>{c.fillText(l,W/2,y+40);y+=58});
  c.fillStyle='rgba(243,211,138,.95)';c.font='500 30px Inter, sans-serif';c.fillText('SCOPRI ANIMA MUNDI CON',W/2,H-250);
  c.font='84px "Instrument Serif", Georgia, serif';c.fillStyle='#fff1c4';c.fillText('@elena_ronzio',W/2,H-150);
- const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const f=new File([blob],'anima-lunae.png',{type:'image/png'});
- try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:'Il mio spazio su Anima Mundi di @elena_ronzio'});return}}catch(e){if(e&&e.name==='AbortError')return}
- const r=await salva('anima-lunae.png',blob);if(r==='ok')toast("Immagine salvata: caricala nelle tue storie e tagga @elena_ronzio")}
+ const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));mostraStoria(blob)}
+function mostraStoria(blob){const nome='anima-mundi-elena-ronzio.jpg',f=new File([blob],nome,{type:'image/jpeg'}),url=URL.createObjectURL(blob);
+ const ov=document.createElement('div');ov.className='stOv';
+ const puoi=!!(navigator.canShare&&navigator.canShare({files:[f]}));
+ ov.innerHTML='<div class="stBox"><img alt="La tua immagine da condividere"><p class="stTip">Tieni premuto sull\'immagine e scegli <b>Salva immagine</b>, oppure usa i pulsanti qui sotto. Poi caricala nelle tue storie e tagga <b>@elena_ronzio</b>.</p><div class="stBt">'+(puoi?'<button type="button" class="stSh">Condividi</button>':'')+'<a class="stDl" download="'+nome+'">Scarica</a><button type="button" class="stX">Chiudi</button></div></div>';
+ ov.querySelector('img').src=url;ov.querySelector('.stDl').href=url;
+ const chiudi=()=>{ov.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+ ov.querySelector('.stX').onclick=chiudi;ov.addEventListener('click',e=>{if(e.target===ov)chiudi()});
+ const sh=ov.querySelector('.stSh');if(sh)sh.onclick=async()=>{try{await navigator.share({files:[f]})}catch(e){if(!e||e.name!=='AbortError')toast('Usa "Scarica" o tieni premuto sull\'immagine per salvarla.')}};
+ ov.querySelector('.stDl').addEventListener('click',async e=>{if(window.claude&&typeof claude.use==='function'){e.preventDefault();const r=await salva(nome,blob);if(r==='ok')toast('Immagine salvata.')}});
+ document.querySelector('.L27').appendChild(ov)}
 window.L27storia=storia;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-share]');if(!b)return;const t=b.dataset.share,S=L27S;let o;
  if(t==='frase')o={kick:'La frase di oggi',titolo:S.frase,bg:'falce.jpg'};
