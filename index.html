@@ -442,6 +442,16 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .L27 .stBt{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .L27 .stBt button,.L27 .stBt a{padding:12px 20px;border-radius:999px;border:0;font:500 14px Inter,sans-serif;cursor:pointer;text-decoration:none;background:linear-gradient(90deg,#b8923a,#fff1c4,#b8923a);color:#1a1408}
 .L27 .stBt .stX{background:none;border:1px solid #f3d38a;color:#f3d38a}
+.L27 .medOpz{display:grid;gap:10px;margin:4px 0 16px;padding:14px;border:1px solid rgba(243,211,138,.35);border-radius:16px;background:rgba(5,8,18,.45)}
+.L27 .medRiga{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
+.L27 .medRiga>span{color:#f3d38a;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+.L27 .medTg,.L27 .medSf button{padding:8px 14px;border-radius:999px;border:1px solid #f3d38a;background:none;color:#f3d38a;font:500 13px Inter,sans-serif;cursor:pointer}
+.L27 .medTg[aria-pressed="true"],.L27 .medSf button.att{background:linear-gradient(90deg,#b8923a,#fff1c4,#b8923a);color:#1a1408;border-color:transparent}
+.L27 .medSf{display:flex;gap:6px;flex-wrap:wrap}
+.L27 #medVol{flex:1;min-width:140px;accent-color:#c9a84c}
+.L27 .muto,.muto{position:fixed;right:14px;bottom:calc(110px + env(safe-area-inset-bottom));z-index:80;width:52px;height:52px;border-radius:50%;border:1.5px solid #f3d38a;background:#0b1128;color:#f3d38a;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 0 22px rgba(243,211,138,.45)}
+.muto[hidden]{display:none}
+.muto.off{opacity:.75}
 /* meditazioni */
 .L27 .medi{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:34px}
 .L27 .md{position:relative;height:230px;border-radius:18px;overflow:hidden;border:1px solid rgba(201,168,76,.25)}
@@ -458,6 +468,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 <body>
 <div class="L27">
 <canvas id="cielo"></canvas>
+<button type="button" class="muto" id="muto" hidden aria-label="Togli il suono">🔊</button>
 <div class="installa" id="installa" hidden><img src="icons/icon-192.png" alt=""><div><b>Porta Anima Mundi sul tuo telefono</b><span id="instTesto">Aggiungila alla schermata Home: la ritrovi ogni giorno come un'app.</span></div><button type="button" id="instBtn">Installa</button><button type="button" class="chiudi" id="instNo" aria-label="Chiudi">×</button></div>
 
 
@@ -651,9 +662,14 @@ body{padding-bottom:env(safe-area-inset-bottom)}
     <button class="btn" type="button" id="respVai">Inizia</button>
    </div>
    <h3 class="sub3 rev">Meditazioni guidate</h3>
-   <div class="guida rev"><div class="gt">✦ Come si usa</div><ol><li><b>1</b><span>Scegli la meditazione e siediti in un posto tranquillo.</span></li><li><b>2</b><span>Tocca "Inizia": le frasi compariranno una alla volta, lentamente. Leggi la frase, chiudi gli occhi e resta con lei finché non arriva la successiva.</span></li><li><b>3</b><span>Alla fine resta qualche istante in silenzio prima di alzarti.</span></li></ol></div>
+   <div class="guida rev"><div class="gt">✦ Come si usa</div><ol><li><b>1</b><span>Scegli la meditazione e siediti in un posto tranquillo.</span></li><li><b>2</b><span>Tocca "Inizia": le frasi compariranno una alla volta, lentamente. Se attivi la voce, lei ti guida e tu puoi solo ascoltare. Se preferisci leggere, leggi ogni frase lentamente e resta con lei finché non arriva la successiva. Il sottofondo di pioggia o di campane tibetane ti aiuta a entrare nel silenzio.</span></li><li><b>3</b><span>Alla fine resta qualche istante in silenzio prima di alzarti.</span></li></ol></div>
    <div class="respBox rev">
     <div class="tecniche" id="medScelta"></div>
+    <div class="medOpz">
+     <div class="medRiga"><span>Voce guida</span><button type="button" class="medTg" id="medVoce" aria-pressed="true">Attiva</button></div>
+     <div class="medRiga"><span>Sottofondo</span><div class="medSf" id="medSf"><button type="button" data-sf="">Nessuno</button><button type="button" data-sf="pioggia">Pioggia</button><button type="button" data-sf="campane" class="att">Campane tibetane</button></div></div>
+     <div class="medRiga"><span>Volume</span><input type="range" id="medVol" min="0" max="100" value="55" aria-label="Volume del sottofondo"></div>
+    </div>
     <div class="medTesto" id="medTesto">Scegli una meditazione e tocca "Inizia".</div>
     <div class="barra"><i id="medBarra"></i></div>
     <label class="lab" for="medNota" style="text-align:left">Le mie note su questa meditazione</label>
@@ -671,7 +687,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
    <div class="guida rev"><div class="gt">✦ Come si usa</div><ol><li><b>1</b><span>Tocca la porta di cui hai bisogno adesso: Calma, Sonno o Ansia.</span></li><li><b>2</b><span>Leggi la pratica e falla con calma. Se vuoi, tocca "Apri il respiro guidato": la pagina ti porta al respiro giusto già impostato.</span></li><li><b>3</b><span>Sotto trovi il cristallo che nella tradizione accompagna quel momento, con il link per vederlo nel mio shop.</span></li></ol></div>
    <div class="porte rev" id="porte"></div>
    <div class="pratica" id="porta"></div>
-   <div class="corso rev"><div class="kick">Per allenare la calma ogni giorno</div><h3>I percorsi di Mindfulness</h3><p>La calma è un muscolo che si allena. Nei percorsi di Mindfulness dell'Accademia impari pratiche semplici e concrete per ritrovare presenza e centratura nella vita di tutti i giorni.</p><a class="btn" href="https://piumarosa.com/pages/academia-olistica-dellanima" target="_blank" rel="noopener">Scopri i percorsi di Mindfulness</a><a class="btn2 mail" href="mailto:info@elenaronzio.it?subject=Informazioni%20sui%20corsi">✉ Chiedi informazioni: info@elenaronzio.it</a></div>
+   <div class="corso rev"><div class="kick">Per allenare la calma ogni giorno</div><h3>I percorsi di Mindfulness</h3><p>La calma è un muscolo che si allena. Nei percorsi di Mindfulness dell'Accademia impari pratiche semplici e concrete per ritrovare presenza e centratura nella vita di tutti i giorni.</p><a class="btn" href="https://piumarosa.com/collections/trattamenti-e-servizi" target="_blank" rel="noopener">Scopri i percorsi di Mindfulness</a><a class="btn2 mail" href="mailto:info@elenaronzio.it?subject=Informazioni%20sui%20corsi">✉ Chiedi informazioni: info@elenaronzio.it</a></div>
    <h3 class="sub3 rev">Altri stati d'animo</h3>
    <div class="guida rev"><div class="gt">✦ Come funziona</div><ol><li><b>1</b><span>Tocca il riquadro che descrive meglio come ti senti adesso.</span></li><li><b>2</b><span>Sotto si apre una pratica breve, di pochi minuti.</span></li><li><b>3</b><span>Leggila tutta una volta, poi falla con calma. Se scegli "In ansia" segui il cerchio: inspira quando si allarga ed espira quando si stringe.</span></li></ol><p class="gn">Puoi tornare qui tutte le volte che ne hai bisogno, anche più volte al giorno.</p></div>
    <div class="stati rev" id="stati"></div>
@@ -1176,16 +1192,41 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-share="cha
 
 
 // ===== MEDITAZIONI GUIDATE =====
-const MEDS=[["La luce della luna",["Chiudi gli occhi e lascia che il respiro rallenti da solo.","Immagina di trovarti all'aperto, in una notte limpida.","Sopra di te la luna è piena e la sua luce argentata ti raggiunge.","La luce si posa sulla tua testa, sulle spalle, sul cuore.","Ovunque arrivi, il corpo si ammorbidisce e lascia andare la tensione.","Ora la luce è dentro di te e illumina ogni angolo che era rimasto al buio.","Resta in questa luce. Non devi fare niente: solo esserci.","Ringrazia la luna e, quando vuoi, torna lentamente nella stanza."]],
-["Le radici degli antenati",["Siediti con i piedi ben appoggiati a terra e chiudi gli occhi.","Senti il contatto dei piedi con il pavimento e lascia che il peso scenda.","Dietro di te immagina i tuoi genitori, uno a destra e uno a sinistra.","Dietro di loro ci sono i tuoi nonni, e poi i loro genitori, una lunga fila di persone.","Ognuna di loro ha attraversato inverni, paure e gioie perché tu potessi essere qui.","Senti la loro presenza alle tue spalle, come una forza che ti sostiene.","Dentro di te di' semplicemente: grazie per la vita.","Fai un respiro profondo e porta con te questa forza mentre riapri gli occhi."]],
-["Il giardino del cuore",["Porta le mani sul cuore e chiudi gli occhi.","Respira come se l'aria entrasse ed uscisse proprio dal centro del petto.","Immagina un giardino nascosto dentro il tuo cuore.","Osserva com'è oggi: ci sono fiori, erba alta, rami secchi?","Senza giudicare, scegli una piccola cosa da curare: un fiore da annaffiare, un ramo da togliere.","Fallo con dolcezza, come faresti per una persona che ami.","Senti il profumo che si alza dal tuo giardino.","Ringrazia il tuo cuore per tutto quello che porta ogni giorno e torna qui."]]];
+const MEDS=[["La luce della luna",["Abbassa le spalle, ammorbidisci lo sguardo e lascia che il respiro rallenti da solo.","Immagina di trovarti all'aperto, in una notte limpida.","Sopra di te la luna è piena e la sua luce argentata ti raggiunge.","La luce si posa sulla tua testa, sulle spalle, sul cuore.","Ovunque arrivi, il corpo si ammorbidisce e lascia andare la tensione.","Ora la luce è dentro di te e illumina ogni angolo che era rimasto al buio.","Resta in questa luce. Non devi fare niente: solo esserci.","Ringrazia la luna e, quando vuoi, torna lentamente nella stanza."]],
+["Le radici degli antenati",["Siediti con i piedi ben appoggiati a terra e lascia che lo sguardo si faccia morbido.","Senti il contatto dei piedi con il pavimento e lascia che il peso scenda.","Dietro di te immagina i tuoi genitori, uno a destra e uno a sinistra.","Dietro di loro ci sono i tuoi nonni, e poi i loro genitori, una lunga fila di persone.","Ognuna di loro ha attraversato inverni, paure e gioie perché tu potessi essere qui.","Senti la loro presenza alle tue spalle, come una forza che ti sostiene.","Dentro di te di' semplicemente: grazie per la vita.","Fai un respiro profondo e porta con te questa forza in tutto quello che farai oggi."]],
+["Il giardino del cuore",["Porta una mano sul cuore e lascia che il respiro si calmi.","Respira come se l'aria entrasse ed uscisse proprio dal centro del petto.","Immagina un giardino nascosto dentro il tuo cuore.","Osserva com'è oggi: ci sono fiori, erba alta, rami secchi?","Senza giudicare, scegli una piccola cosa da curare: un fiore da annaffiare, un ramo da togliere.","Fallo con dolcezza, come faresti per una persona che ami.","Senti il profumo che si alza dal tuo giardino.","Ringrazia il tuo cuore per tutto quello che porta ogni giorno e torna qui."]]];
 let medSel=0,medT=null;
 function meditazioni(){const M=document.getElementById('medScelta');M.innerHTML='';MEDS.forEach((m,i)=>{const b=document.createElement('button');b.type='button';b.textContent=m[0];if(i===medSel)b.classList.add('att');b.onclick=()=>{if(medT)medStop();medSel=i;M.querySelectorAll('button').forEach(x=>x.classList.toggle('att',x===b))};M.appendChild(b)});
- document.getElementById('medVai').onclick=()=>medT?medStop():medGo()}
-function medStop(){clearTimeout(medT);medT=null;document.getElementById('medVai').textContent='Inizia';document.getElementById('medBarra').style.width='0'}
+ document.getElementById('medVai').onclick=()=>medT?medStop():medGo();
+ const vb=document.getElementById('medVoce');if(!('speechSynthesis' in window)){vb.textContent='Non disponibile';vb.disabled=true;medVoceOn=false}
+ vb.onclick=()=>{medVoceOn=!medVoceOn;vb.textContent=medVoceOn?'Attiva':'Spenta';vb.setAttribute('aria-pressed',medVoceOn);if(!medVoceOn)try{speechSynthesis.cancel()}catch(e){}};
+ document.querySelectorAll('#medSf button').forEach(b=>b.onclick=()=>{medSfSel=b.dataset.sf;document.querySelectorAll('#medSf button').forEach(x=>x.classList.toggle('att',x===b));if(medT)Suoni.start(medSfSel,medVolume())});
+ document.getElementById('medVol').oninput=()=>Suoni.vol(medVolume())}
+function medStop(){clearTimeout(medT);medT=null;document.getElementById('medVai').textContent='Inizia';document.getElementById('medBarra').style.width='0';try{speechSynthesis.cancel()}catch(e){}Suoni.stop();document.getElementById('muto').hidden=true}
+// --- voce e suoni generati sul telefono (nessun file, nessun costo) ---
+let medVoceOn=true,medSfSel='campane',vocIt=null;
+function scegliVoce(){try{const v=speechSynthesis.getVoices().filter(x=>/^it/i.test(x.lang));const pref=['Federica','Alice','Elsa','Google italiano','Paola','Isabella','Natural','Online'];vocIt=v.sort((a,b)=>{const pa=pref.findIndex(p=>a.name.includes(p)),pb=pref.findIndex(p=>b.name.includes(p));return (pa<0?99:pa)-(pb<0?99:pb)})[0]||null}catch(e){}}
+try{scegliVoce();speechSynthesis.onvoiceschanged=scegliVoce}catch(e){}
+function parla(t){if(medMuto||!medVoceOn||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='it-IT';if(vocIt)u.voice=vocIt;u.rate=.82;u.pitch=.95;u.volume=1;speechSynthesis.speak(u)}catch(e){}}
+const Suoni=(function(){let ac=null,master=null,nodi=[],tim=null;
+ function ctx(){if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ac=new A();master=ac.createGain();master.connect(ac.destination)}if(ac.state==='suspended')ac.resume();return ac}
+ function vol(v){if(master)master.gain.setTargetAtTime(v,ac.currentTime,.2)}
+ function rumore(){const n=ac.sampleRate*4,b=ac.createBuffer(2,n,ac.sampleRate);for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);let l=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;l=(l+.04*w)/1.04;d[i]=l*3.2+w*.05}}const s=ac.createBufferSource();s.buffer=b;s.loop=true;return s}
+ function pioggia(){const s=rumore(),lp=ac.createBiquadFilter(),hp=ac.createBiquadFilter(),g=ac.createGain();lp.type='lowpass';lp.frequency.value=2600;hp.type='highpass';hp.frequency.value=180;g.gain.value=.55;s.connect(hp);hp.connect(lp);lp.connect(g);g.connect(master);s.start();nodi.push(s);
+  const s2=rumore(),bp=ac.createBiquadFilter(),g2=ac.createGain();bp.type='bandpass';bp.frequency.value=5200;bp.Q.value=.7;g2.gain.value=.12;s2.connect(bp);bp.connect(g2);g2.connect(master);s2.start(.3);nodi.push(s2)}
+ function colpo(){const t=ac.currentTime,f0=[174,196,220,233][Math.floor(Math.random()*4)];
+  [[1,1],[2.71,.45],[5.18,.22],[8.4,.1]].forEach(([r,a])=>{[0,1.6].forEach(det=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f0*r+det*r;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a*.22,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+14/r**.35);o.connect(g);g.connect(master);o.start(t);o.stop(t+15)})})}
+ function campane(){colpo();tim=setInterval(colpo,16000)}
+ return{start(tipo,v){this.stop();if(!tipo)return;if(!ctx())return;vol(v);tipo==='pioggia'?pioggia():campane()},
+  stop(){clearInterval(tim);tim=null;nodi.forEach(n=>{try{n.stop()}catch(e){}});nodi=[]},vol(v){if(ac)vol(v)}}})();
+let medMuto=false;
+function medVolume(){return medMuto?0:(+document.getElementById('medVol').value/100)*.9}
+function aggMuto(){const m=document.getElementById('muto');m.textContent=medMuto?'🔇':'🔊';m.setAttribute('aria-label',medMuto?'Riattiva il suono':'Togli il suono');m.classList.toggle('off',medMuto)}
+document.getElementById('muto').onclick=()=>{medMuto=!medMuto;aggMuto();Suoni.vol(medVolume());if(medMuto)try{speechSynthesis.cancel()}catch(e){}};
 function medGo(){const fr=MEDS[medSel][1],T=document.getElementById('medTesto'),B=document.getElementById('medBarra');let k=0;document.getElementById('medVai').textContent='Ferma';
- (function step(){if(k>=fr.length){T.textContent='Resta qualche istante in silenzio. Quando vuoi, torna.';medStop();B.style.width='100%';return}
-  T.classList.add('via');setTimeout(()=>{T.textContent=fr[k];T.classList.remove('via');B.style.width=((k+1)/fr.length*100)+'%';k++;medT=setTimeout(step,28000)},1200)})()}
+ Suoni.start(medSfSel,medVolume());if(medVoceOn)parla(' ');document.getElementById('muto').hidden=false;aggMuto();
+ (function step(){if(k>=fr.length){const fine='Resta qualche istante in silenzio. Quando vuoi, torna.';T.textContent=fine;parla(fine);clearTimeout(medT);medT=null;document.getElementById('medVai').textContent='Inizia';B.style.width='100%';setTimeout(()=>{if(!medT){Suoni.stop();document.getElementById('muto').hidden=true}},12000);return}
+  T.classList.add('via');setTimeout(()=>{T.textContent=fr[k];parla(fr[k]);T.classList.remove('via');B.style.width=((k+1)/fr.length*100)+'%';k++;medT=setTimeout(step,28000)},1200)})()}
 
 // ===== IMPRONTA DI NASCITA =====
 const CHIAVI=["","iniziativa, talento e capacità di creare dal nulla","intuizione, saggezza silenziosa e profondità","creatività, bellezza e forza che fa germogliare","struttura, protezione e concretezza","insegnamento, guida e fiducia","scelta, relazione e cuore","movimento, volontà e conquista","equilibrio, verità e responsabilità","ricerca interiore, prudenza e saggezza","cambiamento, cicli e capacità di adattarsi","coraggio, dolcezza ferma e passione","pazienza, nuove prospettive e dono di sé","trasformazione, rinnovamento e coraggio di chiudere","armonia, guarigione e misura","magnetismo, passione e potere personale","liberazione, verità e rottura degli schemi","speranza, ispirazione e generosità","sensibilità, immaginazione e mondo dei sogni","gioia, calore e luce che si fa vedere","rinascita, vocazione e chiamata interiore","compimento, realizzazione e apertura al mondo","libertà, spontaneità e fiducia nel viaggio"];
