@@ -493,14 +493,24 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .L27 .hcard b{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:24px;line-height:1.05;color:#fff1c4}
 .L27 .hcard i{font-style:normal;font-size:12.5px;line-height:1.35;margin-top:4px;opacity:.92}
 .L27 .hcard em{font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#f3d38a;margin-top:8px}
+.L27 .hcard[data-st=oggi]{grid-column:1/-1;min-height:210px}
 .L27 .hcard.rev{transition-delay:calc(var(--i)*.08s)}
 .L27 .stTop{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:12px;padding:12px 130px 12px 14px;background:rgba(5,8,18,.88);backdrop-filter:blur(8px);border-bottom:1px solid rgba(243,211,138,.35)}
 .L27 .stTop .stBack{color:#f3d38a;text-decoration:none;font:500 14px Inter,sans-serif;padding:6px 12px;border:1px solid #f3d38a;border-radius:999px;white-space:nowrap}
 .L27 .stTop span{font-family:'Instrument Serif',Georgia,serif;font-size:22px;color:#fff1c4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .L27 .stanza .blocco{padding-top:60px}
 .L27 .stFine{text-align:center;padding:30px 20px 130px}
+.L27 .rapidi a{width:auto!important;height:auto!important;flex-direction:row!important;gap:6px;padding:9px 13px;border-radius:999px!important;animation:lampeggia 1.8s ease-in-out infinite}
+.L27 .rapidi a:nth-child(2){animation-delay:.9s}
+.L27 .rapidi span{font-size:11px!important;margin-top:0!important;letter-spacing:.1em}
+@keyframes lampeggia{0%,100%{box-shadow:0 0 6px rgba(243,211,138,.35);background:rgba(11,17,40,.92);color:#f3d38a}50%{box-shadow:0 0 26px rgba(243,211,138,.95);background:#f3d38a;color:#1a1408}}
+.L27 .rapidi a:nth-child(n) svg{transition:stroke .3s}
+@keyframes lampSvg{50%{stroke:#1a1408}}
+.L27 .rapidi a svg{animation:lampSvg 1.8s ease-in-out infinite}
+.L27 .rapidi a:nth-child(2) svg{animation-delay:.9s}
+.L27 .stTop{padding-right:14px!important;min-height:58px}
 .L27 .nav7{overflow:visible!important;justify-content:space-between!important}
-.L27 .navw .nav7 a{flex:1 1 0;min-width:0;font-size:9px;padding:8px 0;letter-spacing:0}
+.L27 .navw .nav7 a{flex:1 1 0;min-width:0;font-size:8.3px;padding:8px 0;letter-spacing:0}
 .L27 .navw .nav7 a span{font-size:18px}
 /* meditazioni */
 .L27 .medi{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:34px}
@@ -518,7 +528,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 <body>
 <div class="L27">
 <canvas id="cielo"></canvas>
-<div class="rapidi" id="rapidi" hidden><a href="https://piumarosa.com/pages/academia-olistica-dellanima" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2 9l10 5 10-5-10-5z"/><path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5"/><path d="M22 9v6"/></svg><span>Corsi</span></a><a href="https://piumarosa.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Shop</span></a></div>
+<div class="rapidi" id="rapidi" hidden><a href="https://piumarosa.com/pages/academia-olistica-dellanima" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2 9l10 5 10-5-10-5z"/><path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5"/><path d="M22 9v6"/></svg><span>Accademia</span></a><a href="https://piumarosa.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Shop</span></a></div>
 <div class="installa" id="installa" hidden><img src="../icons/icon-192.png" alt=""><div><b>Porta Anima Mundi sul tuo telefono</b><span id="instTesto">Aggiungila alla schermata Home: la ritrovi ogni giorno come un'app.</span></div><button type="button" id="instBtn">Installa</button><button type="button" class="chiudi" id="instNo" aria-label="Chiudi">×</button></div>
 
 
@@ -592,6 +602,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
  <div class="navw"><nav class="nav nav7" id="nav">
   <a href="#home" data-st="home" class="att"><span>⌂</span>Home</a>
   <a href="#oggi" data-st="oggi"><span>☾</span>Lune</a>
+  <a href="#chakra" data-st="chakra"><span>❂</span>Chakra</a>
   <a href="#cielo" data-st="cielo"><span>✧</span>Cielo</a>
   <a href="#ruota" data-st="ruota"><span>☸</span>Ruota</a>
   <a href="#radici" data-st="radici"><span>❦</span>Radici</a>
@@ -607,9 +618,50 @@ body{padding-bottom:env(safe-area-inset-bottom)}
    <div class="hLuna rev"><canvas id="hLuna" width="460" height="460"></canvas></div>
    <div class="hFase rev" id="hFase"></div>
    <div class="hArc rev" id="hArc"></div>
-   <div class="hgrid"><a class="hcard rev" href="#oggi" data-st="oggi" style="--i:0"><div class="hbg" style="background-image:url(../img/falce.jpg)"></div><span class="hsim">☾</span><b>Cicli lunari e messaggio del giorno</b><i id="t-oggi">La luna, il messaggio, il chakra e la carta</i><em>Entra ›</em></a><a class="hcard rev" href="#cielo" data-st="cielo" style="--i:1"><div class="hbg" style="background-image:url(../img/sfera.jpg)"></div><span class="hsim">✧</span><b>Il mio cielo</b><i id="t-cielo">Impronta di nascita e lune di potere</i><em>Entra ›</em></a><a class="hcard rev" href="#ruota" data-st="ruota" style="--i:2"><div class="hbg" style="background-image:url(../img/albero.jpg)"></div><span class="hsim">☸</span><b>La ruota</b><i id="t-ruota">Gli otto passaggi dell'anno</i><em>Entra ›</em></a><a class="hcard rev" href="#radici" data-st="radici" style="--i:3"><div class="hbg" style="background-image:url(../img/bosco.jpg)"></div><span class="hsim">❦</span><b>Radici</b><i id="t-radici">Candele e albero genealogico</i><em>Entra ›</em></a><a class="hcard rev" href="#benessere" data-st="benessere" style="--i:4"><div class="hbg" style="background-image:url(../img/monte.jpg)"></div><span class="hsim">❋</span><b>Benessere</b><i id="t-benessere">Ciclo, respiro e calma</i><em>Entra ›</em></a><a class="hcard rev" href="#diario" data-st="diario" style="--i:5"><div class="hbg" style="background-image:url(../img/notte.jpg)"></div><span class="hsim">✎</span><b>Diario</b><i id="t-diario">Le tue pagine e le intenzioni</i><em>Entra ›</em></a></div>
+   <div class="hgrid"><a class="hcard rev" href="#oggi" data-st="oggi" style="--i:0"><div class="hbg" style="background-image:url(../img/falce.jpg)"></div><span class="hsim">☾</span><b>Cicli lunari e messaggio del giorno</b><i id="t-oggi">La luna, il messaggio e la carta del giorno</i><em>Entra ›</em></a><a class="hcard rev" href="#chakra" data-st="chakra" style="--i:1"><div class="hbg" style="background-image:url(../img/piena.jpg)"></div><span class="hsim">❂</span><b>Chakra e cristalli</b><i id="t-chakra">Il rituale del giorno con il suo cristallo</i><em>Entra ›</em></a><a class="hcard rev" href="#cielo" data-st="cielo" style="--i:2"><div class="hbg" style="background-image:url(../img/sfera.jpg)"></div><span class="hsim">✧</span><b>Il mio cielo</b><i id="t-cielo">Impronta di nascita e lune di potere</i><em>Entra ›</em></a><a class="hcard rev" href="#ruota" data-st="ruota" style="--i:3"><div class="hbg" style="background-image:url(../img/albero.jpg)"></div><span class="hsim">☸</span><b>La ruota</b><i id="t-ruota">Gli otto passaggi dell'anno</i><em>Entra ›</em></a><a class="hcard rev" href="#radici" data-st="radici" style="--i:4"><div class="hbg" style="background-image:url(../img/bosco.jpg)"></div><span class="hsim">❦</span><b>Radici</b><i id="t-radici">Candele e albero genealogico</i><em>Entra ›</em></a><a class="hcard rev" href="#benessere" data-st="benessere" style="--i:5"><div class="hbg" style="background-image:url(../img/monte.jpg)"></div><span class="hsim">❋</span><b>Benessere</b><i id="t-benessere">Ciclo, respiro e calma</i><em>Entra ›</em></a><a class="hcard rev" href="#diario" data-st="diario" style="--i:6"><div class="hbg" style="background-image:url(../img/notte.jpg)"></div><span class="hsim">✎</span><b>Diario</b><i id="t-diario">Le tue pagine e le intenzioni</i><em>Entra ›</em></a></div>
   </div>
  </section>
+ <section class="foto"><div class="bg" style="background-image:url(../img/falce.jpg)"></div>
+ <div class="wrap">
+  <div class="ava sez rev"><img src="../img/elena.jpg" alt="Elena Ronzio"></div>
+  <h2 class="big rev">Il mio <em class="oro">dono</em> per te</h2>
+  <div class="manifesto rev">
+   <p>Gli antichi la chiamavano <b>Anima Mundi</b>, l'anima del mondo: un'unica forza viva che attraversa il cielo, la terra, gli esseri umani e tutto ciò che esiste e che lega ogni cosa a ogni altra. Per questo la luna muove le maree e le nostre emozioni, le stagioni cambiano il nostro corpo e la storia dei nostri antenati continua a vivere in noi.</p>
+   <p>Ho creato questo spazio per accompagnarti nei tuoi momenti, ogni giorno e in modo <b>completamente gratuito</b>. Lo faccio con gli strumenti che uso da sempre: i simboli, gli archetipi e la forza degli atti simbolici.</p>
+   <p>Alla base c'è proprio questa idea: <b>tutto è connesso</b>. Siamo parte di un sistema più grande, fatto della nostra famiglia, di chi è venuto prima di noi e del cosmo che ci circonda. La luna, le stagioni e la storia della nostra famiglia influiscono sulla nostra vita molto più di quanto immaginiamo. Imparare a leggerle è uno strumento potentissimo per conoscere se stessi.</p>
+   <p>Qui non trovi un corso: trovi uno spazio da aprire quando ne hai bisogno, dove ogni luna, ogni carta e ogni messaggio vengono calcolati con gli arcani maggiori partendo dalla <b>tua data di nascita</b>.</p>
+   <p class="firmaT">Con amore, Elena</p>
+  </div>
+  <div class="passi">
+   <div class="ps rev"><div class="n">1</div><div><h3>Apri il tuo cielo</h3><p>Scrivi il tuo nome e la tua data di nascita completa. Il calcolo avviene in un istante.</p></div></div>
+   <div class="ps rev"><div class="n">2</div><div><h3>Segna le tue lune di potere</h3><p>Sono le notti del 2027 in cui il cielo parla la tua stessa lingua. Riportale sul calendario: in quelle notti intenzioni e rituali hanno per te più forza.</p></div></div>
+   <div class="ps rev"><div class="n">3</div><div><h3>Onora la tua linea</h3><p>Accendi il cerchio dei tuoi antenati e ricevi ogni settimana un gesto simbolico per la tua famiglia.</p></div></div>
+   <div class="ps rev"><div class="n">4</div><div><h3>Torna ogni giorno</h3><p>Salva la pagina tra i preferiti. Ogni giorno trovi la luna di oggi, l'arcano che governa la giornata, la tua carta e la pratica giusta per come ti senti.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="foto"><div class="bg" style="background-image:url(../img/notte.jpg)"></div>
+ <div class="wrap">
+  <div class="ava sez rev"><img src="../img/elena.jpg" alt="Elena Ronzio"></div>
+  <h2 class="big rev">Cosa trovi <em class="oro">dentro</em></h2>
+  <p class="lead rev">Tutto quello che ti serve per vivere il 2027 seguendo la luna, in un unico posto.</p>
+  <div class="vetrina">
+   <div class="fz rev"><div class="im" style="background-image:url(../img/piena.jpg)"></div><div class="tx"><div class="n">01</div><h3>Le tue lune di potere</h3><p>Le notti del 2027 in cui il cielo parla la tua lingua, calcolate con gli arcani.</p></div></div>
+   <div class="fz rev"><div class="im" style="background-image:url(../img/falce.jpg)"></div><div class="tx"><div class="n">02</div><h3>Il cielo di oggi</h3><p>La luna in tempo reale, l'arcano del giorno, il calendario e le otto fasi della luna.</p></div></div>
+   <div class="fz rev"><div class="im" style="background-image:url(../img/sentiero.jpg)"></div><div class="tx"><div class="n">03</div><h3>Il filo dei tuoi antenati</h3><p>Il cerchio della tua linea, un gesto simbolico ogni settimana e le date della tua famiglia.</p></div></div>
+   <div class="fz rev"><div class="im" style="background-image:url(../img/bosco.jpg)"></div><div class="tx"><div class="n">04</div><h3>Il tuo ciclo e la luna</h3><p>La stagione interiore che stai vivendo e la luna del tuo ciclo: bianca, rossa, rosa o viola.</p></div></div>
+   <div class="fz rev"><div class="im" style="background-image:url(../img/albero.jpg)"></div><div class="tx"><div class="n">05</div><h3>La ruota dell'anno</h3><p>Gli otto passaggi sacri del 2027, dove ti trovi adesso e come celebrarli.</p></div></div>
+   <div class="fz rev"><div class="im" style="background-image:url(../img/sfera.jpg)"></div><div class="tx"><div class="n">06</div><h3>Tocca la luna</h3><p>Tienila premuta per tre secondi e ricevi la carta che il cielo ha scelto per te.</p></div></div>
+   <div class="fz rev"><div class="im" style="background-image:url(../img/notte.jpg)"></div><div class="tx"><div class="n">07</div><h3>I rituali dei chakra</h3><p>Ogni giorno un centro energetico, un cristallo e un piccolo rituale di cinque minuti.</p></div></div>
+   <div class="fz rev"><div class="im" style="background-image:url(../img/monte.jpg)"></div><div class="tx"><div class="n">08</div><h3>Meditazione e breathwork</h3><p>Meditazioni guidate e respiri per calmarti, concentrarti o addormentarti.</p></div></div>
+   <div class="fz rev"><div class="im" style="background-image:url(../img/rami.jpg)"></div><div class="tx"><div class="n">09</div><h3>Calma, sonno e ansia</h3><p>Pratiche semplici e i cristalli che le accompagnano, per i momenti più difficili.</p></div></div>
+   <div class="fz rev"><div class="im" style="background-image:url(../img/albero.jpg)"></div><div class="tx"><div class="n">10</div><h3>Il diario lunare</h3><p>Scrivi come ti senti e scopri in quali lune sei più forte.</p></div></div>
+  </div>
+ </div>
+</section>
+
+
  <section class="foto"><div class="bg" style="background-image:url(../img/notte.jpg)"></div>
   <div class="wrap">
    <div class="bio rev">
@@ -623,7 +675,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
   </div>
  </section>
 </div>
-<div class="stanza vista" data-st="oggi" hidden><div class="stTop"><a href="#home" data-st="home" class="stBack">← Home</a><span>Cicli lunari</span></div><section class="foto blocco" style="--t:#0a1838" id="s-oggi"><div class="bg" style="background-image:url(../img/falce.jpg)"></div>
+<div class="stanza vista" data-st="oggi" hidden><div class="stTop"><a href="#home" data-st="home" class="stBack">← Home</a></div><section class="foto blocco" style="--t:#0a1838" id="s-oggi"><div class="bg" style="background-image:url(../img/falce.jpg)"></div>
   <div class="wrap">
    <div class="ava sez rev"><img src="../img/elena.jpg" alt="Elena Ronzio"></div>
    <div class="kick rev" id="ciao"></div>
@@ -644,16 +696,6 @@ body{padding-bottom:env(safe-area-inset-bottom)}
    <div class="guida rev"><div class="gt">✦ Come si usa</div><ol><li><b>1</b><span>Cerca la scheda d'oro che lampeggia: è la fase di questi giorni.</span></li><li><b>2</b><span>Leggi cosa porta e cosa fare: sono indicazioni semplici da seguire fino alla fase successiva.</span></li><li><b>3</b><span>Quando la luna cambia fase torna qui e leggi la scheda nuova.</span></li></ol></div>
    <div class="fasi" id="fasi"></div>
   </div>
- </section><section class="foto blocco" style="--t:#1a0f2e" id="s-chakra"><div class="bg" style="background-image:url(../img/notte.jpg)"></div>
-  <div class="wrap">
-   <div class="ava sez rev"><img src="../img/elena.jpg" alt="Elena Ronzio"></div>
-   <h2 class="big rev">I rituali dei <em class="oro">chakra</em></h2>
-   <p class="lead rev">I chakra sono i sette centri di energia che, nella tradizione indiana, attraversano il corpo dalla base della colonna fino alla sommità del capo. Ogni giorno della settimana è dedicato a uno di loro, con un cristallo e un piccolo rituale di cinque minuti.</p>
-   <div class="guida rev"><div class="gt">✦ Come si usa</div><ol><li><b>1</b><span>In alto trovi il chakra di oggi, con il suo colore e il tema della giornata.</span></li><li><b>2</b><span>Prendi il cristallo indicato, se lo hai, e segui i tre passi del rituale. Bastano cinque minuti, al mattino o la sera.</span></li><li><b>3</b><span>Ripeti l'affermazione ad alta voce, anche più volte durante il giorno.</span></li><li><b>4</b><span>Più in basso trovi tutti e sette i chakra: tocca quello che senti di dover riequilibrare per aprirne il rituale.</span></li></ol><p class="gn">Se non hai il cristallo puoi fare il rituale lo stesso, tenendo una mano appoggiata sul punto del corpo indicato.</p></div>
-   <div id="chakraOggi"></div>
-   <button class="share rev" type="button" data-share="chakra"><span>✦</span> Condividi il tuo chakra di oggi e tagga <b>@elena_ronzio</b></button>
-   <div class="chakraLista rev" id="chakraLista"></div>
-  </div>
  </section><section class="foto blocco" style="--t:#10173c" id="s-carta"><div class="bg" style="background-image:url(../img/sfera.jpg)"></div>
   <div class="wrap">
    <div class="ava sez rev"><img src="../img/elena.jpg" alt="Elena Ronzio"></div>
@@ -665,6 +707,17 @@ body{padding-bottom:env(safe-area-inset-bottom)}
    <div class="estratta" id="estratta"></div>
    <div class="orPromo rev"><img src="../img/oracolo2.jpg" alt="Oracolo Sciamanico dell'Anima"><div><b>Vuoi andare più in profondità?</b><p>Estrai la tua carta anche dal mio Oracolo Sciamanico dell'Anima: 48 carte e un manuale per ascoltare la tua anima ogni giorno.</p><a href="https://piumarosa.com/products/oracolo-sciamanic-dellanima" target="_blank" rel="noopener">Scopri l'Oracolo su piumarosa.com</a></div></div>
    <div id="shareCarta" style="display:none"><button class="share rev" type="button" data-share="carta"><span>✦</span> Condividi la tua carta di oggi e tagga <b>@elena_ronzio</b></button></div>
+  </div>
+ </section><div class="stFine"><a href="#home" data-st="home" class="btn">← Torna alla home</a></div></div>
+<div class="stanza vista" data-st="chakra" hidden><div class="stTop"><a href="#home" data-st="home" class="stBack">← Home</a></div><section class="foto blocco" style="--t:#1a0f2e" id="s-chakra"><div class="bg" style="background-image:url(../img/notte.jpg)"></div>
+  <div class="wrap">
+   <div class="ava sez rev"><img src="../img/elena.jpg" alt="Elena Ronzio"></div>
+   <h2 class="big rev">I rituali dei <em class="oro">chakra</em></h2>
+   <p class="lead rev">I chakra sono i sette centri di energia che, nella tradizione indiana, attraversano il corpo dalla base della colonna fino alla sommità del capo. Ogni giorno della settimana è dedicato a uno di loro, con un cristallo e un piccolo rituale di cinque minuti.</p>
+   <div class="guida rev"><div class="gt">✦ Come si usa</div><ol><li><b>1</b><span>In alto trovi il chakra di oggi, con il suo colore e il tema della giornata.</span></li><li><b>2</b><span>Prendi il cristallo indicato, se lo hai, e segui i tre passi del rituale. Bastano cinque minuti, al mattino o la sera.</span></li><li><b>3</b><span>Ripeti l'affermazione ad alta voce, anche più volte durante il giorno.</span></li><li><b>4</b><span>Più in basso trovi tutti e sette i chakra: tocca quello che senti di dover riequilibrare per aprirne il rituale.</span></li></ol><p class="gn">Se non hai il cristallo puoi fare il rituale lo stesso, tenendo una mano appoggiata sul punto del corpo indicato.</p></div>
+   <div id="chakraOggi"></div>
+   <button class="share rev" type="button" data-share="chakra"><span>✦</span> Condividi il tuo chakra di oggi e tagga <b>@elena_ronzio</b></button>
+   <div class="chakraLista rev" id="chakraLista"></div>
   </div>
  </section><section class="foto blocco" style="--t:#2a1420" id="s-kit"><div class="bg" style="background-image:url(../img/piena.jpg)"></div>
   <div class="wrap">
@@ -681,7 +734,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
    </div>
   </div>
  </section><div class="stFine"><a href="#home" data-st="home" class="btn">← Torna alla home</a></div></div>
-<div class="stanza vista" data-st="cielo" hidden><div class="stTop"><a href="#home" data-st="home" class="stBack">← Home</a><span>Il mio cielo</span></div><section class="foto blocco" style="--t:#1c1438" id="s-impronta"><div class="bg" style="background-image:url(../img/sfera.jpg)"></div>
+<div class="stanza vista" data-st="cielo" hidden><div class="stTop"><a href="#home" data-st="home" class="stBack">← Home</a></div><section class="foto blocco" style="--t:#1c1438" id="s-impronta"><div class="bg" style="background-image:url(../img/sfera.jpg)"></div>
   <div class="wrap">
    <div class="ava sez rev"><img src="../img/elena.jpg" alt="Elena Ronzio"></div>
    <h2 class="big rev">La tua impronta di <em class="oro">nascita</em></h2>
@@ -709,7 +762,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
    <div class="griglia" id="griglia"></div>
   </div>
  </section><div class="stFine"><a href="#home" data-st="home" class="btn">← Torna alla home</a></div></div>
-<div class="stanza vista" data-st="ruota" hidden><div class="stTop"><a href="#home" data-st="home" class="stBack">← Home</a><span>La ruota</span></div><section class="foto blocco" style="--t:#0a2620" id="s-ruota"><div class="bg" style="background-image:url(../img/albero.jpg)"></div>
+<div class="stanza vista" data-st="ruota" hidden><div class="stTop"><a href="#home" data-st="home" class="stBack">← Home</a></div><section class="foto blocco" style="--t:#0a2620" id="s-ruota"><div class="bg" style="background-image:url(../img/albero.jpg)"></div>
   <div class="wrap">
    <div class="ava sez rev"><img src="../img/elena.jpg" alt="Elena Ronzio"></div>
    <h2 class="big rev">La ruota <em class="oro">dell'anno</em></h2>
@@ -722,7 +775,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
    <div class="corso rev"><div class="kick">Per andare più a fondo</div><h3>Sciamanesimo Femminile</h3><p>La ruota dell'anno, i cicli della luna e quelli del corpo sono la lingua antica del femminile. Nel percorso di Sciamanesimo Femminile li vivi come strumenti di trasformazione, tra rituali, simboli e archetipi.</p><a class="btn" href="https://elenaronzio.socialacademy.com/pages/il-cerchio-della-Dea" target="_blank" rel="noopener">Scopri Sciamanesimo Femminile</a><a class="btn2 mail" href="mailto:info@elenaronzio.it?subject=Informazioni%20sui%20corsi">✉ Chiedi informazioni: info@elenaronzio.it</a></div>
   </div>
  </section><div class="stFine"><a href="#home" data-st="home" class="btn">← Torna alla home</a></div></div>
-<div class="stanza vista" data-st="radici" hidden><div class="stTop"><a href="#home" data-st="home" class="stBack">← Home</a><span>Radici</span></div><section class="foto blocco" style="--t:#2a0a12" id="s-antenati" data-t="ant"><div class="bg" style="background-image:url(../img/bosco.jpg)"></div>
+<div class="stanza vista" data-st="radici" hidden><div class="stTop"><a href="#home" data-st="home" class="stBack">← Home</a></div><section class="foto blocco" style="--t:#2a0a12" id="s-antenati" data-t="ant"><div class="bg" style="background-image:url(../img/bosco.jpg)"></div>
   <div class="wrap">
    <div class="ava sez rev"><img src="../img/elena.jpg" alt="Elena Ronzio"></div>
    <h2 class="big rev">Il filo dei tuoi <em class="oro">antenati</em></h2>
@@ -750,7 +803,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
    <div class="pagine" id="aLista"></div>
   </div>
  </section><div class="stFine"><a href="#home" data-st="home" class="btn">← Torna alla home</a></div></div>
-<div class="stanza vista" data-st="benessere" hidden><div class="stTop"><a href="#home" data-st="home" class="stBack">← Home</a><span>Benessere</span></div><section class="foto blocco" style="--t:#220c30" id="s-ciclo"><div class="bg" style="background-image:url(../img/rami.jpg)"></div>
+<div class="stanza vista" data-st="benessere" hidden><div class="stTop"><a href="#home" data-st="home" class="stBack">← Home</a></div><section class="foto blocco" style="--t:#220c30" id="s-ciclo"><div class="bg" style="background-image:url(../img/rami.jpg)"></div>
   <div class="wrap">
    <div class="ava sez rev"><img src="../img/elena.jpg" alt="Elena Ronzio"></div>
    <h2 class="big rev">Il tuo ciclo e la <em class="oro">luna</em></h2>
@@ -809,7 +862,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
    <div class="pratica" id="pratica"></div>
   </div>
  </section><div class="stFine"><a href="#home" data-st="home" class="btn">← Torna alla home</a></div></div>
-<div class="stanza vista" data-st="diario" hidden><div class="stTop"><a href="#home" data-st="home" class="stBack">← Home</a><span>Diario</span></div><section class="foto blocco" style="--t:#141823" id="s-diario"><div class="bg" style="background-image:url(../img/notte.jpg)"></div>
+<div class="stanza vista" data-st="diario" hidden><div class="stTop"><a href="#home" data-st="home" class="stBack">← Home</a></div><section class="foto blocco" style="--t:#141823" id="s-diario"><div class="bg" style="background-image:url(../img/notte.jpg)"></div>
   <div class="wrap">
    <div class="ava sez rev"><img src="../img/elena.jpg" alt="Elena Ronzio"></div>
    <h2 class="big rev">Il tuo diario <em class="oro">lunare</em></h2>
@@ -1360,7 +1413,7 @@ function draw(){cx.clearRect(0,0,cv.width,cv.height);const dp=devicePixelRatio||
 addEventListener('resize',size);size();draw();
 
 // ===== STANZE E HOME =====
-const STANZE=['home','oggi','cielo','ruota','radici','benessere','diario'];
+const STANZE=['home','oggi','chakra','cielo','ruota','radici','benessere','diario'];
 function vai(st,primo){if(!STANZE.includes(st))st='home';
  document.getElementById('home').hidden=st!=='home';document.querySelectorAll('.stanza').forEach(x=>x.hidden=x.dataset.st!==st);
  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('att',a.dataset.st===st));
@@ -1378,6 +1431,7 @@ function homeDati(){const P=L27S.profilo||{},oggi=new Date(),p=fase(oggi);
  document.getElementById('hArc').innerHTML='L\'arcano che governa oggi: <b>'+ROM[ao]+' · '+ARC[ao]+'</b>';
  const T=(k,v)=>{const e=document.getElementById('t-'+k);if(e&&v)e.textContent=v};
  T('oggi',nomeFase(p)+' · arcano '+ARC[ao]);
+ try{const ck=CHAKRA[(oggi.getDay()+6)%7];T('chakra','Oggi: '+ck[1].toLowerCase().replace('chakra','chakra')+' · cristallo '+ck[6])}catch(e){}
  try{const k=L27S.chiave;const td=oggi.toISOString().slice(0,10);const nx=(L27S.dati||[]).filter(x=>x.pot&&x.data>=td)[0];
   T('cielo','Il tuo arcano: '+ARC[k]+(nx?' · prossima luna di potere '+(+nx.data.slice(8))+' '+MESI[+nx.data.slice(5,7)-1]:''))}catch(e){}
  try{const td=oggi.toISOString().slice(0,10);const sb=SABBA.find(x=>x[1]>=td);if(sb)T('ruota','Prossimo passaggio: '+sb[0]+' · '+(+sb[1].slice(8))+' '+MESI[+sb[1].slice(5,7)-1])}catch(e){}
