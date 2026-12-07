@@ -432,6 +432,9 @@ body{margin:0;background:var(--notte)}
 .L27 .installa button{flex:none;padding:10px 14px;border-radius:999px;border:0;background:linear-gradient(90deg,#b8923a,#fff1c4,#b8923a);color:#1a1408;font:500 13px Inter,sans-serif;cursor:pointer}
 .L27 .installa .chiudi{background:none;color:#f3d38a;font-size:22px;padding:4px 6px}
 body{padding-bottom:env(safe-area-inset-bottom)}
+.L27 .cambiaDati,.L27 .cambiaDatiFondo{background:none;border:0;color:#f3d38a;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0;letter-spacing:inherit;text-transform:inherit}
+.L27 .cambiaDatiFondo{display:block;margin:18px auto 0;font-size:13px;opacity:.85}
+.L27 .cambiaDatiFondo[hidden]{display:none}
 /* meditazioni */
 .L27 .medi{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:34px}
 .L27 .md{position:relative;height:230px;border-radius:18px;overflow:hidden;border:1px solid rgba(201,168,76,.25)}
@@ -778,6 +781,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
   </div>
  </section>
  <div class="firma rev">ELENA RONZIO</div>
+ <button type="button" class="cambiaDatiFondo" hidden>Cambia nome o data di nascita</button>
  <p class="copy">© 2026 Elena Ronzio · Accademia Olistica dell'Anima · Tutti i diritti riservati.<br>I contenuti di questa pagina hanno scopo di crescita personale e non sostituiscono il parere di medici o psicologi.</p>
 </div>
 </div>
@@ -830,12 +834,13 @@ document.getElementById('modulo').addEventListener('submit',e=>{e.preventDefault
  if(d>new Date(y,m,0).getDate()){err.textContent='Controlla la data: quel mese non ha '+d+' giorni.';return}
  err.textContent='';
  document.dispatchEvent(new CustomEvent('lune2027:contatto',{detail:{nome,giorno:d,mese:m,anno:y}})); // aggancio CRM
+ ls.set('l27_profilo',JSON.stringify({nome,d,m,y}));
  apri(nome,d,m,y)});
 
-function apri(nome,d,m,y){
+function apri(nome,d,m,y,auto){
  document.getElementById('sblocca').style.display='none';
  const app=document.getElementById('app');app.style.display='block';
- document.getElementById('ciao').textContent='Bentornata/o, '+nome;
+ const ci=document.getElementById('ciao');ci.textContent='Bentornata/o, '+nome+' · ';const cb=document.createElement('button');cb.type='button';cb.className='cambiaDati';cb.textContent='Cambia nome o data';cb.onclick=cambiaDati;ci.appendChild(cb);
  // OGGI
  const oggi=new Date(),p=fase(oggi);disegna(document.getElementById('lunaOggi'),p);
  document.getElementById('fase').textContent=nomeFase(p);
@@ -883,7 +888,7 @@ function apri(nome,d,m,y){
  document.getElementById('cVai').onclick=leggiCiclo;document.getElementById('cNo').onclick=senzaCiclo;
  try{const c=JSON.parse(ls.get('l27_ciclo')||'null');if(c){document.getElementById('cData').value=c.v;document.getElementById('cLen').value=c.L;document.getElementById('cMes').value=c.M;leggiCiclo()}}catch(e){}
  osserva(app);
- setTimeout(()=>document.getElementById('s-impronta').scrollIntoView({behavior:'smooth'}),150);
+ setTimeout(()=>document.getElementById('s-impronta').scrollIntoView({behavior:auto?'auto':'smooth'}),auto?50:150);
  // nav attiva
  const secs=['s-impronta','s-oggi','s-potere','s-ruota','s-antenati','s-ciclo','s-carta','s-chakra','s-respira','s-notte','s-diario'].map(id=>document.getElementById(id));
  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('att',a.getAttribute('href')==='#'+e.target.id))}}),{threshold:.35}).observe&&secs.forEach(s=>new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('att',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'}).observe(s));
@@ -1255,6 +1260,11 @@ function draw(){cx.clearRect(0,0,cv.width,cv.height);const dp=devicePixelRatio||
  cad=cad.filter(c=>c.l<1);for(const c of cad){c.l+=.025;const len=160*dp,x=c.x-c.l*400,y=c.y+c.l*200,g=cx.createLinearGradient(x,y,x+len,y-len/2);g.addColorStop(0,'rgba(255,255,255,'+(1-c.l)+')');g.addColorStop(1,'rgba(255,255,255,0)');cx.globalAlpha=1;cx.strokeStyle=g;cx.lineWidth=1.6;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+len,y-len/2);cx.stroke()}
  requestAnimationFrame(draw)}
 addEventListener('resize',size);size();draw();
+
+// ===== DATI RICORDATI SUL TELEFONO =====
+function cambiaDati(){if(!confirm('Vuoi inserire un altro nome o un\'altra data di nascita?'))return;try{localStorage.removeItem('l27_profilo')}catch(e){}location.reload()}
+document.querySelectorAll('.cambiaDatiFondo').forEach(b=>b.onclick=cambiaDati);
+try{const pr=JSON.parse(ls.get('l27_profilo')||'null');if(pr&&pr.nome&&pr.d&&pr.m&&pr.y){apri(pr.nome,+pr.d,+pr.m,+pr.y,true);document.querySelectorAll('.cambiaDatiFondo').forEach(b=>b.hidden=false)}}catch(e){}
 })();
 </script>
 </body>

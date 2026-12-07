@@ -1,4 +1,4 @@
-const CACHE='anima-mundi-v2';
+const CACHE='anima-mundi-v3';
 const FILES=["./", "index.html", "manifest.webmanifest", "icons/favicon.png", "icons/maskable-512.png", "icons/maskable-192.png", "icons/icon-192.png", "icons/apple-touch-icon.png", "icons/icon-512.png", "img/anteprima.jpg", "img/albero.jpg", "img/sfera.jpg", "img/falce.jpg", "img/monte.jpg", "img/notte.jpg", "img/bosco.jpg", "img/rami.jpg", "img/oracolo.jpg", "img/sentiero.jpg", "img/elena.jpg", "img/piena.jpg", "img/oracolo2.jpg"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
