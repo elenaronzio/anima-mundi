@@ -442,16 +442,36 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .L27 .stBt{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .L27 .stBt button,.L27 .stBt a{padding:12px 20px;border-radius:999px;border:0;font:500 14px Inter,sans-serif;cursor:pointer;text-decoration:none;background:linear-gradient(90deg,#b8923a,#fff1c4,#b8923a);color:#1a1408}
 .L27 .stBt .stX{background:none;border:1px solid #f3d38a;color:#f3d38a}
-.L27 .medOpz{display:grid;gap:10px;margin:4px 0 16px;padding:14px;border:1px solid rgba(243,211,138,.35);border-radius:16px;background:rgba(5,8,18,.45)}
-.L27 .medRiga{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
-.L27 .medRiga>span{color:#f3d38a;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
-.L27 .medTg,.L27 .medSf button{padding:8px 14px;border-radius:999px;border:1px solid #f3d38a;background:none;color:#f3d38a;font:500 13px Inter,sans-serif;cursor:pointer}
-.L27 .medTg[aria-pressed="true"],.L27 .medSf button.att{background:linear-gradient(90deg,#b8923a,#fff1c4,#b8923a);color:#1a1408;border-color:transparent}
-.L27 .medSf{display:flex;gap:6px;flex-wrap:wrap}
-.L27 #medVol{flex:1;min-width:140px;accent-color:#c9a84c}
-.L27 .muto,.muto{position:fixed;right:14px;bottom:calc(110px + env(safe-area-inset-bottom));z-index:80;width:52px;height:52px;border-radius:50%;border:1.5px solid #f3d38a;background:#0b1128;color:#f3d38a;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 0 22px rgba(243,211,138,.45)}
-.muto[hidden]{display:none}
-.muto.off{opacity:.75}
+.L27 .rapidi{position:fixed;top:calc(10px + env(safe-area-inset-top));right:10px;z-index:65;display:flex;gap:8px}
+.L27 .rapidi[hidden]{display:none}
+.L27 .rapidi a{display:flex;flex-direction:column;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:rgba(11,17,40,.92);border:1.5px solid #f3d38a;color:#f3d38a;text-decoration:none;box-shadow:0 0 18px rgba(243,211,138,.35);backdrop-filter:blur(6px)}
+.L27 .rapidi svg{width:19px;height:19px;fill:none;stroke:#f3d38a;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.L27 .rapidi span{font:500 8.5px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+.L27 .albero{margin:18px 0 8px;display:grid;gap:14px}
+.L27 .alGen{position:relative}
+.L27 .alEt{display:block;text-align:center;color:#f3d38a;font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px;opacity:.85}
+.L27 .alRiga{display:grid;gap:6px}
+.L27 .alRiga.g8{grid-template-columns:repeat(4,1fr)}
+.L27 .alRiga.g4{grid-template-columns:repeat(4,1fr)}
+.L27 .alRiga.g2{grid-template-columns:repeat(2,1fr);max-width:70%;margin:0 auto}
+.L27 .alC{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:12px;border:1px dashed rgba(243,211,138,.45);background:rgba(5,8,18,.55);color:#ece6d8;font:inherit;cursor:pointer;min-height:64px;justify-content:center;text-align:center}
+.L27 .alC small{font-size:9px;line-height:1.2;color:rgba(243,211,138,.8);text-transform:uppercase;letter-spacing:.04em}
+.L27 .alC b{font-weight:500;font-size:12px;line-height:1.2;word-break:break-word}
+.L27 .alC i{font-style:normal;font-size:10px;opacity:.8}
+.L27 .alC.on{border:1.5px solid #f3d38a;background:rgba(243,211,138,.1)}
+.L27 .alC.on b{font-family:'Instrument Serif',Georgia,serif;font-size:16px;color:#fff1c4}
+.L27 .alC.sel{box-shadow:0 0 0 2px #fff1c4,0 0 18px rgba(243,211,138,.5)}
+.L27 .alTu{margin:0 auto;width:max-content;max-width:80%;padding:10px 22px;border-radius:999px;background:linear-gradient(90deg,#b8923a,#fff1c4,#b8923a);color:#1a1408;font-family:'Instrument Serif',Georgia,serif;font-size:22px;text-align:center}
+.L27 .alTu i{display:block;font:500 11px Inter,sans-serif;font-style:normal}
+.L27 .alBox{margin:10px 0 18px;padding:16px;border:1.5px solid #f3d38a;border-radius:18px;background:rgba(11,17,40,.85)}
+.L27 .alTit{font-family:'Instrument Serif',Georgia,serif;font-size:24px;color:#f3d38a;margin-bottom:6px}
+.L27 .alBox input,.L27 .alBox textarea{width:100%}
+.L27 .alBt{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.L27 .fili{margin:14px 0 22px;padding:18px;border-radius:18px;border:1px solid rgba(243,211,138,.4);background:rgba(5,8,18,.55)}
+.L27 .fili small{color:#f3d38a;letter-spacing:.14em;text-transform:uppercase;font-size:11px}
+.L27 .fili h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:24px;color:#fff1c4;margin:4px 0 8px}
+.L27 .fili ul{margin:0 0 10px;padding-left:18px;font-size:14px;line-height:1.5}
+.L27 .fili p{font-size:14px;margin:6px 0 0}
 /* meditazioni */
 .L27 .medi{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:34px}
 .L27 .md{position:relative;height:230px;border-radius:18px;overflow:hidden;border:1px solid rgba(201,168,76,.25)}
@@ -468,7 +488,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 <body>
 <div class="L27">
 <canvas id="cielo"></canvas>
-<button type="button" class="muto" id="muto" hidden aria-label="Togli il suono">🔊</button>
+<div class="rapidi" id="rapidi" hidden><a href="https://piumarosa.com/pages/academia-olistica-dellanima" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2 9l10 5 10-5-10-5z"/><path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5"/><path d="M22 9v6"/></svg><span>Corsi</span></a><a href="https://piumarosa.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Shop</span></a></div>
 <div class="installa" id="installa" hidden><img src="icons/icon-192.png" alt=""><div><b>Porta Anima Mundi sul tuo telefono</b><span id="instTesto">Aggiungila alla schermata Home: la ritrovi ogni giorno come un'app.</span></div><button type="button" id="instBtn">Installa</button><button type="button" class="chiudi" id="instNo" aria-label="Chiudi">×</button></div>
 
 
@@ -540,8 +560,8 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 
 <div id="app">
  <div class="navw"><span class="navl">Il tuo spazio</span><span class="navfr" id="navfr">Scorri <b>›</b></span><nav class="nav" id="nav">
-  <a href="#s-impronta" class="att"><span>✧</span>Impronta</a>
-  <a href="#s-oggi"><span>☾</span>Oggi</a>
+  <a href="#s-oggi" class="att"><span>☾</span>Oggi</a>
+  <a href="#s-impronta"><span>✧</span>Impronta</a>
   <a href="#s-potere"><span>✦</span>Potere</a>
   <a href="#s-ruota"><span>☸</span>Ruota</a>
   <a href="#s-antenati"><span>❦</span>Antenati</a>
@@ -552,18 +572,6 @@ body{padding-bottom:env(safe-area-inset-bottom)}
   <a href="#s-notte"><span>❋</span>Calma</a>
   <a href="#s-diario"><span>✎</span>Diario</a>
  </nav></div>
-
- <section class="foto blocco" style="--t:#1c1438" id="s-impronta"><div class="bg" style="background-image:url(img/sfera.jpg)"></div>
-  <div class="wrap">
-   <div class="ava sez rev"><img src="img/elena.jpg" alt="Elena Ronzio"></div>
-   <h2 class="big rev">La tua impronta di <em class="oro">nascita</em></h2>
-   <p class="lead rev">Il giorno in cui sei nata/o porta con sé un arcano e una luna. Insieme formano la tua impronta: il modo in cui la tua anima ha scelto di entrare nel mondo.</p>
-   <div class="impronta rev" id="impronta"></div>
-   <div class="nascita rev" id="nascita"></div>
-   <button class="share rev" type="button" data-share="nascita"><span>✦</span> Condividi la tua impronta di nascita e tagga <b>@elena_ronzio</b></button>
-   <div class="corso rev"><div class="kick">Per andare più a fondo</div><h3>La tua Mappa dei Talenti</h3><p>L'arcano della tua impronta è solo una delle carte che la tua data di nascita custodisce. Con la Mappa dei Talenti impari a leggere tutte le altre: i tuoi doni, le tue sfide e la direzione della tua vita, con uno strumento concreto di autoconoscenza.</p><a class="btn" href="https://piumarosa.com/pages/academia-olistica-dellanima" target="_blank" rel="noopener">Scopri il corso di Mappa dei Talenti</a><a class="btn2 mail" href="mailto:info@elenaronzio.it?subject=Informazioni%20sui%20corsi">✉ Chiedi informazioni: info@elenaronzio.it</a></div>
-  </div>
- </section>
 
  <section class="foto blocco" style="--t:#0a1838" id="s-oggi"><div class="bg" style="background-image:url(img/falce.jpg)"></div>
   <div class="wrap">
@@ -585,6 +593,18 @@ body{padding-bottom:env(safe-area-inset-bottom)}
    <p class="lead rev">La luna attraversa otto fasi in circa 29 giorni e mezzo. Ognuna ha la sua energia e ti chiede qualcosa di diverso. La fase in cui ci troviamo adesso è evidenziata in oro.</p>
    <div class="guida rev"><div class="gt">✦ Come si usa</div><ol><li><b>1</b><span>Cerca la scheda d'oro che lampeggia: è la fase di questi giorni.</span></li><li><b>2</b><span>Leggi cosa porta e cosa fare: sono indicazioni semplici da seguire fino alla fase successiva.</span></li><li><b>3</b><span>Quando la luna cambia fase torna qui e leggi la scheda nuova.</span></li></ol></div>
    <div class="fasi" id="fasi"></div>
+  </div>
+ </section>
+
+ <section class="foto blocco" style="--t:#1c1438" id="s-impronta"><div class="bg" style="background-image:url(img/sfera.jpg)"></div>
+  <div class="wrap">
+   <div class="ava sez rev"><img src="img/elena.jpg" alt="Elena Ronzio"></div>
+   <h2 class="big rev">La tua impronta di <em class="oro">nascita</em></h2>
+   <p class="lead rev">Il giorno in cui sei nata/o porta con sé un arcano e una luna. Insieme formano la tua impronta: il modo in cui la tua anima ha scelto di entrare nel mondo.</p>
+   <div class="impronta rev" id="impronta"></div>
+   <div class="nascita rev" id="nascita"></div>
+   <button class="share rev" type="button" data-share="nascita"><span>✦</span> Condividi la tua impronta di nascita e tagga <b>@elena_ronzio</b></button>
+   <div class="corso rev"><div class="kick">Per andare più a fondo</div><h3>La tua Mappa dei Talenti</h3><p>L'arcano della tua impronta è solo una delle carte che la tua data di nascita custodisce. Con la Mappa dei Talenti impari a leggere tutte le altre: i tuoi doni, le tue sfide e la direzione della tua vita, con uno strumento concreto di autoconoscenza.</p><a class="btn" href="https://piumarosa.com/pages/academia-olistica-dellanima" target="_blank" rel="noopener">Scopri il corso di Mappa dei Talenti</a><a class="btn2 mail" href="mailto:info@elenaronzio.it?subject=Informazioni%20sui%20corsi">✉ Chiedi informazioni: info@elenaronzio.it</a></div>
   </div>
  </section>
 
@@ -662,14 +682,9 @@ body{padding-bottom:env(safe-area-inset-bottom)}
     <button class="btn" type="button" id="respVai">Inizia</button>
    </div>
    <h3 class="sub3 rev">Meditazioni guidate</h3>
-   <div class="guida rev"><div class="gt">✦ Come si usa</div><ol><li><b>1</b><span>Scegli la meditazione e siediti in un posto tranquillo.</span></li><li><b>2</b><span>Tocca "Inizia": le frasi compariranno una alla volta, lentamente. Se attivi la voce, lei ti guida e tu puoi solo ascoltare. Se preferisci leggere, leggi ogni frase lentamente e resta con lei finché non arriva la successiva. Il sottofondo di pioggia o di campane tibetane ti aiuta a entrare nel silenzio.</span></li><li><b>3</b><span>Alla fine resta qualche istante in silenzio prima di alzarti.</span></li></ol></div>
+   <div class="guida rev"><div class="gt">✦ Come si usa</div><ol><li><b>1</b><span>Scegli la meditazione e siediti in un posto tranquillo.</span></li><li><b>2</b><span>Tocca "Inizia": le frasi compariranno una alla volta, lentamente. Leggi ogni frase lentamente e resta con lei finché non arriva la successiva.</span></li><li><b>3</b><span>Alla fine resta qualche istante in silenzio prima di alzarti.</span></li></ol></div>
    <div class="respBox rev">
     <div class="tecniche" id="medScelta"></div>
-    <div class="medOpz">
-     <div class="medRiga"><span>Voce guida</span><button type="button" class="medTg" id="medVoce" aria-pressed="true">Attiva</button></div>
-     <div class="medRiga"><span>Sottofondo</span><div class="medSf" id="medSf"><button type="button" data-sf="">Nessuno</button><button type="button" data-sf="pioggia">Pioggia</button><button type="button" data-sf="campane" class="att">Campane tibetane</button></div></div>
-     <div class="medRiga"><span>Volume</span><input type="range" id="medVol" min="0" max="100" value="55" aria-label="Volume del sottofondo"></div>
-    </div>
     <div class="medTesto" id="medTesto">Scegli una meditazione e tocca "Inizia".</div>
     <div class="barra"><i id="medBarra"></i></div>
     <label class="lab" for="medNota" style="text-align:left">Le mie note su questa meditazione</label>
@@ -706,6 +721,11 @@ body{padding-bottom:env(safe-area-inset-bottom)}
    <div class="nomeBox" id="nomeBox"></div>
    <div class="tempo rev" id="antMsg"></div>
    <button class="share rev" type="button" data-share="antenati"><span>✦</span> Condividi il cerchio della tua linea e tagga <b>@elena_ronzio</b></button>
+   <h3 class="sub3 rev">Il tuo albero genealogico</h3>
+   <div class="guida rev"><div class="gt">✦ Come si usa</div><ol><li><b>1</b><span>Tocca un riquadro dell'albero: madre, padre, nonni, bisnonni.</span></li><li><b>2</b><span>Scrivi quello che sai: nome, data di nascita, data della morte se c'è, luogo, lavoro o un ricordo. Anche solo il nome va benissimo.</span></li><li><b>3</b><span>Ogni nome che scrivi accende anche la sua candela nel cerchio qui sopra.</span></li><li><b>4</b><span>Più in basso compaiono i fili che ritornano: nomi ripetuti e date che coincidono nella tua famiglia.</span></li></ol><p class="gn">Il tuo albero resta solo su questo telefono.</p></div>
+   <div class="albero rev" id="albero"></div>
+   <div class="alForm" id="alForm"></div>
+   <div class="fili rev" id="fili"></div>
    <div class="gestoSett rev" id="gestoSett"></div>
    <div class="corso rev"><div class="kick">Per andare più a fondo</div><h3>Psicogenealogia e Metagenealogia Ancestrale®</h3><p>Se senti che nella storia della tua famiglia ci sono fili da comprendere, ripetizioni, date che ritornano, destini che si somigliano, la psicogenealogia ti dà gli strumenti per leggerli e trasformarli.</p><a class="btn" href="https://piumarosa.com/pages/academia-olistica-dellanima" target="_blank" rel="noopener">Scopri il corso di Psicogenealogia</a><a class="btn2 mail" href="mailto:info@elenaronzio.it?subject=Informazioni%20sui%20corsi">✉ Chiedi informazioni: info@elenaronzio.it</a></div>
    <div class="corso rev"><div class="kick">Dal vivo, insieme</div><h3>Le Costellazioni Ancestrali™</h3><p>Il lavoro con gli antenati prende corpo davvero quando lo si vive in presenza. Nelle mie serate e nei miei eventi dal vivo mettiamo in scena i legami della famiglia per riconoscere ciò che chiede di essere visto.</p><a class="btn" href="https://piumarosa.com/collections/eventi" target="_blank" rel="noopener">Scopri i prossimi eventi dal vivo</a></div>
@@ -862,7 +882,7 @@ document.getElementById('modulo').addEventListener('submit',e=>{e.preventDefault
 
 function apri(nome,d,m,y,auto){
  document.getElementById('sblocca').style.display='none';
- const app=document.getElementById('app');app.style.display='block';
+ const app=document.getElementById('app');app.style.display='block';document.getElementById('rapidi').hidden=false;
  const ci=document.getElementById('ciao');ci.textContent='Bentornata/o, '+nome+' · ';const cb=document.createElement('button');cb.type='button';cb.className='cambiaDati';cb.textContent='Cambia nome o data';cb.onclick=cambiaDati;ci.appendChild(cb);
  // OGGI
  const oggi=new Date(),p=fase(oggi);disegna(document.getElementById('lunaOggi'),p);
@@ -905,15 +925,15 @@ function apri(nome,d,m,y,auto){
  // STATI
  const S=document.getElementById('stati'),PR=document.getElementById('pratica');
  STATI.forEach((s,i)=>{const b=document.createElement('button');b.className='st';b.innerHTML='<span>'+s[0]+'</span>'+s[1];b.onclick=()=>{S.querySelectorAll('.st').forEach(x=>x.classList.remove('att'));b.classList.add('att');PR.classList.remove('on');void PR.offsetWidth;PR.innerHTML='<h3>'+s[2]+'</h3>'+(s[4]?'<div class="resp">Respira</div>':'')+'<p>'+s[3]+'</p>';PR.insertAdjacentHTML('beforeend',crCard(MOODCR[i],'Il cristallo che ti accompagna'));PR.classList.add('on')};S.appendChild(b)});
- contaAlla();fasiRender();diario();ruota();antenati();chakra();respiro();meditazioni();porte();crGriglia();impronta(d,m,y);simbolo();ritoGiorno();sincro();medNote();intenzione();mappa();lunaNascita(d,m,y);
+ contaAlla();fasiRender();diario();ruota();antenati();L27S.profilo={nome,d,m,y};albero();chakra();respiro();meditazioni();porte();crGriglia();impronta(d,m,y);simbolo();ritoGiorno();sincro();medNote();intenzione();mappa();lunaNascita(d,m,y);
  L27S.dati=dati;L27S.frase=FRASI[ao];
  document.getElementById('icsPot').onclick=()=>ics(true);document.getElementById('icsTutte').onclick=()=>ics(false);
  document.getElementById('cVai').onclick=leggiCiclo;document.getElementById('cNo').onclick=senzaCiclo;
  try{const c=JSON.parse(ls.get('l27_ciclo')||'null');if(c){document.getElementById('cData').value=c.v;document.getElementById('cLen').value=c.L;document.getElementById('cMes').value=c.M;leggiCiclo()}}catch(e){}
  osserva(app);
- setTimeout(()=>document.getElementById('s-impronta').scrollIntoView({behavior:auto?'auto':'smooth'}),auto?50:150);
+ setTimeout(()=>document.getElementById(auto?'s-oggi':'s-impronta').scrollIntoView({behavior:auto?'auto':'smooth'}),auto?50:150);
  // nav attiva
- const secs=['s-impronta','s-oggi','s-potere','s-ruota','s-antenati','s-ciclo','s-carta','s-chakra','s-respira','s-notte','s-diario'].map(id=>document.getElementById(id));
+ const secs=['s-oggi','s-impronta','s-potere','s-ruota','s-antenati','s-ciclo','s-carta','s-chakra','s-respira','s-notte','s-diario'].map(id=>document.getElementById(id));
  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('att',a.getAttribute('href')==='#'+e.target.id))}}),{threshold:.35}).observe&&secs.forEach(s=>new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('att',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'}).observe(s));
 }
 
@@ -1113,8 +1133,9 @@ function antenati(){let nomi={};try{nomi=JSON.parse(ls.get('l27_ant')||'{}')}cat
   L27S.antenati=accese}
  function box(){const b=document.getElementById('nomeBox');if(sel<0){b.innerHTML='';return}
   b.innerHTML=`<label class="lab" for="antN">${RUOLI[sel]}</label><div class="row"><input id="antN" placeholder="Il suo nome, se lo conosci" value="${(nomi[sel]||'').replace(/"/g,'&quot;')}"><button type="button" id="antOk">Accendi</button></div>`;
-  document.getElementById('antOk').onclick=()=>{nomi[sel]=document.getElementById('antN').value.trim();ls.set('l27_ant',JSON.stringify(nomi));sel=-1;box();draw()};document.getElementById('antN').focus()}
+  document.getElementById('antOk').onclick=()=>{nomi[sel]=document.getElementById('antN').value.trim();ls.set('l27_ant',JSON.stringify(nomi));sel=-1;box();draw();if(window.L27alberoRedraw)L27alberoRedraw()};document.getElementById('antN').focus()}
  draw();box();
+ window.L27antRedraw=()=>{try{nomi=JSON.parse(ls.get('l27_ant')||'{}')}catch(e){}draw()};
  const sett=Math.floor((Date.now()/864e5+3)/7);document.getElementById('gestoSett').innerHTML='<small>Il gesto di questa settimana per la tua linea</small><p>'+GESTI_ANT[sett%GESTI_ANT.length]+'</p>';
  const aG=document.getElementById('aG'),aM=document.getElementById('aM');if(!aG.options.length){for(let i=1;i<=31;i++)aG.add(new Option(i,i));MESI.forEach((m,i)=>aM.add(new Option(m,i+1)))}
  document.getElementById('aSalva').onclick=()=>{const n=document.getElementById('aNome').value.trim();if(!n)return;const L=JSON.parse(ls.get('l27_date')||'[]');L.push({n,g:+aG.value,m:+aM.value,t:document.getElementById('aTipo').value});ls.set('l27_date',JSON.stringify(L));document.getElementById('aNome').value='';lista()};
@@ -1197,36 +1218,11 @@ const MEDS=[["La luce della luna",["Abbassa le spalle, ammorbidisci lo sguardo e
 ["Il giardino del cuore",["Porta una mano sul cuore e lascia che il respiro si calmi.","Respira come se l'aria entrasse ed uscisse proprio dal centro del petto.","Immagina un giardino nascosto dentro il tuo cuore.","Osserva com'è oggi: ci sono fiori, erba alta, rami secchi?","Senza giudicare, scegli una piccola cosa da curare: un fiore da annaffiare, un ramo da togliere.","Fallo con dolcezza, come faresti per una persona che ami.","Senti il profumo che si alza dal tuo giardino.","Ringrazia il tuo cuore per tutto quello che porta ogni giorno e torna qui."]]];
 let medSel=0,medT=null;
 function meditazioni(){const M=document.getElementById('medScelta');M.innerHTML='';MEDS.forEach((m,i)=>{const b=document.createElement('button');b.type='button';b.textContent=m[0];if(i===medSel)b.classList.add('att');b.onclick=()=>{if(medT)medStop();medSel=i;M.querySelectorAll('button').forEach(x=>x.classList.toggle('att',x===b))};M.appendChild(b)});
- document.getElementById('medVai').onclick=()=>medT?medStop():medGo();
- const vb=document.getElementById('medVoce');if(!('speechSynthesis' in window)){vb.textContent='Non disponibile';vb.disabled=true;medVoceOn=false}
- vb.onclick=()=>{medVoceOn=!medVoceOn;vb.textContent=medVoceOn?'Attiva':'Spenta';vb.setAttribute('aria-pressed',medVoceOn);if(!medVoceOn)try{speechSynthesis.cancel()}catch(e){}};
- document.querySelectorAll('#medSf button').forEach(b=>b.onclick=()=>{medSfSel=b.dataset.sf;document.querySelectorAll('#medSf button').forEach(x=>x.classList.toggle('att',x===b));if(medT)Suoni.start(medSfSel,medVolume())});
- document.getElementById('medVol').oninput=()=>Suoni.vol(medVolume())}
-function medStop(){clearTimeout(medT);medT=null;document.getElementById('medVai').textContent='Inizia';document.getElementById('medBarra').style.width='0';try{speechSynthesis.cancel()}catch(e){}Suoni.stop();document.getElementById('muto').hidden=true}
-// --- voce e suoni generati sul telefono (nessun file, nessun costo) ---
-let medVoceOn=true,medSfSel='campane',vocIt=null;
-function scegliVoce(){try{const v=speechSynthesis.getVoices().filter(x=>/^it/i.test(x.lang));const pref=['Federica','Alice','Elsa','Google italiano','Paola','Isabella','Natural','Online'];vocIt=v.sort((a,b)=>{const pa=pref.findIndex(p=>a.name.includes(p)),pb=pref.findIndex(p=>b.name.includes(p));return (pa<0?99:pa)-(pb<0?99:pb)})[0]||null}catch(e){}}
-try{scegliVoce();speechSynthesis.onvoiceschanged=scegliVoce}catch(e){}
-function parla(t){if(medMuto||!medVoceOn||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='it-IT';if(vocIt)u.voice=vocIt;u.rate=.82;u.pitch=.95;u.volume=1;speechSynthesis.speak(u)}catch(e){}}
-const Suoni=(function(){let ac=null,master=null,nodi=[],tim=null;
- function ctx(){if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ac=new A();master=ac.createGain();master.connect(ac.destination)}if(ac.state==='suspended')ac.resume();return ac}
- function vol(v){if(master)master.gain.setTargetAtTime(v,ac.currentTime,.2)}
- function rumore(){const n=ac.sampleRate*4,b=ac.createBuffer(2,n,ac.sampleRate);for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);let l=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;l=(l+.04*w)/1.04;d[i]=l*3.2+w*.05}}const s=ac.createBufferSource();s.buffer=b;s.loop=true;return s}
- function pioggia(){const s=rumore(),lp=ac.createBiquadFilter(),hp=ac.createBiquadFilter(),g=ac.createGain();lp.type='lowpass';lp.frequency.value=2600;hp.type='highpass';hp.frequency.value=180;g.gain.value=.55;s.connect(hp);hp.connect(lp);lp.connect(g);g.connect(master);s.start();nodi.push(s);
-  const s2=rumore(),bp=ac.createBiquadFilter(),g2=ac.createGain();bp.type='bandpass';bp.frequency.value=5200;bp.Q.value=.7;g2.gain.value=.12;s2.connect(bp);bp.connect(g2);g2.connect(master);s2.start(.3);nodi.push(s2)}
- function colpo(){const t=ac.currentTime,f0=[174,196,220,233][Math.floor(Math.random()*4)];
-  [[1,1],[2.71,.45],[5.18,.22],[8.4,.1]].forEach(([r,a])=>{[0,1.6].forEach(det=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f0*r+det*r;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a*.22,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+14/r**.35);o.connect(g);g.connect(master);o.start(t);o.stop(t+15)})})}
- function campane(){colpo();tim=setInterval(colpo,16000)}
- return{start(tipo,v){this.stop();if(!tipo)return;if(!ctx())return;vol(v);tipo==='pioggia'?pioggia():campane()},
-  stop(){clearInterval(tim);tim=null;nodi.forEach(n=>{try{n.stop()}catch(e){}});nodi=[]},vol(v){if(ac)vol(v)}}})();
-let medMuto=false;
-function medVolume(){return medMuto?0:(+document.getElementById('medVol').value/100)*.9}
-function aggMuto(){const m=document.getElementById('muto');m.textContent=medMuto?'🔇':'🔊';m.setAttribute('aria-label',medMuto?'Riattiva il suono':'Togli il suono');m.classList.toggle('off',medMuto)}
-document.getElementById('muto').onclick=()=>{medMuto=!medMuto;aggMuto();Suoni.vol(medVolume());if(medMuto)try{speechSynthesis.cancel()}catch(e){}};
+ document.getElementById('medVai').onclick=()=>medT?medStop():medGo()}
+function medStop(){clearTimeout(medT);medT=null;document.getElementById('medVai').textContent='Inizia';document.getElementById('medBarra').style.width='0'}
 function medGo(){const fr=MEDS[medSel][1],T=document.getElementById('medTesto'),B=document.getElementById('medBarra');let k=0;document.getElementById('medVai').textContent='Ferma';
- Suoni.start(medSfSel,medVolume());if(medVoceOn)parla(' ');document.getElementById('muto').hidden=false;aggMuto();
- (function step(){if(k>=fr.length){const fine='Resta qualche istante in silenzio. Quando vuoi, torna.';T.textContent=fine;parla(fine);clearTimeout(medT);medT=null;document.getElementById('medVai').textContent='Inizia';B.style.width='100%';setTimeout(()=>{if(!medT){Suoni.stop();document.getElementById('muto').hidden=true}},12000);return}
-  T.classList.add('via');setTimeout(()=>{T.textContent=fr[k];parla(fr[k]);T.classList.remove('via');B.style.width=((k+1)/fr.length*100)+'%';k++;medT=setTimeout(step,28000)},1200)})()}
+ (function step(){if(k>=fr.length){T.textContent='Resta qualche istante in silenzio. Quando vuoi, torna.';medStop();B.style.width='100%';return}
+  T.classList.add('via');setTimeout(()=>{T.textContent=fr[k];T.classList.remove('via');B.style.width=((k+1)/fr.length*100)+'%';k++;medT=setTimeout(step,28000)},1200)})()}
 
 // ===== IMPRONTA DI NASCITA =====
 const CHIAVI=["","iniziativa, talento e capacità di creare dal nulla","intuizione, saggezza silenziosa e profondità","creatività, bellezza e forza che fa germogliare","struttura, protezione e concretezza","insegnamento, guida e fiducia","scelta, relazione e cuore","movimento, volontà e conquista","equilibrio, verità e responsabilità","ricerca interiore, prudenza e saggezza","cambiamento, cicli e capacità di adattarsi","coraggio, dolcezza ferma e passione","pazienza, nuove prospettive e dono di sé","trasformazione, rinnovamento e coraggio di chiudere","armonia, guarigione e misura","magnetismo, passione e potere personale","liberazione, verità e rottura degli schemi","speranza, ispirazione e generosità","sensibilità, immaginazione e mondo dei sogni","gioia, calore e luce che si fa vedere","rinascita, vocazione e chiamata interiore","compimento, realizzazione e apertura al mondo","libertà, spontaneità e fiducia nel viaggio"];
@@ -1317,6 +1313,44 @@ function draw(){cx.clearRect(0,0,cv.width,cv.height);const dp=devicePixelRatio||
  cad=cad.filter(c=>c.l<1);for(const c of cad){c.l+=.025;const len=160*dp,x=c.x-c.l*400,y=c.y+c.l*200,g=cx.createLinearGradient(x,y,x+len,y-len/2);g.addColorStop(0,'rgba(255,255,255,'+(1-c.l)+')');g.addColorStop(1,'rgba(255,255,255,0)');cx.globalAlpha=1;cx.strokeStyle=g;cx.lineWidth=1.6;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+len,y-len/2);cx.stroke()}
  requestAnimationFrame(draw)}
 addEventListener('resize',size);size();draw();
+
+// ===== ALBERO GENEALOGICO =====
+function albero(){const A=document.getElementById('albero');if(!A)return;let det={};try{det=JSON.parse(ls.get('l27_albero')||'{}')}catch(e){}
+ const nomi=()=>{try{return JSON.parse(ls.get('l27_ant')||'{}')}catch(e){return{}}};let sel=-1;
+ const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const anno=t=>{const m=String(t||'').match(/(\d{4})/);return m?m[1]:''};
+ const gm=t=>{const m=String(t||'').match(/^\s*(\d{1,2})[\/\.\- ](\d{1,2})/);return m?(+m[1])+'/'+(+m[2]):''};
+ const tu=(L27S.profilo||{});
+ function card(i){const n=nomi()[i],d=det[i]||{},on=n!==undefined&&n!=='',y=[anno(d.nasc),anno(d.morte)].filter(Boolean).join(' – ');
+  return `<button type="button" class="alC${on?' on':''}${i===sel?' sel':''}" data-i="${i}"><small>${RUOLI[i].replace(/^(La|Il) /,'')}</small><b>${on?esc(n):'+ aggiungi'}</b>${y?`<i>${y}</i>`:''}</button>`}
+ function draw(){let h='<div class="alGen"><span class="alEt">Bisnonni</span><div class="alRiga g8">';for(let i=6;i<14;i++)h+=card(i);
+  h+='</div></div><div class="alGen"><span class="alEt">Nonni</span><div class="alRiga g4">';for(let i=2;i<6;i++)h+=card(i);
+  h+='</div></div><div class="alGen"><span class="alEt">Genitori</span><div class="alRiga g2">'+card(0)+card(1)+'</div></div>';
+  h+=`<div class="alGen"><div class="alTu">${esc(tu.nome||'Tu')}${tu.d?`<i>${tu.d}/${tu.m}/${tu.y}</i>`:''}</div></div>`;
+  A.innerHTML=h;A.querySelectorAll('.alC').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;form();draw()});fili()}
+ function form(){const F=document.getElementById('alForm');if(sel<0){F.innerHTML='';return}const d=det[sel]||{},n=nomi()[sel]||'';
+  F.innerHTML=`<div class="alBox"><div class="alTit">${RUOLI[sel]}</div>
+  <label class="lab" for="alN">Nome e cognome</label><input id="alN" value="${esc(n)}" placeholder="Es. Teresa Rossi">
+  <div class="row"><div><label class="lab" for="alNa">Nata/o il</label><input id="alNa" value="${esc(d.nasc)}" placeholder="gg/mm/aaaa"></div><div><label class="lab" for="alMo">Morta/o il</label><input id="alMo" value="${esc(d.morte)}" placeholder="gg/mm/aaaa"></div></div>
+  <label class="lab" for="alLu">Luogo</label><input id="alLu" value="${esc(d.luogo)}" placeholder="Dove è nata/o o ha vissuto">
+  <label class="lab" for="alNo">Lavoro, ricordi, storie</label><textarea id="alNo" rows="3" placeholder="Che lavoro faceva, cosa si racconta di lei o di lui">${esc(d.note)}</textarea>
+  <div class="alBt"><button type="button" class="btn" id="alOk">Salva</button><button type="button" class="btn2" id="alNo2">Chiudi</button></div></div>`;
+  document.getElementById('alOk').onclick=()=>{const N=nomi();const v=document.getElementById('alN').value.trim();if(v)N[sel]=v;else delete N[sel];ls.set('l27_ant',JSON.stringify(N));
+   det[sel]={nasc:alV('alNa'),morte:alV('alMo'),luogo:alV('alLu'),note:alV('alNo')};ls.set('l27_albero',JSON.stringify(det));sel=-1;form();draw();if(window.L27antRedraw)L27antRedraw();toast('Salvato nel tuo albero.')};
+  document.getElementById('alNo2').onclick=()=>{sel=-1;form();draw()};F.scrollIntoView({behavior:'smooth',block:'nearest'})}
+ function alV(id){return document.getElementById(id).value.trim()}
+ function fili(){const N=nomi(),out=[],P=[];for(let i=0;i<14;i++){const d=det[i]||{};P.push({r:RUOLI[i].toLowerCase(),n:N[i]||'',nasc:gm(d.nasc),morte:gm(d.morte)})}
+  if(tu.d)P.push({r:'tu',n:tu.nome||'',nasc:tu.d+'/'+tu.m,morte:''});
+  const prim=n=>n.trim().split(/\s+/)[0].toLowerCase(),gr={};P.forEach(p=>{if(p.n){const k=prim(p.n);(gr[k]=gr[k]||[]).push(p.r)}});
+  Object.entries(gr).forEach(([k,v])=>{if(v.length>1)out.push(`Il nome <b>${esc(k[0].toUpperCase()+k.slice(1))}</b> ritorna più volte: ${v.join(', ')}.`)});
+  const bd={};P.forEach(p=>{if(p.nasc)(bd[p.nasc]=bd[p.nasc]||[]).push(p.r)});Object.entries(bd).forEach(([k,v])=>{if(v.length>1)out.push(`Nati nello stesso giorno dell'anno (${k}): ${v.join(', ')}.`)});
+  const di=r=>r.startsWith('la ')?'della '+r.slice(3):r.startsWith('il ')?'del '+r.slice(3):'di '+r;
+  P.forEach(a=>{if(!a.morte)return;P.forEach(b=>{if(b!==a&&b.nasc===a.morte)out.push(`La morte ${di(a.r)} (${a.morte}) cade nel giorno del ${b.r==='tu'?'tuo compleanno':'compleanno '+di(b.r)}.`)})});
+  const md={};P.forEach(p=>{if(p.morte)(md[p.morte]=md[p.morte]||[]).push(p.r)});Object.entries(md).forEach(([k,v])=>{if(v.length>1)out.push(`Morti nello stesso giorno dell'anno (${k}): ${v.join(', ')}.`)});
+  const F=document.getElementById('fili');
+  F.innerHTML=out.length?`<small>I fili che ritornano</small><h3>${out.length===1?'Una coincidenza':out.length+' coincidenze'} nella tua famiglia</h3><ul>${out.map(x=>'<li>'+x+'</li>').join('')}</ul><p>Nomi che si ripetono e date che si richiamano sono fili da guardare con attenzione: raccontano legami che attraversano le generazioni. La psicogenealogia ti insegna a leggerli.</p>`
+   :`<small>I fili che ritornano</small><p>Quando inserisci nomi e date, qui compariranno i nomi che si ripetono e le date che coincidono nella tua famiglia.</p>`}
+ window.L27alberoRedraw=draw;draw()}
 
 // ===== DATI RICORDATI SUL TELEFONO =====
 function cambiaDati(){if(!confirm('Vuoi inserire un altro nome o un\'altra data di nascita?'))return;try{localStorage.removeItem('l27_profilo')}catch(e){}location.reload()}
