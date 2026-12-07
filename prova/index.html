@@ -507,6 +507,33 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .L27 .alFoto img,.L27 .alFoto>span{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid #f3d38a;display:flex;align-items:center;justify-content:center;font-size:10px;text-align:center;opacity:.9}
 .L27 .alFotoBt{cursor:pointer;display:inline-block}
 .L27 .alTogli{background:none;border:0;color:#f3d38a;text-decoration:underline;cursor:pointer;font:inherit;font-size:13px}
+.L27 .tempoBox{margin:16px 0;padding:20px;border-radius:20px;border:1.5px solid rgba(243,211,138,.6);background:rgba(8,12,30,.78);text-align:center}
+.L27 .tempoBox[hidden]{display:none}
+.L27 .tempoBox.next{border-color:#fff1c4;box-shadow:0 0 30px rgba(243,211,138,.35);animation:navGlow 2.6s ease-in-out infinite}
+.L27 .tempoBox small{display:block;color:#f3d38a;letter-spacing:.16em;text-transform:uppercase;font-size:11px}
+.L27 .tArc{margin:8px 0}
+.L27 .tArc span{display:block;font-family:'Instrument Serif',Georgia,serif;font-size:40px;color:#f3d38a;line-height:1}
+.L27 .tArc b{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:28px;color:#fff1c4}
+.L27 .tempoBox p{font-size:15px;line-height:1.6;margin:6px 0 0}
+.L27 .tempoDue{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.L27 .tempoDue .tempoBox{margin:0;padding:16px 12px}
+.L27 .tempoDue .tArc span{font-size:30px}.L27 .tempoDue .tArc b{font-size:20px}
+.L27 .tMesi{display:grid;gap:8px}
+.L27 .tM{display:grid;grid-template-columns:90px 1fr;gap:2px 10px;padding:12px 14px;border-radius:14px;background:rgba(5,8,18,.55);border:1px solid rgba(243,211,138,.25);text-align:left}
+.L27 .tM b{grid-row:span 2;color:#f3d38a;font-weight:500;text-transform:capitalize;align-self:center}
+.L27 .tM span{font-family:'Instrument Serif',Georgia,serif;font-size:18px;color:#fff1c4}
+.L27 .tM i{font-style:normal;font-size:13px;opacity:.85}
+.L27 .tM.ora{border-color:#f3d38a;background:rgba(243,211,138,.12)}
+.L27 .tCalNav{display:flex;justify-content:center;gap:12px;margin-bottom:8px}
+.L27 .tCalNav button{width:40px;height:40px;border-radius:50%;border:1px solid #f3d38a;background:none;color:#f3d38a;font-size:22px;cursor:pointer}
+.L27 .tCal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.L27 .tCal .gs{text-align:center;font-size:11px;color:#f3d38a}
+.L27 .tD{aspect-ratio:1;border-radius:10px;border:1px solid rgba(243,211,138,.25);background:rgba(5,8,18,.55);color:#ece6d8;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.L27 .tD b{font-weight:500;font-size:13px}.L27 .tD span{font-family:'Instrument Serif',Georgia,serif;font-size:12px;color:#f3d38a}
+.L27 .tD.ora{background:rgba(243,211,138,.2);border-color:#f3d38a}
+.L27 .tD.sel{box-shadow:0 0 0 2px #fff1c4}
+.L27 .pgImg{margin-top:10px;background:none;border:1px solid rgba(243,211,138,.6);color:#f3d38a;border-radius:999px;padding:8px 14px;font:500 13px Inter,sans-serif;cursor:pointer}
+.L27 .pg.nuova{box-shadow:0 0 0 2px #f3d38a,0 0 30px rgba(243,211,138,.4);transition:box-shadow 1s}
 .L27.dentro>section{display:none}
 .L27 .vista[hidden]{display:none}
 .L27 .homeTop{padding-top:80px;padding-bottom:120px}
@@ -658,7 +685,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
    <div class="hLuna rev"><canvas id="hLuna" width="460" height="460"></canvas></div>
    <div class="hFase rev" id="hFase"></div>
    <div class="hArc rev" id="hArc"></div>
-   <div class="hgrid"><a class="hcard rev" href="#oggi" data-st="oggi" style="--i:0"><div class="hbg" style="background-image:url(../img/falce.jpg)"></div><span class="hsim">☾</span><b>Cicli lunari e messaggio del giorno</b><i>La luna di stanotte, l'arcano e la frase del giorno, il rituale, il calendario del mese, le fasi lunari e la carta da estrarre.</i><u id="t-oggi"></u><em>Entra ›</em></a><a class="hcard rev" href="#chakra" data-st="chakra" style="--i:1"><div class="hbg" style="background-image:url(../img/piena.jpg)"></div><span class="hsim">❂</span><b>Chakra e cristalli</b><i>Il chakra di oggi con il suo rituale, l'affermazione e il cristallo giusto. I sette chakra e i miei cristalli.</i><u id="t-chakra"></u><em>Entra ›</em></a><a class="hcard rev" href="#cielo" data-st="cielo" style="--i:2"><div class="hbg" style="background-image:url(../img/sfera.jpg)"></div><span class="hsim">✧</span><b>Il mio cielo</b><i>Il tuo arcano di nascita, la luna in cui sei nata/o e le tue lune di potere del 2027.</i><u id="t-cielo"></u><em>Entra ›</em></a><a class="hcard rev" href="#ruota" data-st="ruota" style="--i:3"><div class="hbg" style="background-image:url(../img/albero.jpg)"></div><span class="hsim">☸</span><b>La ruota dell'anno</b><i>Gli otto passaggi dell'anno, da Yule a Samhain, con il loro significato e un rito per ognuno.</i><u id="t-ruota"></u><em>Entra ›</em></a><a class="hcard rev" href="#radici" data-st="radici" style="--i:4"><div class="hbg" style="background-image:url(../img/bosco.jpg)"></div><span class="hsim">❦</span><b>Radici</b><i>Le candele dei tuoi antenati, il tuo albero genealogico con le foto e le date della famiglia.</i><u id="t-radici"></u><em>Entra ›</em></a><a class="hcard rev" href="#benessere" data-st="benessere" style="--i:5"><div class="hbg" style="background-image:url(../img/monte.jpg)"></div><span class="hsim">❋</span><b>Benessere</b><i>Il tuo ciclo e le sue stagioni, il respiro guidato, le meditazioni e le pratiche per calma, sonno e ansia.</i><u id="t-benessere"></u><em>Entra ›</em></a><a class="hcard rev" href="#diario" data-st="diario" style="--i:6"><div class="hbg" style="background-image:url(../img/notte.jpg)"></div><span class="hsim">✎</span><b>Diario</b><i>Le tue pagine, le intenzioni di luna nuova e luna piena, gli stati d'animo e le sincronicità.</i><u id="t-diario"></u><em>Entra ›</em></a></div>
+   <div class="hgrid"><a class="hcard rev" href="#oggi" data-st="oggi" style="--i:0"><div class="hbg" style="background-image:url(../img/falce.jpg)"></div><span class="hsim">☾</span><b>Cicli lunari e messaggio del giorno</b><i>La luna di stanotte, l'arcano e la frase del giorno, il rituale, il calendario del mese, le fasi lunari e la carta da estrarre.</i><u id="t-oggi"></u><em>Entra ›</em></a><a class="hcard rev" href="#chakra" data-st="chakra" style="--i:1"><div class="hbg" style="background-image:url(../img/piena.jpg)"></div><span class="hsim">❂</span><b>Chakra e cristalli</b><i>Il chakra di oggi con il suo rituale, l'affermazione e il cristallo giusto. I sette chakra e i miei cristalli.</i><u id="t-chakra"></u><em>Entra ›</em></a><a class="hcard rev" href="#cielo" data-st="cielo" style="--i:2"><div class="hbg" style="background-image:url(../img/sfera.jpg)"></div><span class="hsim">✧</span><b>Il mio cielo</b><i>Il tuo arcano di nascita, la luna in cui sei nata/o, il tuo anno, il tuo mese e il tuo giorno personali e le tue lune di potere del 2027.</i><u id="t-cielo"></u><em>Entra ›</em></a><a class="hcard rev" href="#ruota" data-st="ruota" style="--i:3"><div class="hbg" style="background-image:url(../img/albero.jpg)"></div><span class="hsim">☸</span><b>La ruota dell'anno</b><i>Gli otto passaggi dell'anno, da Yule a Samhain, con il loro significato e un rito per ognuno.</i><u id="t-ruota"></u><em>Entra ›</em></a><a class="hcard rev" href="#radici" data-st="radici" style="--i:4"><div class="hbg" style="background-image:url(../img/bosco.jpg)"></div><span class="hsim">❦</span><b>Radici</b><i>Le candele dei tuoi antenati, il tuo albero genealogico con le foto e le date della famiglia.</i><u id="t-radici"></u><em>Entra ›</em></a><a class="hcard rev" href="#benessere" data-st="benessere" style="--i:5"><div class="hbg" style="background-image:url(../img/monte.jpg)"></div><span class="hsim">❋</span><b>Benessere</b><i>Il tuo ciclo e le sue stagioni, il respiro guidato, le meditazioni e le pratiche per calma, sonno e ansia.</i><u id="t-benessere"></u><em>Entra ›</em></a><a class="hcard rev" href="#diario" data-st="diario" style="--i:6"><div class="hbg" style="background-image:url(../img/notte.jpg)"></div><span class="hsim">✎</span><b>Diario</b><i>Le tue pagine, le intenzioni di luna nuova e luna piena, gli stati d'animo e le sincronicità.</i><u id="t-diario"></u><em>Entra ›</em></a></div>
    <div class="hLink"><a href="https://piumarosa.com/pages/academia-olistica-dellanima" target="_blank" rel="noopener"><span>🎓</span>Accademia</a><a href="https://piumarosa.com" target="_blank" rel="noopener"><span>🛍</span>Shop</a></div>
   </div>
  </section>
@@ -784,6 +811,23 @@ body{padding-bottom:env(safe-area-inset-bottom)}
    <div class="nascita rev" id="nascita"></div>
    <button class="share rev" type="button" data-share="nascita"><span>✦</span> Condividi la tua impronta di nascita e tagga <b>@elena_ronzio</b></button>
    <a class="ticker rev" href="https://piumarosa.com/pages/academia-olistica-dellanima" target="_blank" rel="noopener"><span class="tkIn"><span>✦ Per andare più a fondo: <b>La tua Mappa dei Talenti</b> · Scopri il corso di Mappa dei Talenti ›</span><span>✦ Informazioni: info@elenaronzio.it</span><span>✦ Per andare più a fondo: <b>La tua Mappa dei Talenti</b> · Scopri il corso di Mappa dei Talenti ›</span><span>✦ Informazioni: info@elenaronzio.it</span><span>✦ Per andare più a fondo: <b>La tua Mappa dei Talenti</b> · Scopri il corso di Mappa dei Talenti ›</span><span>✦ Informazioni: info@elenaronzio.it</span><span>✦ Per andare più a fondo: <b>La tua Mappa dei Talenti</b> · Scopri il corso di Mappa dei Talenti ›</span><span>✦ Informazioni: info@elenaronzio.it</span></span></a>
+  </div>
+ </section><section class="foto blocco" style="--t:#1a1030" id="s-tempo"><div class="bg" style="background-image:url(../img/notte.jpg)"></div>
+  <div class="wrap">
+   <div class="ava sez rev"><img src="../img/elena.jpg" alt="Elena Ronzio"></div>
+   <h2 class="big rev">Il tuo tempo <em class="oro">personale</em></h2>
+   <p class="lead rev">La tua data di nascita non parla solo di chi sei: dice anche che energia attraversi in ogni anno, in ogni mese e in ogni giorno. Qui la leggi attraverso gli arcani maggiori.</p>
+   <div class="guida rev"><div class="gt">✦ Come si usa</div><ol><li><b>1</b><span>Leggi il tuo anno: è il tema che ti accompagna per tutti i dodici mesi.</span></li><li><b>2</b><span>Leggi il tuo mese e il tuo giorno: sono le sfumature che cambiano il ritmo dentro l'anno.</span></li><li><b>3</b><span>Più sotto trovi l'arcano di ogni mese del 2027 e il calendario dei giorni: tocca un giorno per leggerlo.</span></li></ol></div>
+   <div class="tempoBox rev" id="tAnno"></div>
+   <div class="tempoBox rev" id="tAnnoNext"></div>
+   <div class="tempoDue rev"><div class="tempoBox" id="tMese"></div><div class="tempoBox" id="tGiorno"></div></div>
+   <button class="share rev" type="button" id="tShare"><span>✦</span> Salva o condividi il tuo anno e tagga <b>@elena_ronzio</b></button>
+   <h3 class="sub3 rev">I tuoi mesi del 2027</h3>
+   <div class="tMesi rev" id="tMesi"></div>
+   <h3 class="sub3 rev">I tuoi giorni di <span id="tCalTit"></span></h3>
+   <div class="tCalNav rev"><button type="button" id="tPrev">‹</button><button type="button" id="tNext">›</button></div>
+   <div class="tCal rev" id="tCal"></div>
+   <div class="tempoBox rev" id="tGSel"></div>
   </div>
  </section><section class="foto blocco" style="--t:#251b06" id="s-potere"><div class="bg" style="background-image:url(../img/piena.jpg)"></div>
   <div class="wrap">
@@ -954,6 +998,8 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 
  
 
+ 
+
 
 
 
@@ -1066,7 +1112,7 @@ function apri(nome,d,m,y,auto){
  // STATI
  const S=document.getElementById('stati'),PR=document.getElementById('pratica');
  STATI.forEach((s,i)=>{const b=document.createElement('button');b.className='st';b.innerHTML='<span>'+s[0]+'</span>'+s[1];b.onclick=()=>{S.querySelectorAll('.st').forEach(x=>x.classList.remove('att'));b.classList.add('att');PR.classList.remove('on');void PR.offsetWidth;PR.innerHTML='<h3>'+s[2]+'</h3>'+(s[4]?'<div class="resp">Respira</div>':'')+'<p>'+s[3]+'</p>';PR.insertAdjacentHTML('beforeend',crCard(MOODCR[i],'Il cristallo che ti accompagna'));PR.classList.add('on')};S.appendChild(b)});
- contaAlla();fasiRender();diario();ruota();antenati();L27S.profilo={nome,d,m,y};albero();chakra();respiro();meditazioni();porte();crGriglia();impronta(d,m,y);simbolo();ritoGiorno();sincro();medNote();intenzione();mappa();lunaNascita(d,m,y);
+ contaAlla();fasiRender();diario();ruota();antenati();L27S.profilo={nome,d,m,y};albero();chakra();respiro();meditazioni();porte();crGriglia();impronta(d,m,y);tempo(d,m,y);simbolo();ritoGiorno();sincro();medNote();intenzione();mappa();lunaNascita(d,m,y);
  L27S.dati=dati;L27S.frase=FRASI[ao];
  document.getElementById('icsPot').onclick=()=>ics(true);document.getElementById('icsTutte').onclick=()=>ics(false);
  document.getElementById('cVai').onclick=leggiCiclo;document.getElementById('cNo').onclick=senzaCiclo;
@@ -1129,9 +1175,9 @@ const UMORI=["Serena/o","Stanca/o","In ansia","Ispirata/o","Triste","Arrabbiata/
 let umore='';
 function diario(){const k=idxFase(fase(new Date()));document.getElementById('dq').innerHTML='<small>La domanda della '+FASI[k][0].toLowerCase()+'</small>'+DOM[k];
  const U=document.getElementById('umori');U.innerHTML='';UMORI.forEach(u=>{const b=document.createElement('button');b.type='button';b.textContent=u;b.onclick=()=>{umore=u;U.querySelectorAll('button').forEach(x=>x.classList.toggle('att',x===b))};U.appendChild(b)});
- document.getElementById('dSalva').onclick=()=>{const t=document.getElementById('dTesto').value.trim();if(!t)return;const pg=JSON.parse(ls.get('l27_diario')||'[]');const d=new Date();pg.unshift({d:d.toISOString(),f:FASI[idxFase(fase(d))][0],u:umore,t});ls.set('l27_diario',JSON.stringify(pg.slice(0,200)));document.getElementById('dTesto').value='';pagine();mappa()};pagine()}
+ document.getElementById('dSalva').onclick=()=>{const t=document.getElementById('dTesto').value.trim();if(!t){toast('Scrivi qualcosa prima di salvare.');return}const pg=JSON.parse(ls.get('l27_diario')||'[]');const d=new Date();pg.unshift({d:d.toISOString(),f:FASI[idxFase(fase(d))][0],u:umore,t});ls.set('l27_diario',JSON.stringify(pg.slice(0,200)));document.getElementById('dTesto').value='';pagine();mappa();toast('✦ Pagina salvata nel tuo diario. La trovi qui sotto.');const pr=document.querySelector('#pagine .pg');if(pr){pr.classList.add('nuova');pr.scrollIntoView({behavior:'smooth',block:'center'})}};pagine()}
 function pagine(){const P=document.getElementById('pagine'),pg=JSON.parse(ls.get('l27_diario')||'[]');P.innerHTML='';
- pg.forEach(x=>{const d=new Date(x.d),el=document.createElement('div');el.className='pg';el.innerHTML='<div class="h"><span>'+fmt(d)+' '+d.getFullYear()+'</span><span>'+x.f+(x.u?' · '+x.u:'')+'</span></div>';const p=document.createElement('p');p.textContent=x.t;el.appendChild(p);P.appendChild(el)})}
+ pg.forEach(x=>{const d=new Date(x.d),el=document.createElement('div');el.className='pg';el.innerHTML='<div class="h"><span>'+fmt(d)+' '+d.getFullYear()+'</span><span>'+x.f+(x.u?' · '+x.u:'')+'</span></div>';const p=document.createElement('p');p.textContent=x.t;el.appendChild(p);const bi=document.createElement('button');bi.type='button';bi.className='pgImg';bi.textContent='📷 Salva questa pagina come immagine';bi.onclick=()=>storia({kick:'Il mio diario · '+fmt(d)+' '+d.getFullYear(),titolo:x.u||x.f,testo:x.t,bg:'notte.jpg'});el.appendChild(bi);P.appendChild(el)})}
 
 // ===== LUNA DI NASCITA =====
 const NASC=[["Anima di semina","Sei nata/o nel buio fertile della luna nuova. Hai un talento naturale per cominciare e senti prima degli altri quello che sta per nascere. La tua forza cresce nel silenzio: hai bisogno di tempo per te prima di mostrarti al mondo."],
@@ -1231,7 +1277,7 @@ async function storia(o){toast('Sto preparando la tua immagine…');try{await co
 function mostraStoria(blob){const nome='anima-mundi-elena-ronzio.jpg',f=new File([blob],nome,{type:'image/jpeg'}),url=URL.createObjectURL(blob);
  const ov=document.createElement('div');ov.className='stOv';
  const puoi=!!(navigator.canShare&&navigator.canShare({files:[f]}));
- ov.innerHTML='<div class="stBox"><img alt="La tua immagine da condividere"><p class="stTip">Tieni premuto sull\'immagine e scegli <b>Salva immagine</b>, oppure usa i pulsanti qui sotto. Poi caricala nelle tue storie e tagga <b>@elena_ronzio</b>.</p><div class="stBt">'+(puoi?'<button type="button" class="stSh">Condividi</button>':'')+'<a class="stDl" download="'+nome+'">Scarica</a><button type="button" class="stX">Chiudi</button></div></div>';
+ ov.innerHTML='<div class="stBox"><img alt="La tua immagine da condividere"><p class="stTip">Tieni premuto sull\'immagine e scegli <b>Salva immagine</b>, usa i pulsanti qui sotto oppure fai uno <b>screenshot</b>. Poi caricala nelle tue storie e tagga <b>@elena_ronzio</b>: la ricondivido.</p><div class="stBt">'+(puoi?'<button type="button" class="stSh">Condividi</button>':'')+'<a class="stDl" download="'+nome+'">Scarica</a><button type="button" class="stX">Chiudi</button></div></div>';
  ov.querySelector('img').src=url;ov.querySelector('.stDl').href=url;
  const chiudi=()=>{ov.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
  ov.querySelector('.stX').onclick=chiudi;ov.addEventListener('click',e=>{if(e.target===ov)chiudi()});
@@ -1474,11 +1520,37 @@ function homeDati(){const P=L27S.profilo||{},oggi=new Date(),p=fase(oggi);
  T('oggi',nomeFase(p)+' · arcano '+ARC[ao]);
  try{const ck=CHAKRA[(oggi.getDay()+6)%7];T('chakra','Oggi: '+ck[1].toLowerCase().replace('chakra','chakra')+' · cristallo '+ck[6])}catch(e){}
  try{const k=L27S.chiave;const td=oggi.toISOString().slice(0,10);const nx=(L27S.dati||[]).filter(x=>x.pot&&x.data>=td)[0];
-  T('cielo','Il tuo arcano: '+ARC[k]+(nx?' · prossima luna di potere '+(+nx.data.slice(8))+' '+MESI[+nx.data.slice(5,7)-1]:''))}catch(e){}
+  const an=L27S.annoNext||[],ao2=L27S.annoOra||[];T('cielo','Il tuo arcano: '+ARC[k]+(oggi.getMonth()>=9&&an[1]?' · nel '+an[0]+' il tuo anno è '+ARC[an[1]]:(ao2[1]?' · il tuo anno: '+ARC[ao2[1]]:'')))}catch(e){}
  try{const td=oggi.toISOString().slice(0,10);const sb=SABBA.find(x=>x[1]>=td);if(sb)T('ruota','Prossimo passaggio: '+sb[0]+' · '+(+sb[1].slice(8))+' '+MESI[+sb[1].slice(5,7)-1])}catch(e){}
  try{const N=JSON.parse(ls.get('l27_ant')||'{}');const n=Object.values(N).filter(x=>x!==undefined).length;T('radici',n?n+(n===1?' candela accesa':' candele accese')+' su 14':'Accendi le candele della tua linea')}catch(e){}
  try{const c=JSON.parse(ls.get('l27_ciclo')||'null');if(c&&c.v){const g=Math.floor((oggi-new Date(c.v))/864e5);if(g>=0)T('benessere','Giorno '+(g%(+c.L||28)+1)+' del tuo ciclo · respiro e calma')}}catch(e){}
  try{const D=JSON.parse(ls.get('l27_diario')||'[]');T('diario',D.length?D.length+(D.length===1?' pagina scritta':' pagine scritte'):'Scrivi la tua prima pagina')}catch(e){}}
+
+// ===== TEMPO PERSONALE =====
+const ANNO=["","Un anno di inizi. Si apre un ciclo nuovo e quello che avvii adesso ha la forza di durare. Smetti di aspettare il momento perfetto e comincia con gli strumenti che hai: è l'azione a mostrarti la strada.","Un anno di ascolto e di gestazione. Molto lavora sotto la superficie tra studio, sogni e intuizioni. Non tutto va mostrato subito: custodisci quello che stai capendo finché non è maturo.","Un anno di fioritura e di creatività. Le idee prendono corpo, il corpo chiede cura e bellezza, le relazioni si fanno più feconde. È il tempo di far crescere quello che hai seminato.","Un anno per costruire basi solide. Casa, lavoro, denaro e confini chiedono ordine e decisioni chiare. Quello che strutturi adesso ti sostiene per gli anni che verranno.","Un anno di insegnamento e di guida. Incontri maestri, percorsi di studio e persone che ti indicano una via, oppure sei tu a trasmettere quello che sai. Chiediti a quale tradizione vuoi appartenere.","Un anno di scelte del cuore. Relazioni, alleanze e direzioni ti chiedono di scegliere con sincerità. Ogni sì detto davvero contiene anche un no: è lì che ritrovi la tua libertà.","Un anno di movimento e di conquista. Viaggi, cambi di passo e obiettivi raggiunti con la tua volontà. Tieni salde le redini: la direzione la decidi tu.","Un anno di equilibrio e di verità. Contratti, decisioni e conti in sospeso arrivano a un chiarimento. Raccogli ciò che è giusto e restituisci ciò che non ti appartiene.","Un anno di ricerca interiore. Il ritmo rallenta per farti sentire cosa conta davvero. Meno rumore e più profondità: le risposte arrivano nel silenzio e nella solitudine scelta.","Un anno di cambiamenti e di nuovi cicli. Le situazioni girano, a volte all'improvviso. Smetti di trattenere e lasciati portare: quello che finisce fa spazio a ciò che sta arrivando.","Un anno di coraggio e di potere personale. Ti viene chiesto di guardare in faccia istinto, rabbia e desiderio e di guidarli con dolcezza ferma. La tua forza cresce quando smetti di forzare.","Un anno per cambiare prospettiva. Alcune cose si fermano o rallentano e proprio lì vedi quello che prima ti sfuggiva. Accetta la pausa: sta preparando un passaggio importante.","Un anno di trasformazione profonda. Qualcosa si chiude per sempre: abitudini, ruoli, legami ormai esauriti. Taglia quello che è finito e il nuovo troverà terreno libero.","Un anno di guarigione e di armonia. Il tempo giusto, la misura giusta, gli incontri giusti. Ricuci, concilia e unisci con pazienza ciò che sembrava lontano.","Un anno di passione e di potere. Desiderio, denaro e magnetismo crescono, insieme alla tentazione di legarti a ciò che ti consuma. Riconosci i tuoi legami e scegli quelli che ti lasciano libera/o.","Un anno di liberazione. Strutture che non reggono più crollano, a volte di colpo, e lasciano entrare luce. Quello che cade non era casa tua: fai spazio alla verità.","Un anno di speranza e di rinascita. Si riapre la fiducia e arrivano ispirazione, protezione e la sensazione di essere al posto giusto. Lascia scorrere i tuoi doni senza misurarli.","Un anno di sensibilità e di sogni. Emozioni, memorie e intuizioni affiorano con forza e non tutto è chiaro subito. Fidati del tuo sentire e attraversa le nebbie un passo alla volta.","Un anno di luce e di gioia. È il tempo di mostrarti, di raccogliere riconoscimenti e di stare bene con chi ami. Lascia che il tuo calore arrivi agli altri.","Un anno di risveglio e di chiamata. Qualcosa ti chiama a una vita nuova, a una vocazione o a fare pace con il passato. Rispondi: è il momento di rinascere a te stessa/o.","Un anno di compimento. Un grande ciclo si chiude e porta i suoi frutti: realizzazioni, viaggi, apertura al mondo. Celebra la strada fatta prima di ricominciare.","Un anno di libertà e di salti nel vuoto. Strade nuove, incontri imprevisti e voglia di partire. Porta con te solo l'essenziale e fidati del viaggio."];
+const MESE=["","Mese per cominciare: avvia la cosa che rimandi da più tempo.","Mese di ascolto: osserva, studia e prenditi tempo prima di decidere.","Mese fertile: dai corpo a un'idea e cura la tua bellezza.","Mese per mettere ordine in conti, spazi e confini.","Mese di incontri che insegnano: chiedi un consiglio o dallo tu.","Mese di scelte: ascolta cosa desideri davvero.","Mese di azione: muoviti verso un obiettivo preciso.","Mese di chiarezza: decidi, firma, chiudi i conti in sospeso.","Mese per rientrare in te: meno impegni e più silenzio.","Mese di cambiamenti: lascia girare la ruota senza opporti.","Mese di coraggio: affronta con calma quello che temi.","Mese di pausa feconda: cambia punto di vista prima di agire.","Mese per tagliare il superfluo e chiudere ciò che è finito.","Mese di armonia: ricuci un rapporto e rispetta i tuoi tempi.","Mese magnetico: usa il tuo potere senza farti possedere.","Mese di verità: lascia cadere ciò che non regge.","Mese di fiducia: coltiva un sogno e lascialo respirare.","Mese di sogni e intuizioni: annota tutto quello che senti.","Mese luminoso: mostrati e goditi le persone che ami.","Mese di risveglio: rispondi a una chiamata che senti da tempo.","Mese di compimento: porta a termine e celebra.","Mese di libertà: lascia spazio all'imprevisto."];
+const GPERS=["","Oggi inizia: fai il primo passo.","Oggi ascolta più di quanto parli.","Oggi crea e prenditi cura di te.","Oggi metti ordine e tieni il punto.","Oggi chiedi un consiglio o regalane uno.","Oggi scegli con il cuore.","Oggi agisci senza esitare.","Oggi sii giusta/o anche con te.","Oggi ritagliati un'ora di silenzio.","Oggi accogli il cambiamento.","Oggi usa la dolcezza ferma.","Oggi guarda la situazione da un altro lato.","Oggi lascia andare una cosa finita.","Oggi rallenta e trova la misura.","Oggi riconosci cosa ti tiene legata/o.","Oggi di' la verità.","Oggi concediti di sperare.","Oggi fidati dell'intuito.","Oggi brilla senza chiedere permesso.","Oggi ascolta la tua chiamata.","Oggi chiudi un cerchio.","Oggi lasciati sorprendere."];
+function tempo(d,m,y){const oggi=new Date(),Y=oggi.getFullYear(),M=oggi.getMonth()+1;
+ const annoP=a=>red(sd(String(d)+String(m)+a)),meseP=(a,mm)=>red(annoP(a)+mm),giornoP=(a,mm,gg)=>red(meseP(a,mm)+gg);
+ const box=(lab,k,t,big)=>`<small>${lab}</small><div class="tArc"><span>${ROM[k]}</span><b>${ARC[k]}</b></div><p>${t}</p>`;
+ const ay=annoP(Y),an=annoP(Y+1);L27S.annoNext=[Y+1,an];L27S.annoOra=[Y,ay];
+ document.getElementById('tAnno').innerHTML=box('Il tuo anno '+Y,ay,ANNO[ay]);
+ const nx=document.getElementById('tAnnoNext');
+ if(M>=10){nx.hidden=false;nx.classList.add('next');nx.innerHTML=box('Dal 1° gennaio entri nel tuo anno '+(Y+1),an,ANNO[an])}else nx.hidden=true;
+ const mp=meseP(Y,M),gp=giornoP(Y,M,oggi.getDate());
+ document.getElementById('tMese').innerHTML=box('Il tuo mese di '+MESI[M-1],mp,MESE[mp]);
+ document.getElementById('tGiorno').innerHTML=box('Il tuo giorno',gp,GPERS[gp]);
+ const MY=M>=10?Y+1:Y;document.querySelector('#s-tempo h3.sub3').textContent='I tuoi mesi del '+MY;
+ document.getElementById('tMesi').innerHTML=MESI.map((n,i)=>{const k=meseP(MY,i+1);return `<div class="tM${MY===Y&&i+1===M?' ora':''}"><b>${n}</b><span>${ROM[k]} · ${ARC[k]}</span><i>${MESE[k]}</i></div>`}).join('');
+ let cy=Y,cm=M;
+ function cal(){document.getElementById('tCalTit').textContent=MESI[cm-1]+' '+cy;const C=document.getElementById('tCal');let h=['L','M','M','G','V','S','D'].map(x=>`<div class="gs">${x}</div>`).join('');
+  const pr=(new Date(cy,cm-1,1).getDay()+6)%7;for(let i=0;i<pr;i++)h+='<div></div>';const n=new Date(cy,cm,0).getDate();
+  for(let g=1;g<=n;g++){const k=giornoP(cy,cm,g),od=g===oggi.getDate()&&cm===M&&cy===Y;h+=`<button type="button" class="tD${od?' ora':''}" data-g="${g}"><b>${g}</b><span>${ROM[k]}</span></button>`}
+  C.innerHTML=h;C.querySelectorAll('.tD').forEach(b=>b.onclick=()=>{const g=+b.dataset.g,k=giornoP(cy,cm,g);C.querySelectorAll('.tD').forEach(x=>x.classList.toggle('sel',x===b));
+   document.getElementById('tGSel').innerHTML=box(g+' '+MESI[cm-1]+' '+cy,k,GPERS[k].replace(/^Oggi/,'In questo giorno'))})}
+ document.getElementById('tPrev').onclick=()=>{cm--;if(cm<1){cm=12;cy--}cal()};document.getElementById('tNext').onclick=()=>{cm++;if(cm>12){cm=1;cy++}cal()};cal();
+ document.getElementById('tGSel').innerHTML='<small>Tocca un giorno del calendario</small><p>Leggerai l\'arcano personale di quel giorno.</p>';
+ document.getElementById('tShare').onclick=()=>{const [yy,kk]=M>=10?[Y+1,an]:[Y,ay];storia({kick:'Il mio anno '+yy,titolo:ROM[kk]+' · '+ARC[kk],testo:ANNO[kk],bg:'notte.jpg'})}}
 
 // ===== ALBERO GENEALOGICO (5 generazioni, foto) =====
 function albero(){const A=document.getElementById('albero');if(!A)return;let det={};try{det=JSON.parse(ls.get('l27_albero')||'{}')}catch(e){}
