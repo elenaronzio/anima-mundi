@@ -472,6 +472,41 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .L27 .fili h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:24px;color:#fff1c4;margin:4px 0 8px}
 .L27 .fili ul{margin:0 0 10px;padding-left:18px;font-size:14px;line-height:1.5}
 .L27 .fili p{font-size:14px;margin:6px 0 0}
+.L27 .ticker{display:block;overflow:hidden;white-space:nowrap;margin:26px -20px;padding:12px 0;border-top:1px solid rgba(243,211,138,.55);border-bottom:1px solid rgba(243,211,138,.55);background:rgba(5,8,18,.6);color:#ece6d8;text-decoration:none;font-size:14px}
+.L27 .ticker .tkIn{display:inline-block;animation:tkScorri 38s linear infinite}
+.L27 .ticker .tkIn>span{padding:0 22px}
+.L27 .ticker b{color:#f3d38a;font-weight:500}
+@keyframes tkScorri{to{transform:translateX(-50%)}}
+.L27 .albero{display:block!important}
+.L27 .alTool{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin-bottom:6px}
+.L27 .alTool span{flex:1;font-size:12px;color:#f3d38a;letter-spacing:.08em}
+.L27 .alTool button{width:36px;height:36px;border-radius:50%;border:1px solid #f3d38a;background:rgba(11,17,40,.8);color:#f3d38a;font-size:20px;cursor:pointer}
+.L27 .alScroll{overflow:auto;-webkit-overflow-scrolling:touch;border-radius:20px;border:1px solid rgba(243,211,138,.35);background:radial-gradient(ellipse at 50% 100%,rgba(243,211,138,.12),rgba(5,8,18,.7) 60%);max-height:70vh}
+.L27 .alSize{position:relative;margin:0 auto}
+.L27 .alIn{position:absolute;left:0;top:0;transform-origin:0 0}
+.L27 .alSvg{position:absolute;inset:0}
+.L27 .alRamo{fill:none;stroke:rgba(201,168,76,.75);stroke-linecap:round}
+.L27 .alTronco{stroke:#c9a84c;stroke-width:16;stroke-linecap:round}
+.L27 .alRad{fill:none;stroke:rgba(201,168,76,.6);stroke-width:5;stroke-linecap:round}
+.L27 .alFoglia{fill:#f3d38a;opacity:.25;animation:fogl 4s ease-in-out infinite}
+@keyframes fogl{50%{opacity:.7}}
+.L27 .alN{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0;color:#ece6d8;cursor:pointer;width:82px}
+.L27 .alO{width:calc(var(--r)*2);height:calc(var(--r)*2);border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#0b1128;border:2px dashed rgba(243,211,138,.6);box-shadow:0 0 0 4px rgba(5,8,18,.6)}
+.L27 .alO img{width:100%;height:100%;object-fit:cover}
+.L27 .alO b{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:calc(var(--r)*.95);color:#f3d38a}
+.L27 .alO b.piu{opacity:.6}
+.L27 .alN.on .alO{border:2.5px solid #f3d38a;box-shadow:0 0 18px rgba(243,211,138,.55),0 0 0 4px rgba(5,8,18,.6)}
+.L27 .alN.sel .alO{box-shadow:0 0 0 4px #fff1c4,0 0 26px rgba(243,211,138,.8)}
+.L27 .alN small{margin-top:5px;font-size:14px;line-height:1.1;background:rgba(5,8,18,.75);padding:2px 6px;border-radius:999px;max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.L27 .alN i{font-style:normal;font-size:12px;opacity:.8}
+.L27 .tuN .alO{background:linear-gradient(135deg,#b8923a,#fff1c4,#b8923a);border:0}
+.L27 .tuN .alO b{color:#1a1408}
+.L27 .tuN small{color:#fff1c4;font-family:'Instrument Serif',Georgia,serif;font-size:20px}
+.L27 .alSub{font-size:13px;opacity:.8;margin:0 0 10px}
+.L27 .alFoto{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.L27 .alFoto img,.L27 .alFoto>span{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid #f3d38a;display:flex;align-items:center;justify-content:center;font-size:10px;text-align:center;opacity:.9}
+.L27 .alFotoBt{cursor:pointer;display:inline-block}
+.L27 .alTogli{background:none;border:0;color:#f3d38a;text-decoration:underline;cursor:pointer;font:inherit;font-size:13px}
 .L27.dentro>section{display:none}
 .L27 .vista[hidden]{display:none}
 .L27 .homeTop{padding-top:80px;padding-bottom:120px}
@@ -483,7 +518,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .L27 .hArc{text-align:center;font-size:15px;margin:8px auto 26px;max-width:420px}
 .L27 .hArc b{color:#fff1c4;font-weight:500}
 .L27 .hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:640px;margin:0 auto}
-.L27 .hcard{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:190px;padding:14px;border-radius:20px;overflow:hidden;border:1.5px solid rgba(243,211,138,.7);text-decoration:none;color:#ece6d8;box-shadow:0 14px 34px rgba(0,0,0,.45);transition:transform .3s,box-shadow .3s}
+.L27 .hcard{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:250px;padding-top:56px!important;padding:14px;border-radius:20px;overflow:hidden;border:1.5px solid rgba(243,211,138,.7);text-decoration:none;color:#ece6d8;box-shadow:0 14px 34px rgba(0,0,0,.45);transition:transform .3s,box-shadow .3s}
 .L27 .hcard:active{transform:scale(.97)}
 .L27 .hcard .hbg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.7;transform:scale(1.05);animation:zoom 24s ease-in-out infinite alternate}
 .L27 .hcard::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,18,.15),rgba(5,8,18,.55) 45%,rgba(5,8,18,.95))}
@@ -492,6 +527,10 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 @keyframes brillaSim{50%{opacity:.55;transform:scale(1.12)}}
 .L27 .hcard b{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:24px;line-height:1.05;color:#fff1c4}
 .L27 .hcard i{font-style:normal;font-size:12.5px;line-height:1.35;margin-top:4px;opacity:.92}
+.L27 .hcard u{text-decoration:none;font-size:12px;color:#fff1c4;margin-top:6px;padding-top:6px;border-top:1px solid rgba(243,211,138,.3)}
+.L27 .hcard u:empty{display:none}
+.L27 .hLink{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:640px;margin:14px auto 0}
+.L27 .hLink a{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:999px;text-decoration:none;font:500 15px Inter,sans-serif;letter-spacing:.06em;color:#1a1408;background:linear-gradient(90deg,#b8923a,#fff1c4,#b8923a);box-shadow:0 0 22px rgba(243,211,138,.35)}
 .L27 .hcard em{font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#f3d38a;margin-top:8px}
 .L27 .hcard[data-st=oggi]{grid-column:1/-1;min-height:210px}
 .L27 .hcard.rev{transition-delay:calc(var(--i)*.08s)}
@@ -500,9 +539,10 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .L27 .stTop span{font-family:'Instrument Serif',Georgia,serif;font-size:22px;color:#fff1c4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .L27 .stanza .blocco{padding-top:60px}
 .L27 .stFine{text-align:center;padding:30px 20px 130px}
-.L27 .rapidi a{width:auto!important;height:auto!important;flex-direction:row!important;gap:6px;padding:9px 13px;border-radius:999px!important;animation:lampeggia 1.8s ease-in-out infinite}
+.L27 .rapidi a{width:auto!important;height:auto!important;flex-direction:row!important;gap:5px;padding:6px 10px;border-radius:999px!important;animation:lampeggia 1.8s ease-in-out infinite}
 .L27 .rapidi a:nth-child(2){animation-delay:.9s}
-.L27 .rapidi span{font-size:11px!important;margin-top:0!important;letter-spacing:.1em}
+.L27 .rapidi svg{width:15px!important;height:15px!important}
+.L27 .rapidi span{font-size:9.5px!important;margin-top:0!important;letter-spacing:.1em}
 @keyframes lampeggia{0%,100%{box-shadow:0 0 6px rgba(243,211,138,.35);background:rgba(11,17,40,.92);color:#f3d38a}50%{box-shadow:0 0 26px rgba(243,211,138,.95);background:#f3d38a;color:#1a1408}}
 .L27 .rapidi a:nth-child(n) svg{transition:stroke .3s}
 @keyframes lampSvg{50%{stroke:#1a1408}}
@@ -618,7 +658,8 @@ body{padding-bottom:env(safe-area-inset-bottom)}
    <div class="hLuna rev"><canvas id="hLuna" width="460" height="460"></canvas></div>
    <div class="hFase rev" id="hFase"></div>
    <div class="hArc rev" id="hArc"></div>
-   <div class="hgrid"><a class="hcard rev" href="#oggi" data-st="oggi" style="--i:0"><div class="hbg" style="background-image:url(../img/falce.jpg)"></div><span class="hsim">☾</span><b>Cicli lunari e messaggio del giorno</b><i id="t-oggi">La luna, il messaggio e la carta del giorno</i><em>Entra ›</em></a><a class="hcard rev" href="#chakra" data-st="chakra" style="--i:1"><div class="hbg" style="background-image:url(../img/piena.jpg)"></div><span class="hsim">❂</span><b>Chakra e cristalli</b><i id="t-chakra">Il rituale del giorno con il suo cristallo</i><em>Entra ›</em></a><a class="hcard rev" href="#cielo" data-st="cielo" style="--i:2"><div class="hbg" style="background-image:url(../img/sfera.jpg)"></div><span class="hsim">✧</span><b>Il mio cielo</b><i id="t-cielo">Impronta di nascita e lune di potere</i><em>Entra ›</em></a><a class="hcard rev" href="#ruota" data-st="ruota" style="--i:3"><div class="hbg" style="background-image:url(../img/albero.jpg)"></div><span class="hsim">☸</span><b>La ruota</b><i id="t-ruota">Gli otto passaggi dell'anno</i><em>Entra ›</em></a><a class="hcard rev" href="#radici" data-st="radici" style="--i:4"><div class="hbg" style="background-image:url(../img/bosco.jpg)"></div><span class="hsim">❦</span><b>Radici</b><i id="t-radici">Candele e albero genealogico</i><em>Entra ›</em></a><a class="hcard rev" href="#benessere" data-st="benessere" style="--i:5"><div class="hbg" style="background-image:url(../img/monte.jpg)"></div><span class="hsim">❋</span><b>Benessere</b><i id="t-benessere">Ciclo, respiro e calma</i><em>Entra ›</em></a><a class="hcard rev" href="#diario" data-st="diario" style="--i:6"><div class="hbg" style="background-image:url(../img/notte.jpg)"></div><span class="hsim">✎</span><b>Diario</b><i id="t-diario">Le tue pagine e le intenzioni</i><em>Entra ›</em></a></div>
+   <div class="hgrid"><a class="hcard rev" href="#oggi" data-st="oggi" style="--i:0"><div class="hbg" style="background-image:url(../img/falce.jpg)"></div><span class="hsim">☾</span><b>Cicli lunari e messaggio del giorno</b><i>La luna di stanotte, l'arcano e la frase del giorno, il rituale, il calendario del mese, le fasi lunari e la carta da estrarre.</i><u id="t-oggi"></u><em>Entra ›</em></a><a class="hcard rev" href="#chakra" data-st="chakra" style="--i:1"><div class="hbg" style="background-image:url(../img/piena.jpg)"></div><span class="hsim">❂</span><b>Chakra e cristalli</b><i>Il chakra di oggi con il suo rituale, l'affermazione e il cristallo giusto. I sette chakra e i miei cristalli.</i><u id="t-chakra"></u><em>Entra ›</em></a><a class="hcard rev" href="#cielo" data-st="cielo" style="--i:2"><div class="hbg" style="background-image:url(../img/sfera.jpg)"></div><span class="hsim">✧</span><b>Il mio cielo</b><i>Il tuo arcano di nascita, la luna in cui sei nata/o e le tue lune di potere del 2027.</i><u id="t-cielo"></u><em>Entra ›</em></a><a class="hcard rev" href="#ruota" data-st="ruota" style="--i:3"><div class="hbg" style="background-image:url(../img/albero.jpg)"></div><span class="hsim">☸</span><b>La ruota dell'anno</b><i>Gli otto passaggi dell'anno, da Yule a Samhain, con il loro significato e un rito per ognuno.</i><u id="t-ruota"></u><em>Entra ›</em></a><a class="hcard rev" href="#radici" data-st="radici" style="--i:4"><div class="hbg" style="background-image:url(../img/bosco.jpg)"></div><span class="hsim">❦</span><b>Radici</b><i>Le candele dei tuoi antenati, il tuo albero genealogico con le foto e le date della famiglia.</i><u id="t-radici"></u><em>Entra ›</em></a><a class="hcard rev" href="#benessere" data-st="benessere" style="--i:5"><div class="hbg" style="background-image:url(../img/monte.jpg)"></div><span class="hsim">❋</span><b>Benessere</b><i>Il tuo ciclo e le sue stagioni, il respiro guidato, le meditazioni e le pratiche per calma, sonno e ansia.</i><u id="t-benessere"></u><em>Entra ›</em></a><a class="hcard rev" href="#diario" data-st="diario" style="--i:6"><div class="hbg" style="background-image:url(../img/notte.jpg)"></div><span class="hsim">✎</span><b>Diario</b><i>Le tue pagine, le intenzioni di luna nuova e luna piena, gli stati d'animo e le sincronicità.</i><u id="t-diario"></u><em>Entra ›</em></a></div>
+   <div class="hLink"><a href="https://piumarosa.com/pages/academia-olistica-dellanima" target="_blank" rel="noopener"><span>🎓</span>Accademia</a><a href="https://piumarosa.com" target="_blank" rel="noopener"><span>🛍</span>Shop</a></div>
   </div>
  </section>
  <section class="foto"><div class="bg" style="background-image:url(../img/falce.jpg)"></div>
@@ -742,7 +783,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
    <div class="impronta rev" id="impronta"></div>
    <div class="nascita rev" id="nascita"></div>
    <button class="share rev" type="button" data-share="nascita"><span>✦</span> Condividi la tua impronta di nascita e tagga <b>@elena_ronzio</b></button>
-   <div class="corso rev"><div class="kick">Per andare più a fondo</div><h3>La tua Mappa dei Talenti</h3><p>L'arcano della tua impronta è solo una delle carte che la tua data di nascita custodisce. Con la Mappa dei Talenti impari a leggere tutte le altre: i tuoi doni, le tue sfide e la direzione della tua vita, con uno strumento concreto di autoconoscenza.</p><a class="btn" href="https://piumarosa.com/pages/academia-olistica-dellanima" target="_blank" rel="noopener">Scopri il corso di Mappa dei Talenti</a><a class="btn2 mail" href="mailto:info@elenaronzio.it?subject=Informazioni%20sui%20corsi">✉ Chiedi informazioni: info@elenaronzio.it</a></div>
+   <a class="ticker rev" href="https://piumarosa.com/pages/academia-olistica-dellanima" target="_blank" rel="noopener"><span class="tkIn"><span>✦ Per andare più a fondo: <b>La tua Mappa dei Talenti</b> · Scopri il corso di Mappa dei Talenti ›</span><span>✦ Informazioni: info@elenaronzio.it</span><span>✦ Per andare più a fondo: <b>La tua Mappa dei Talenti</b> · Scopri il corso di Mappa dei Talenti ›</span><span>✦ Informazioni: info@elenaronzio.it</span><span>✦ Per andare più a fondo: <b>La tua Mappa dei Talenti</b> · Scopri il corso di Mappa dei Talenti ›</span><span>✦ Informazioni: info@elenaronzio.it</span><span>✦ Per andare più a fondo: <b>La tua Mappa dei Talenti</b> · Scopri il corso di Mappa dei Talenti ›</span><span>✦ Informazioni: info@elenaronzio.it</span></span></a>
   </div>
  </section><section class="foto blocco" style="--t:#251b06" id="s-potere"><div class="bg" style="background-image:url(../img/piena.jpg)"></div>
   <div class="wrap">
@@ -772,7 +813,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
    <div class="tempo rev" id="tempo"></div>
    <button class="share rev" type="button" data-share="ruota"><span>✦</span> Condividi il passaggio che stai vivendo e tagga <b>@elena_ronzio</b></button>
    <div class="sabba" id="sabba"></div>
-   <div class="corso rev"><div class="kick">Per andare più a fondo</div><h3>Sciamanesimo Femminile</h3><p>La ruota dell'anno, i cicli della luna e quelli del corpo sono la lingua antica del femminile. Nel percorso di Sciamanesimo Femminile li vivi come strumenti di trasformazione, tra rituali, simboli e archetipi.</p><a class="btn" href="https://elenaronzio.socialacademy.com/pages/il-cerchio-della-Dea" target="_blank" rel="noopener">Scopri Sciamanesimo Femminile</a><a class="btn2 mail" href="mailto:info@elenaronzio.it?subject=Informazioni%20sui%20corsi">✉ Chiedi informazioni: info@elenaronzio.it</a></div>
+   <a class="ticker rev" href="https://elenaronzio.socialacademy.com/pages/il-cerchio-della-Dea" target="_blank" rel="noopener"><span class="tkIn"><span>✦ Per andare più a fondo: <b>Sciamanesimo Femminile</b> · Scopri Sciamanesimo Femminile ›</span><span>✦ Informazioni: info@elenaronzio.it</span><span>✦ Per andare più a fondo: <b>Sciamanesimo Femminile</b> · Scopri Sciamanesimo Femminile ›</span><span>✦ Informazioni: info@elenaronzio.it</span><span>✦ Per andare più a fondo: <b>Sciamanesimo Femminile</b> · Scopri Sciamanesimo Femminile ›</span><span>✦ Informazioni: info@elenaronzio.it</span><span>✦ Per andare più a fondo: <b>Sciamanesimo Femminile</b> · Scopri Sciamanesimo Femminile ›</span><span>✦ Informazioni: info@elenaronzio.it</span></span></a>
   </div>
  </section><div class="stFine"><a href="#home" data-st="home" class="btn">← Torna alla home</a></div></div>
 <div class="stanza vista" data-st="radici" hidden><div class="stTop"><a href="#home" data-st="home" class="stBack">← Home</a></div><section class="foto blocco" style="--t:#2a0a12" id="s-antenati" data-t="ant"><div class="bg" style="background-image:url(../img/bosco.jpg)"></div>
@@ -786,13 +827,13 @@ body{padding-bottom:env(safe-area-inset-bottom)}
    <div class="tempo rev" id="antMsg"></div>
    <button class="share rev" type="button" data-share="antenati"><span>✦</span> Condividi il cerchio della tua linea e tagga <b>@elena_ronzio</b></button>
    <h3 class="sub3 rev">Il tuo albero genealogico</h3>
-   <div class="guida rev"><div class="gt">✦ Come si usa</div><ol><li><b>1</b><span>Tocca un riquadro dell'albero: madre, padre, nonni, bisnonni.</span></li><li><b>2</b><span>Scrivi quello che sai: nome, data di nascita, data della morte se c'è, luogo, lavoro o un ricordo. Anche solo il nome va benissimo.</span></li><li><b>3</b><span>Ogni nome che scrivi accende anche la sua candela nel cerchio qui sopra.</span></li><li><b>4</b><span>Più in basso compaiono i fili che ritornano: nomi ripetuti e date che coincidono nella tua famiglia.</span></li></ol><p class="gn">Il tuo albero resta solo su questo telefono.</p></div>
+   <div class="guida rev"><div class="gt">✦ Come si usa</div><ol><li><b>1</b><span>Il tuo albero parte da te, in basso, e sale per cinque generazioni: genitori, nonni, bisnonni e trisnonni. Scorrilo con il dito e usa + e − per ingrandirlo.</span></li><li><b>2</b><span>Tocca un cerchio e scrivi quello che sai: nome, date, luogo, lavoro o un ricordo. Puoi anche aggiungere una foto. Anche solo il nome va benissimo.</span></li><li><b>3</b><span>I nomi di genitori, nonni e bisnonni accendono anche le loro candele nel cerchio qui sopra.</span></li><li><b>4</b><span>Più in basso compaiono i fili che ritornano: nomi ripetuti e date che coincidono nella tua famiglia.</span></li></ol><p class="gn">Il tuo albero e le foto restano solo su questo telefono.</p></div>
    <div class="albero rev" id="albero"></div>
    <div class="alForm" id="alForm"></div>
    <div class="fili rev" id="fili"></div>
    <div class="gestoSett rev" id="gestoSett"></div>
-   <div class="corso rev"><div class="kick">Per andare più a fondo</div><h3>Psicogenealogia e Metagenealogia Ancestrale®</h3><p>Se senti che nella storia della tua famiglia ci sono fili da comprendere, ripetizioni, date che ritornano, destini che si somigliano, la psicogenealogia ti dà gli strumenti per leggerli e trasformarli.</p><a class="btn" href="https://piumarosa.com/pages/academia-olistica-dellanima" target="_blank" rel="noopener">Scopri il corso di Psicogenealogia</a><a class="btn2 mail" href="mailto:info@elenaronzio.it?subject=Informazioni%20sui%20corsi">✉ Chiedi informazioni: info@elenaronzio.it</a></div>
-   <div class="corso rev"><div class="kick">Dal vivo, insieme</div><h3>Le Costellazioni Ancestrali™</h3><p>Il lavoro con gli antenati prende corpo davvero quando lo si vive in presenza. Nelle mie serate e nei miei eventi dal vivo mettiamo in scena i legami della famiglia per riconoscere ciò che chiede di essere visto.</p><a class="btn" href="https://piumarosa.com/collections/eventi" target="_blank" rel="noopener">Scopri i prossimi eventi dal vivo</a></div>
+   <a class="ticker rev" href="https://piumarosa.com/pages/academia-olistica-dellanima" target="_blank" rel="noopener"><span class="tkIn"><span>✦ Per andare più a fondo: <b>Psicogenealogia e Metagenealogia Ancestrale®</b> · Scopri il corso di Psicogenealogia ›</span><span>✦ Informazioni: info@elenaronzio.it</span><span>✦ Per andare più a fondo: <b>Psicogenealogia e Metagenealogia Ancestrale®</b> · Scopri il corso di Psicogenealogia ›</span><span>✦ Informazioni: info@elenaronzio.it</span><span>✦ Per andare più a fondo: <b>Psicogenealogia e Metagenealogia Ancestrale®</b> · Scopri il corso di Psicogenealogia ›</span><span>✦ Informazioni: info@elenaronzio.it</span><span>✦ Per andare più a fondo: <b>Psicogenealogia e Metagenealogia Ancestrale®</b> · Scopri il corso di Psicogenealogia ›</span><span>✦ Informazioni: info@elenaronzio.it</span></span></a>
+   <a class="ticker rev" href="https://piumarosa.com/collections/eventi" target="_blank" rel="noopener"><span class="tkIn"><span>✦ Dal vivo, insieme: <b>Le Costellazioni Ancestrali™</b> · Scopri i prossimi eventi dal vivo ›</span><span>✦ Informazioni: info@elenaronzio.it</span><span>✦ Dal vivo, insieme: <b>Le Costellazioni Ancestrali™</b> · Scopri i prossimi eventi dal vivo ›</span><span>✦ Informazioni: info@elenaronzio.it</span><span>✦ Dal vivo, insieme: <b>Le Costellazioni Ancestrali™</b> · Scopri i prossimi eventi dal vivo ›</span><span>✦ Informazioni: info@elenaronzio.it</span><span>✦ Dal vivo, insieme: <b>Le Costellazioni Ancestrali™</b> · Scopri i prossimi eventi dal vivo ›</span><span>✦ Informazioni: info@elenaronzio.it</span></span></a>
    <h3 class="sub3 rev">Le date della tua famiglia</h3>
    <div class="diarioF rev">
     <div class="row"><div><label class="lab" for="aNome">Nome</label><input id="aNome" placeholder="Es. Nonna Teresa"></div></div>
@@ -819,7 +860,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
     <button class="btn2" id="cNo" type="button">Non ho il ciclo</button>
    </div>
    <div id="cRis"></div>
-   <div class="corso rev"><div class="kick">Il sacro femminile</div><h3>Vivi i tuoi cicli con consapevolezza</h3><p>Se senti il richiamo dei cicli e del femminile, il percorso di Sciamanesimo Femminile ti accompagna a riconoscere le tue stagioni interiori e a viverle come una forza.</p><a class="btn" href="https://elenaronzio.socialacademy.com/pages/il-cerchio-della-Dea" target="_blank" rel="noopener">Scopri Sciamanesimo Femminile</a><a class="btn2 mail" href="mailto:info@elenaronzio.it?subject=Informazioni%20sui%20corsi">✉ Chiedi informazioni: info@elenaronzio.it</a></div>
+   <a class="ticker rev" href="https://elenaronzio.socialacademy.com/pages/il-cerchio-della-Dea" target="_blank" rel="noopener"><span class="tkIn"><span>✦ Il sacro femminile: <b>Vivi i tuoi cicli con consapevolezza</b> · Scopri Sciamanesimo Femminile ›</span><span>✦ Informazioni: info@elenaronzio.it</span><span>✦ Il sacro femminile: <b>Vivi i tuoi cicli con consapevolezza</b> · Scopri Sciamanesimo Femminile ›</span><span>✦ Informazioni: info@elenaronzio.it</span><span>✦ Il sacro femminile: <b>Vivi i tuoi cicli con consapevolezza</b> · Scopri Sciamanesimo Femminile ›</span><span>✦ Informazioni: info@elenaronzio.it</span><span>✦ Il sacro femminile: <b>Vivi i tuoi cicli con consapevolezza</b> · Scopri Sciamanesimo Femminile ›</span><span>✦ Informazioni: info@elenaronzio.it</span></span></a>
    <div id="shareCiclo" style="display:none"><button class="share rev" type="button" data-share="ciclo"><span>✦</span> Condividi la tua luna del ciclo e tagga <b>@elena_ronzio</b></button></div>
   </div>
  </section><section class="foto blocco" style="--t:#0c2236" id="s-respira"><div class="bg" style="background-image:url(../img/monte.jpg)"></div>
@@ -855,7 +896,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
    <div class="guida rev"><div class="gt">✦ Come si usa</div><ol><li><b>1</b><span>Tocca la porta di cui hai bisogno adesso: Calma, Sonno o Ansia.</span></li><li><b>2</b><span>Leggi la pratica e falla con calma. Se vuoi, tocca "Apri il respiro guidato": la pagina ti porta al respiro giusto già impostato.</span></li><li><b>3</b><span>Sotto trovi il cristallo che nella tradizione accompagna quel momento, con il link per vederlo nel mio shop.</span></li></ol></div>
    <div class="porte rev" id="porte"></div>
    <div class="pratica" id="porta"></div>
-   <div class="corso rev"><div class="kick">Per allenare la calma ogni giorno</div><h3>I percorsi di Mindfulness</h3><p>La calma è un muscolo che si allena. Nei percorsi di Mindfulness dell'Accademia impari pratiche semplici e concrete per ritrovare presenza e centratura nella vita di tutti i giorni.</p><a class="btn" href="https://piumarosa.com/collections/trattamenti-e-servizi" target="_blank" rel="noopener">Scopri i percorsi di Mindfulness</a><a class="btn2 mail" href="mailto:info@elenaronzio.it?subject=Informazioni%20sui%20corsi">✉ Chiedi informazioni: info@elenaronzio.it</a></div>
+   <a class="ticker rev" href="https://piumarosa.com/collections/trattamenti-e-servizi" target="_blank" rel="noopener"><span class="tkIn"><span>✦ Per allenare la calma ogni giorno: <b>I percorsi di Mindfulness</b> · Scopri i percorsi di Mindfulness ›</span><span>✦ Informazioni: info@elenaronzio.it</span><span>✦ Per allenare la calma ogni giorno: <b>I percorsi di Mindfulness</b> · Scopri i percorsi di Mindfulness ›</span><span>✦ Informazioni: info@elenaronzio.it</span><span>✦ Per allenare la calma ogni giorno: <b>I percorsi di Mindfulness</b> · Scopri i percorsi di Mindfulness ›</span><span>✦ Informazioni: info@elenaronzio.it</span><span>✦ Per allenare la calma ogni giorno: <b>I percorsi di Mindfulness</b> · Scopri i percorsi di Mindfulness ›</span><span>✦ Informazioni: info@elenaronzio.it</span></span></a>
    <h3 class="sub3 rev">Altri stati d'animo</h3>
    <div class="guida rev"><div class="gt">✦ Come funziona</div><ol><li><b>1</b><span>Tocca il riquadro che descrive meglio come ti senti adesso.</span></li><li><b>2</b><span>Sotto si apre una pratica breve, di pochi minuti.</span></li><li><b>3</b><span>Leggila tutta una volta, poi falla con calma. Se scegli "In ansia" segui il cerchio: inspira quando si allarga ed espira quando si stringe.</span></li></ol><p class="gn">Puoi tornare qui tutte le volte che ne hai bisogno, anche più volte al giorno.</p></div>
    <div class="stati rev" id="stati"></div>
@@ -1439,32 +1480,53 @@ function homeDati(){const P=L27S.profilo||{},oggi=new Date(),p=fase(oggi);
  try{const c=JSON.parse(ls.get('l27_ciclo')||'null');if(c&&c.v){const g=Math.floor((oggi-new Date(c.v))/864e5);if(g>=0)T('benessere','Giorno '+(g%(+c.L||28)+1)+' del tuo ciclo · respiro e calma')}}catch(e){}
  try{const D=JSON.parse(ls.get('l27_diario')||'[]');T('diario',D.length?D.length+(D.length===1?' pagina scritta':' pagine scritte'):'Scrivi la tua prima pagina')}catch(e){}}
 
-// ===== ALBERO GENEALOGICO =====
+// ===== ALBERO GENEALOGICO (5 generazioni, foto) =====
 function albero(){const A=document.getElementById('albero');if(!A)return;let det={};try{det=JSON.parse(ls.get('l27_albero')||'{}')}catch(e){}
- const nomi=()=>{try{return JSON.parse(ls.get('l27_ant')||'{}')}catch(e){return{}}};let sel=-1;
+ const nomi=()=>{try{return JSON.parse(ls.get('l27_ant')||'{}')}catch(e){return{}}};let sel=-1,zoom=+(ls.get('l27_alzoom')||.55);
  const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const anno=t=>{const m=String(t||'').match(/(\d{4})/);return m?m[1]:''};
  const gm=t=>{const m=String(t||'').match(/^\s*(\d{1,2})[\/\.\- ](\d{1,2})/);return m?(+m[1])+'/'+(+m[2]):''};
- const tu=(L27S.profilo||{});
- function card(i){const n=nomi()[i],d=det[i]||{},on=n!==undefined&&n!=='',y=[anno(d.nasc),anno(d.morte)].filter(Boolean).join(' – ');
-  return `<button type="button" class="alC${on?' on':''}${i===sel?' sel':''}" data-i="${i}"><small>${RUOLI[i].replace(/^(La|Il) /,'')}</small><b>${on?esc(n):'+ aggiungi'}</b>${y?`<i>${y}</i>`:''}</button>`}
- function draw(){let h='<div class="alGen"><span class="alEt">Bisnonni</span><div class="alRiga g8">';for(let i=6;i<14;i++)h+=card(i);
-  h+='</div></div><div class="alGen"><span class="alEt">Nonni</span><div class="alRiga g4">';for(let i=2;i<6;i++)h+=card(i);
-  h+='</div></div><div class="alGen"><span class="alEt">Genitori</span><div class="alRiga g2">'+card(0)+card(1)+'</div></div>';
-  h+=`<div class="alGen"><div class="alTu">${esc(tu.nome||'Tu')}${tu.d?`<i>${tu.d}/${tu.m}/${tu.y}</i>`:''}</div></div>`;
-  A.innerHTML=h;A.querySelectorAll('.alC').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;form();draw()});fili()}
- function form(){const F=document.getElementById('alForm');if(sel<0){F.innerHTML='';return}const d=det[sel]||{},n=nomi()[sel]||'';
-  F.innerHTML=`<div class="alBox"><div class="alTit">${RUOLI[sel]}</div>
+ const tu=(L27S.profilo||{}),G=['','Madre|Padre','Nonna|Nonno','Bisnonna|Bisnonno','Trisnonna|Trisnonno'];
+ const gen=i=>i<2?1:i<6?2:i<14?3:4, fem=i=>i%2===0;
+ const breve=i=>G[gen(i)].split('|')[fem(i)?0:1];
+ const ruolo=i=>i<14?RUOLI[i]:(fem(i)?'La trisnonna':'Il trisnonno')+', '+(fem(i)?'madre':'padre')+' '+(r=>r.startsWith('la ')?'della '+r.slice(3):'del '+r.slice(3))(RUOLI[(i-2)>>1].toLowerCase());
+ const nome=i=>i<14?(nomi()[i]||''):((det[i]||{}).n||'');
+ const W=1320,H=760,ROW=150,R=[40,35,31,28,26];
+ const pos=(g,p)=>[(p+.5)*W/2**g, H-60-g*ROW];
+ function draw(){let svg=`<svg class="alSvg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`;
+  // radici e tronco
+  const [tx,ty]=pos(0,0);svg+=`<path d="M${tx-70},${H} C${tx-30},${H-20} ${tx-14},${ty+40} ${tx},${ty}" class="alRad"/><path d="M${tx+70},${H} C${tx+30},${H-20} ${tx+14},${ty+40} ${tx},${ty}" class="alRad"/><path d="M${tx},${H} L${tx},${ty}" class="alTronco"/>`;
+  for(let g=0;g<4;g++)for(let p=0;p<2**g;p++){const [x,y]=pos(g,p);for(const q of [2*p,2*p+1]){const [x2,y2]=pos(g+1,q);svg+=`<path d="M${x},${y-R[g]} C${x},${y-ROW*.55} ${x2},${y2+ROW*.45} ${x2},${y2+R[g+1]}" class="alRamo" style="stroke-width:${7-g*1.4}"/>`}}
+  // foglioline
+  for(let k=0;k<40;k++){const x=(k*97)%W,y=40+((k*53)%220);svg+=`<circle cx="${x}" cy="${y}" r="${2+(k%3)}" class="alFoglia" style="animation-delay:${(k%7)*.6}s"/>`}
+  svg+='</svg>';let h='';
+  for(let g=1;g<=4;g++)for(let p=0;p<2**g;p++){const i=2**g-2+p,[x,y]=pos(g,p),d=det[i]||{},n=nome(i),r=R[g],y2=[anno(d.nasc),anno(d.morte)].filter(Boolean).join('–');
+   const dentro=d.f?`<img src="${d.f}" alt="">`:(n?`<b>${esc(n.trim()[0].toUpperCase())}</b>`:'<b class="piu">+</b>');
+   h+=`<button type="button" class="alN${n?' on':''}${i===sel?' sel':''}" data-i="${i}" style="left:${x}px;top:${y}px;--r:${r}px"><span class="alO">${dentro}</span><small>${n?esc(n.split(' ')[0]):breve(i)}</small>${y2?`<i>${y2}</i>`:''}</button>`}
+  h+=`<div class="alN tuN" style="left:${tx}px;top:${ty}px;--r:${R[0]}px"><span class="alO"><b>${esc((tu.nome||'Tu')[0])}</b></span><small>${esc(tu.nome||'Tu')}</small></div>`;
+  A.innerHTML=`<div class="alTool"><span>← scorri l'albero →</span><button type="button" data-z="-">−</button><button type="button" data-z="+">+</button></div><div class="alScroll"><div class="alSize" style="width:${W*zoom}px;height:${H*zoom}px"><div class="alIn" style="width:${W}px;height:${H}px;transform:scale(${zoom})">${svg}${h}</div></div></div>`;
+  A.querySelectorAll('.alN[data-i]').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;form();draw()});
+  A.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{zoom=Math.min(1.2,Math.max(.36,zoom+(b.dataset.z==='+'?.12:-.12)));ls.set('l27_alzoom',zoom);draw()});
+  const sc=A.querySelector('.alScroll');requestAnimationFrame(()=>{sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2;sc.scrollTop=sc.scrollHeight});fili()}
+ function form(){const F=document.getElementById('alForm');if(sel<0){F.innerHTML='';return}const d=det[sel]||{},n=nome(sel);
+  F.innerHTML=`<div class="alBox"><div class="alTit">${breve(sel)}</div><p class="alSub">${esc(ruolo(sel))}</p>
+  <div class="alFoto">${d.f?`<img src="${d.f}" alt="">`:'<span>Nessuna foto</span>'}<label class="btn2 alFotoBt">${d.f?'Cambia foto':'Aggiungi una foto'}<input type="file" accept="image/*" id="alF" hidden></label>${d.f?'<button type="button" class="alTogli" id="alFx">Togli foto</button>':''}</div>
   <label class="lab" for="alN">Nome e cognome</label><input id="alN" value="${esc(n)}" placeholder="Es. Teresa Rossi">
   <div class="row"><div><label class="lab" for="alNa">Nata/o il</label><input id="alNa" value="${esc(d.nasc)}" placeholder="gg/mm/aaaa"></div><div><label class="lab" for="alMo">Morta/o il</label><input id="alMo" value="${esc(d.morte)}" placeholder="gg/mm/aaaa"></div></div>
   <label class="lab" for="alLu">Luogo</label><input id="alLu" value="${esc(d.luogo)}" placeholder="Dove è nata/o o ha vissuto">
   <label class="lab" for="alNo">Lavoro, ricordi, storie</label><textarea id="alNo" rows="3" placeholder="Che lavoro faceva, cosa si racconta di lei o di lui">${esc(d.note)}</textarea>
   <div class="alBt"><button type="button" class="btn" id="alOk">Salva</button><button type="button" class="btn2" id="alNo2">Chiudi</button></div></div>`;
-  document.getElementById('alOk').onclick=()=>{const N=nomi();const v=document.getElementById('alN').value.trim();if(v)N[sel]=v;else delete N[sel];ls.set('l27_ant',JSON.stringify(N));
-   det[sel]={nasc:alV('alNa'),morte:alV('alMo'),luogo:alV('alLu'),note:alV('alNo')};ls.set('l27_albero',JSON.stringify(det));sel=-1;form();draw();if(window.L27antRedraw)L27antRedraw();toast('Salvato nel tuo albero.')};
-  document.getElementById('alNo2').onclick=()=>{sel=-1;form();draw()};F.scrollIntoView({behavior:'smooth',block:'nearest'})}
+  let foto=d.f||'';
+  document.getElementById('alF').onchange=e=>{const file=e.target.files[0];if(!file)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const S=200,c=document.createElement('canvas');c.width=c.height=S;const k=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-k)/2,(im.height-k)/2,k,k,0,0,S,S);foto=c.toDataURL('image/jpeg',.8);F.querySelector('.alFoto').firstElementChild.outerHTML=`<img src="${foto}" alt="">`};im.src=rd.result};rd.readAsDataURL(file)};
+  const fx=document.getElementById('alFx');if(fx)fx.onclick=()=>{foto='';F.querySelector('.alFoto').firstElementChild.outerHTML='<span>Nessuna foto</span>'};
+  document.getElementById('alOk').onclick=()=>{const v=document.getElementById('alN').value.trim();
+   if(sel<14){const N=nomi();if(v)N[sel]=v;else delete N[sel];ls.set('l27_ant',JSON.stringify(N))}
+   det[sel]={n:sel>=14?v:'',nasc:alV('alNa'),morte:alV('alMo'),luogo:alV('alLu'),note:alV('alNo'),f:foto};
+   try{localStorage.setItem('l27_albero',JSON.stringify(det));toast('Salvato nel tuo albero.')}catch(e){toast('La memoria del telefono è piena: prova con meno foto.')}
+   sel=-1;form();draw();if(window.L27antRedraw)L27antRedraw()};
+  document.getElementById('alNo2').onclick=()=>{sel=-1;form();draw()};F.scrollIntoView({behavior:'smooth',block:'start'})}
  function alV(id){return document.getElementById(id).value.trim()}
- function fili(){const N=nomi(),out=[],P=[];for(let i=0;i<14;i++){const d=det[i]||{};P.push({r:RUOLI[i].toLowerCase(),n:N[i]||'',nasc:gm(d.nasc),morte:gm(d.morte)})}
+ function fili(){const out=[],P=[];for(let i=0;i<30;i++){const d=det[i]||{};P.push({r:(i<14?RUOLI[i]:(fem(i)?'la trisnonna':'il trisnonno')).toLowerCase(),n:nome(i),nasc:gm(d.nasc),morte:gm(d.morte)})}
   if(tu.d)P.push({r:'tu',n:tu.nome||'',nasc:tu.d+'/'+tu.m,morte:''});
   const prim=n=>n.trim().split(/\s+/)[0].toLowerCase(),gr={};P.forEach(p=>{if(p.n){const k=prim(p.n);(gr[k]=gr[k]||[]).push(p.r)}});
   Object.entries(gr).forEach(([k,v])=>{if(v.length>1)out.push(`Il nome <b>${esc(k[0].toUpperCase()+k.slice(1))}</b> ritorna più volte: ${v.join(', ')}.`)});
