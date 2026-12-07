@@ -550,6 +550,27 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .L27 .vbT small{font-size:8px;color:#f3d38a;margin-top:3px}
 .L27 .vbC{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:3px;background:linear-gradient(0deg,rgba(5,8,18,.85),transparent)}
 .L27 .vbC button{width:24px;height:24px;border-radius:50%;border:0;background:rgba(11,17,40,.85);color:#f3d38a;font-size:15px;line-height:1;cursor:pointer;padding:0}
+.L27 .botBt{position:fixed;right:12px;bottom:calc(104px + env(safe-area-inset-bottom));z-index:66;display:flex;align-items:center;gap:6px;padding:9px 14px 9px 11px;border-radius:999px;border:1.5px solid #f3d38a;background:#0b1128;color:#f3d38a;font:500 13px Inter,sans-serif;box-shadow:0 0 22px rgba(243,211,138,.45);cursor:pointer}
+.L27 .botBt[hidden],.L27 .bot[hidden]{display:none}
+.L27 .botBt span{font-size:18px}
+.L27 .bot{position:fixed;inset:0;z-index:95;background:rgba(3,5,14,.75);display:flex;align-items:flex-end;justify-content:center}
+.L27 .botBox{width:100%;max-width:520px;height:min(86vh,720px);background:#0b1128;border:1.5px solid #f3d38a;border-bottom:0;border-radius:24px 24px 0 0;display:flex;flex-direction:column;overflow:hidden}
+.L27 .botTop{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid rgba(243,211,138,.35)}
+.L27 .botTop img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1.5px solid #f3d38a}
+.L27 .botTop div{flex:1}.L27 .botTop b{display:block;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:20px;color:#fff1c4}.L27 .botTop small{font-size:11px;color:#8fd19e}
+.L27 .botTop button{background:none;border:0;color:#f3d38a;font-size:28px;cursor:pointer}
+.L27 .botMsg{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.L27 .bm{max-width:86%;padding:10px 13px;border-radius:16px;font-size:14.5px;line-height:1.5}
+.L27 .bm.b{align-self:flex-start;background:rgba(243,211,138,.12);border:1px solid rgba(243,211,138,.3);border-bottom-left-radius:4px}
+.L27 .bm.u{align-self:flex-end;background:linear-gradient(90deg,#b8923a,#f3d38a);color:#1a1408;border-bottom-right-radius:4px}
+.L27 .bm a{color:#f3d38a}
+.L27 .bm.scr{display:flex;gap:4px}.L27 .bm.scr i{width:7px;height:7px;border-radius:50%;background:#f3d38a;animation:pt 1s infinite}.L27 .bm.scr i:nth-child(2){animation-delay:.2s}.L27 .bm.scr i:nth-child(3){animation-delay:.4s}
+@keyframes pt{50%{opacity:.25;transform:translateY(-3px)}}
+.L27 .botChip{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 10px;max-height:34vh;overflow:auto}
+.L27 .botChip button{padding:8px 12px;border-radius:999px;border:1px solid #f3d38a;background:none;color:#f3d38a;font:500 12.5px Inter,sans-serif;cursor:pointer;text-align:left}
+.L27 .botIn{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid rgba(243,211,138,.35)}
+.L27 .botIn input{flex:1;border-radius:999px}
+.L27 .botIn button{width:44px;height:44px;border-radius:50%;border:0;background:linear-gradient(90deg,#b8923a,#fff1c4);color:#1a1408;font-size:18px;cursor:pointer}
 .L27.dentro>section{display:none}
 .L27 .vista[hidden]{display:none}
 .L27 .homeTop{padding-top:80px;padding-bottom:120px}
@@ -615,6 +636,9 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 <body>
 <div class="L27">
 <canvas id="cielo"></canvas>
+<button type="button" class="botBt" id="botBt" hidden aria-label="Hai bisogno di aiuto?"><span>💬</span><b>Aiuto</b></button>
+<div class="bot" id="bot" hidden><div class="botBox"><div class="botTop"><img src="../img/elena.jpg" alt=""><div><b>Anima Mundi</b><small>Ti rispondo subito</small></div><button type="button" id="botX" aria-label="Chiudi">×</button></div><div class="botMsg" id="botMsg"></div><div class="botChip" id="botChip"></div><form class="botIn" id="botIn"><input id="botTxt" placeholder="Scrivi la tua domanda…" autocomplete="off"><button type="submit">➤</button></form></div></div>
+
 <div class="rapidi" id="rapidi" hidden><a href="https://elenaronzio.socialacademy.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2 9l10 5 10-5-10-5z"/><path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5"/><path d="M22 9v6"/></svg><span>Accademia</span></a><a href="https://piumarosa.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Shop</span></a></div>
 <div class="installa" id="installa" hidden><img src="../icons/icon-192.png" alt=""><div><b>Porta Anima Mundi sul tuo telefono</b><span id="instTesto">Aggiungila alla schermata Home: la ritrovi ogni giorno come un'app.</span></div><button type="button" id="instBtn">Installa</button><button type="button" class="chiudi" id="instNo" aria-label="Chiudi">×</button></div>
 
@@ -1140,7 +1164,7 @@ function apri(nome,d,m,y,auto){
  // STATI
  const S=document.getElementById('stati'),PR=document.getElementById('pratica');
  STATI.forEach((s,i)=>{const b=document.createElement('button');b.className='st';b.innerHTML='<span>'+s[0]+'</span>'+s[1];b.onclick=()=>{S.querySelectorAll('.st').forEach(x=>x.classList.remove('att'));b.classList.add('att');PR.classList.remove('on');void PR.offsetWidth;PR.innerHTML='<h3>'+s[2]+'</h3>'+(s[4]?'<div class="resp">Respira</div>':'')+'<p>'+s[3]+'</p>';PR.insertAdjacentHTML('beforeend',crCard(MOODCR[i],'Il cristallo che ti accompagna'));PR.classList.add('on')};S.appendChild(b)});
- contaAlla();fasiRender();diario();vision();ruota();antenati();L27S.profilo={nome,d,m,y};albero();chakra();respiro();meditazioni();porte();crGriglia();impronta(d,m,y);tempo(d,m,y);simbolo();ritoGiorno();sincro();medNote();intenzione();mappa();lunaNascita(d,m,y);
+ contaAlla();fasiRender();diario();vision();bot();ruota();antenati();L27S.profilo={nome,d,m,y};albero();chakra();respiro();meditazioni();porte();crGriglia();impronta(d,m,y);tempo(d,m,y);simbolo();ritoGiorno();sincro();medNote();intenzione();mappa();lunaNascita(d,m,y);
  L27S.dati=dati;L27S.frase=FRASI[ao];
  document.getElementById('icsPot').onclick=()=>ics(true);document.getElementById('icsTutte').onclick=()=>ics(false);
  document.getElementById('cVai').onclick=leggiCiclo;document.getElementById('cNo').onclick=senzaCiclo;
@@ -1533,6 +1557,7 @@ function vai(st,primo){if(!STANZE.includes(st))st='home';
  document.getElementById('home').hidden=st!=='home';document.querySelectorAll('.stanza').forEach(x=>x.hidden=x.dataset.st!==st);
  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('att',a.dataset.st===st));
  if(st==='home')homeDati();
+ try{window.AMtrack&&AMtrack(st)}catch(e){}
  if(('#'+st)!==location.hash){primo?history.replaceState(null,'','#'+st):history.pushState(null,'','#'+st)}
  scrollTo(0,0);osserva(document)}
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-st]');if(!a)return;e.preventDefault();vai(a.dataset.st)});
@@ -1553,6 +1578,48 @@ function homeDati(){const P=L27S.profilo||{},oggi=new Date(),p=fase(oggi);
  try{const N=JSON.parse(ls.get('l27_ant')||'{}');const n=Object.values(N).filter(x=>x!==undefined).length;T('radici',n?n+(n===1?' candela accesa':' candele accese')+' su 14':'Accendi le candele della tua linea')}catch(e){}
  try{const c=JSON.parse(ls.get('l27_ciclo')||'null');if(c&&c.v){const g=Math.floor((oggi-new Date(c.v))/864e5);if(g>=0)T('benessere','Giorno '+(g%(+c.L||28)+1)+' del tuo ciclo · respiro e calma')}}catch(e){}
  try{const D=JSON.parse(ls.get('l27_diario')||'[]');T('diario',D.length?D.length+(D.length===1?' pagina scritta':' pagine scritte'):'Scrivi la tua prima pagina')}catch(e){}}
+
+// ===== ASSISTENTE E SONDAGGIO =====
+const GC_CODE=''; // codice GoatCounter (es. 'animamundi'): vuoto = statistiche spente
+const AM={ev(n){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:n,title:n,event:true})}catch(e){}}};
+if(GC_CODE){window.goatcounter={no_onload:true};const sc=document.createElement('script');sc.async=true;sc.src='https://gc.zgo.at/count.js';sc.dataset.goatcounter='https://'+GC_CODE+'.goatcounter.com/count';sc.onload=()=>AM.ev('apertura');document.head.appendChild(sc)}
+let amSt=null,amT=0;window.AMtrack=st=>{const now=Date.now();if(amSt){const sec=(now-amT)/1000,b=sec<20?'meno-20s':sec<60?'20-60s':sec<180?'1-3min':sec<600?'3-10min':'oltre-10min';AM.ev('tempo/'+amSt+'/'+b)}amSt=st;amT=now;AM.ev('stanza/'+st)};
+addEventListener('visibilitychange',()=>{if(document.hidden&&amSt){window.AMtrack(amSt)}});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="http"]');if(a){const h=a.href.includes('socialacademy')?'accademia':a.href.includes('piumarosa')?'shop':'altro';AM.ev('link/'+h+'/'+(a.textContent||'').trim().slice(0,30).replace(/\s+/g,'-').toLowerCase())}
+ if(e.target.closest('[data-share],#tShare,#vbSalva,.pgImg'))AM.ev('condivisione')},true);
+const FAQ=[
+ {k:['install','scaric','home','telefono','icona','app'],q:'Come metto l\'app sul telefono?',a:'Te lo spiego in due righe 💛<br><b>Android:</b> apri il link con Chrome e tocca "Installa" quando compare, oppure i tre puntini in alto e poi "Aggiungi a schermata Home".<br><b>iPhone:</b> apri il link con Safari, tocca il quadratino con la freccia in basso e poi "Aggiungi alla schermata Home".<br>Se il link si è aperto dentro Instagram, prima tocca i tre puntini e scegli "Apri nel browser".'},
+ {k:['pag','gratis','costo','prezzo','abbonamento','soldi'],q:'Devo pagare qualcosa?',a:'No, niente. Anima Mundi è un dono e resta completamente gratuito: nessun abbonamento e nessun costo nascosto.'},
+ {k:['dati','privacy','legge','vede','sicur','diario','foto'],q:'Chi può vedere i miei dati?',a:'Nessuno, nemmeno Elena. Nome, data di nascita, diario, albero, foto e vision board restano solo sul tuo telefono. L\'app conta soltanto, in forma anonima, quali stanze vengono aperte, per capire come migliorarla.'},
+ {k:['sbagli','cambia','data','nome','altra persona','figli','amica'],q:'Ho sbagliato la data o voglio provarla per un\'altra persona',a:'Nessun problema. In Home, accanto a "Bentornata/o", tocca <b>"Cambia nome o data"</b>: torni al modulo e puoi inserire i nuovi dati.'},
+ {k:['calcol','arcan','come funziona','numer'],q:'Come vengono calcolati arcani e lune?',a:'Gli arcani nascono dalla tua data di nascita: le cifre vengono sommate e ridotte ai 22 arcani maggiori. Le lune invece sono calcolate con gli orari astronomici reali, in ora italiana.'},
+ {k:['potere','luna di potere','lune di potere'],q:'Cosa sono le lune di potere?',a:'Sono le lune del 2027 che risuonano di più con te, perché il loro arcano incontra quello della tua data di nascita. Le trovi nella stanza "Il mio cielo", con il consiglio su come usarle e la possibilità di segnarle nel calendario del telefono.'},
+ {k:['aggiorn','non si apre','bloccat','errore','non funziona','vecchi'],q:'L\'app non si aggiorna o non funziona bene',a:'Di solito basta chiuderla del tutto e riaprirla, anche due volte: gli aggiornamenti arrivano da soli. Se ancora non va, scrivi a <a href="mailto:info@elenaronzio.it">info@elenaronzio.it</a> raccontando cosa succede.'},
+ {k:['perso','cambio telefono','nuovo telefono','cancell','spariti'],q:'Ho cambiato telefono o ho perso i miei dati',a:'Siccome i dati restano solo sul telefono, non passano da soli a uno nuovo. Il consiglio è salvare spesso le immagini di quello che ti sta a cuore, come la vision board o le pagine del diario.'},
+ {k:['salv','condivid','storia','storie','immagin','screen'],q:'Come salvo o condivido le immagini?',a:'Tocca un pulsante "Condividi" o "Salva": si apre l\'immagine e puoi condividerla, scaricarla o tenerla premuta per salvarla. Puoi anche fare uno screenshot. Se la pubblichi nelle storie tagga <b>@elena_ronzio</b>: le ricondivide volentieri ✦'},
+ {k:['corso','corsi','accademia','approfond','studiare','formazione','certific'],q:'Vorrei approfondire con un corso',a:'Che bello! Puoi iniziare dalle <a href="https://elenaronzio.socialacademy.com/pages/gratuito" target="_blank" rel="noopener">masterclass e webinar gratuiti</a>, poi guardare tutti i percorsi dell\'<a href="https://elenaronzio.socialacademy.com/" target="_blank" rel="noopener">Accademia Olistica dell\'Anima</a>. Per qualsiasi dubbio scrivi a <a href="mailto:info@elenaronzio.it">info@elenaronzio.it</a>.'},
+ {k:['cristall','oracolo','shop','comprar','negozio','pietr'],q:'Dove trovo cristalli e oracolo?',a:'Li trovi nello shop di <a href="https://piumarosa.com" target="_blank" rel="noopener">Piuma Rosa</a>, con consegna in 24/48 ore lavorative. L\'Oracolo Sciamanico dell\'Anima è <a href="https://piumarosa.com/products/oracolo-sciamanic-dellanima" target="_blank" rel="noopener">qui</a>.'},
+ {k:['evento','eventi','dal vivo','costellazion','presenza','magenta'],q:'Ci sono eventi dal vivo?',a:'Sì, li trovi qui: <a href="https://piumarosa.com/collections/eventi" target="_blank" rel="noopener">eventi dal vivo</a>. Si tengono al centro Piuma Rosa di Magenta.'},
+ {k:['notific','avvis','promemoria'],q:'Posso ricevere un avviso nelle lune?',a:'Stanno arrivando 🌙 A breve potrai attivare un promemoria per le lune nuove, le lune piene e i passaggi della ruota dell\'anno.'},
+ {k:['ciclo','mestru','contracc'],q:'La sezione del ciclo è affidabile?',a:'È uno strumento di ascolto di sé che lega il ciclo alla luna: non è uno strumento medico né un metodo contraccettivo. Per tutto ciò che riguarda la salute fai sempre riferimento al tuo medico.'}];
+function bot(){const B=document.getElementById('bot'),M=document.getElementById('botMsg'),C=document.getElementById('botChip');let pronto=false;
+ const pr=()=>(L27S.profilo&&L27S.profilo.nome)||'';
+ function msg(t,chi){const d=document.createElement('div');d.className='bm '+(chi||'b');d.innerHTML=t;M.appendChild(d);M.scrollTop=M.scrollHeight}
+ function scrive(t,poi){const d=document.createElement('div');d.className='bm b scr';d.innerHTML='<i></i><i></i><i></i>';M.appendChild(d);M.scrollTop=M.scrollHeight;setTimeout(()=>{d.remove();msg(t);poi&&poi()},650+Math.min(1400,t.length*6))}
+ function chips(L){C.innerHTML='';L.forEach(([t,f])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{msg(t,'u');C.innerHTML='';f()};C.appendChild(b)})}
+ function menu(){chips([...FAQ.slice(0,6).map(f=>[f.q,()=>rispondi(f)]),['Altre domande',menu2],['✦ Aiutami a migliorare l\'app',sondaggio]])}
+ function menu2(){chips([...FAQ.slice(6).map(f=>[f.q,()=>rispondi(f)]),['← Torna alle prime domande',menu]])}
+ function rispondi(f){AM.ev('aiuto/'+f.q.slice(0,40));scrive(f.a,()=>chips([['Ho un\'altra domanda',menu],['Grazie, tutto chiaro 💛',()=>scrive('Felice di esserti stata utile. Buon viaggio dentro Anima Mundi ✦')]]))}
+ function cerca(t){const x=t.toLowerCase();let best=null,bs=0;FAQ.forEach(f=>{const sc=f.k.filter(k=>x.includes(k)).length;if(sc>bs){bs=sc;best=f}});
+  if(best)rispondi(best);else{AM.ev('aiuto/senza-risposta');scrive('Questa domanda merita una risposta vera, non automatica. Scrivi a <a href="mailto:info@elenaronzio.it?subject=Domanda%20su%20Anima%20Mundi">info@elenaronzio.it</a> e ti rispondono le persone del team. Intanto, posso aiutarti con una di queste?',menu)}}
+ function sondaggio(){let R={};const salva=()=>{try{localStorage.setItem('l27_sondaggio',JSON.stringify(R))}catch(e){}};
+  scrive('Grazie 💛 Sono tre domande veloci e anonime.<br><b>Quale stanza usi di più?</b>',()=>chips(['Cicli lunari','Chakra e cristalli','Il mio cielo','La ruota','Radici','Benessere','Diario'].map(v=>[v,()=>{R.stanza=v;AM.ev('sondaggio/stanza/'+v);salva();d2()}])));
+  function d2(){scrive('<b>Cosa ti piacerebbe trovare in più?</b>',()=>chips(['Meditazioni audio','Più rituali','Più sugli antenati','Lezioni brevi','Eventi dal vivo','Va bene così'].map(v=>[v,()=>{R.vorrei=v;AM.ev('sondaggio/vorrei/'+v);salva();d3()}])))}
+  function d3(){scrive('<b>Come hai conosciuto Anima Mundi?</b>',()=>chips(['Instagram','Un\'amica o un amico','Un corso dell\'Accademia','Piuma Rosa','Altro'].map(v=>[v,()=>{R.da=v;AM.ev('sondaggio/da/'+v);salva();scrive('Grazie di cuore'+(pr()?', '+pr():'')+'. Le tue risposte aiutano a far crescere questo spazio per tutte e tutti ✦',menu)}])))}}
+ document.getElementById('botBt').onclick=()=>{B.hidden=false;AM.ev('aiuto/apertura');if(!pronto){pronto=true;scrive('Ciao'+(pr()?' '+pr():'')+' 🌙 Sono qui per aiutarti con Anima Mundi. Scegli una domanda qui sotto oppure scrivimi la tua.',menu)}};
+ document.getElementById('botX').onclick=()=>B.hidden=true;B.addEventListener('click',e=>{if(e.target===B)B.hidden=true});
+ document.getElementById('botIn').onsubmit=e=>{e.preventDefault();const t=document.getElementById('botTxt').value.trim();if(!t)return;msg(t.replace(/</g,'&lt;'),'u');document.getElementById('botTxt').value='';C.innerHTML='';cerca(t)};
+ document.getElementById('botBt').hidden=false}
 
 // ===== VISION BOARD =====
 const SAGGI=[["Non è perché le cose sono difficili che non osiamo: è perché non osiamo che sono difficili.","Seneca, Lettere a Lucilio"],
