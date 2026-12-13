@@ -2129,24 +2129,7 @@ document.querySelectorAll('.cambiaDatiFondo').forEach(b=>b.onclick=cambiaDati);
 try{const pr=JSON.parse(ls.get('l27_profilo')||'null');if(pr&&pr.nome&&pr.d&&pr.m&&pr.y){apri(pr.nome,+pr.d,+pr.m,+pr.y,true);document.querySelectorAll('.cambiaDatiFondo').forEach(b=>b.hidden=false)}}catch(e){}
 })();
 
-/* Voce di Luna: "Ciao <nome>!" una volta per accesso, al primo tocco */
-(function(){
- if(!('speechSynthesis' in window))return;
- let fatto=false;try{fatto=sessionStorage.getItem('l27_luna_voce')==='1'}catch(e){}
- if(fatto)return;
- const scegli=()=>{const v=speechSynthesis.getVoices().filter(x=>/^it/i.test(x.lang));
-  return v.find(x=>/alice|federica|elsa|paola|female|donna|google italiano/i.test(x.name))||v[0]||null};
- speechSynthesis.getVoices();
- const parla=()=>{
-  if(fatto)return;fatto=true;try{sessionStorage.setItem('l27_luna_voce','1')}catch(e){}
-  ['pointerdown','touchstart','keydown'].forEach(ev=>document.removeEventListener(ev,parla,true));
-  let nome='';try{nome=((JSON.parse(localStorage.getItem('l27_profilo')||'{}').nome)||'').trim()}catch(e){}
-  const u=new SpeechSynthesisUtterance(nome?'Ciao '+nome+'!':'Ciao!');
-  u.lang='it-IT';u.pitch=1.45;u.rate=0.95;u.volume=1;const v=scegli();if(v)u.voice=v;
-  try{speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
- };
- ['pointerdown','touchstart','keydown'].forEach(ev=>document.addEventListener(ev,parla,{capture:true,passive:true}));
-})();
+
 </script>
 </body>
 </html>
