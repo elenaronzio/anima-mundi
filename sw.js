@@ -6,3 +6,9 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
  if(u.pathname.endsWith('.mp3'))return;
  if(r.mode==='navigate'||u.pathname.endsWith('.html')||u.pathname.endsWith('/')){e.respondWith(fetch(r,{cache:'no-store'}).then(res=>{const cp=res.clone();caches.open(CACHE).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r).then(m=>m||caches.match('index.html'))));return}
  e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{if(res.ok&&(u.origin===location.origin||u.hostname.includes('jsdelivr')||u.hostname.includes('shopify')||u.hostname.includes('piumarosa'))){const cp=res.clone();caches.open(CACHE).then(c=>c.put(r,cp))}return res}).catch(()=>m)))});
+
+self.addEventListener('push',e=>{let d={};try{d=e.data?e.data.json():{}}catch(x){d={body:e.data?e.data.text():''}}
+ try{self.navigator.setAppBadge&&self.navigator.setAppBadge(1)}catch(x){}
+ e.waitUntil(self.registration.showNotification(d.title||'Anima Mundi 🌙',{body:d.body||'',icon:'icons/icon-192.png',badge:'icons/favicon.png',data:{url:d.url||'./'},tag:d.tag||undefined}))});
+self.addEventListener('notificationclick',e=>{e.notification.close();const u=new URL((e.notification.data&&e.notification.data.url)||'./',self.registration.scope).href;
+ e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(L=>{for(const c of L){if('focus' in c&&c.url.startsWith(self.registration.scope)){c.navigate(u);return c.focus()}}return clients.openWindow(u)}))});

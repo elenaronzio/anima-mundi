@@ -754,15 +754,51 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .L27 .lunaBig{animation:lunaVive 5.5s ease-in-out infinite,lunaEntra .7s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes lunaEntra{from{opacity:0;transform:scale(.4) translateY(20px)}}
 .L27 .botChip button{opacity:0;animation:chipIn .45s ease forwards}@keyframes chipIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.L27 .notifFoglio{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,6,20,.55);backdrop-filter:blur(3px);animation:lunaIn .4s ease both}
+.L27 .notifFoglio[hidden]{display:none}
+.L27 .nfBox{width:min(440px,100%);margin:0 10px calc(14px + env(safe-area-inset-bottom));padding:18px 18px 14px;border-radius:22px;background:#0b1128;border:1.5px solid #f3d38a;box-shadow:0 0 30px rgba(243,211,138,.35);text-align:center;color:#fff;font:400 15px/1.45 Inter,sans-serif}
+.L27 .nfBox p{margin:6px 0 14px}.L27 .nfBox b{color:#f3d38a}
+.L27 .nfLuna .lunaF{width:96px;height:96px}
+.L27 .nfSi{width:100%;justify-content:center}
+.L27 .nfNo{margin-top:8px;background:none;border:0;color:#c9c3b0;font:500 13px Inter,sans-serif;text-decoration:underline;cursor:pointer;padding:6px}
+.L27 .notifBt{display:block;margin:12px auto 0;background:none;border:1px solid rgba(243,211,138,.6);border-radius:999px;color:#f3d38a;font:500 13px Inter,sans-serif;padding:8px 14px;cursor:pointer}
+.L27 .notifBt[hidden]{display:none}
+.L27 .campana{position:relative;display:flex;align-items:center;gap:5px;padding:6px 10px;border-radius:999px;background:rgba(11,17,40,.92);border:1.5px solid #f3d38a;color:#f3d38a;cursor:pointer;box-shadow:0 0 18px rgba(243,211,138,.35);font:inherit}
+.L27 .campana svg{width:15px;height:15px}
+.L27 .campana span{font:500 9.5px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.L27 .campN{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#e0262b;color:#fff;font:700 12px/20px Inter,sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px #0b1128,0 0 12px rgba(224,38,43,.8);animation:campPulse 1.6s ease-in-out infinite}
+.L27 .campN[hidden]{display:none}
+@keyframes campPulse{50%{transform:scale(1.15)}}
+.L27 .campana.suona svg{animation:campSuona .9s ease 2}
+@keyframes campSuona{20%{transform:rotate(18deg)}40%{transform:rotate(-14deg)}60%{transform:rotate(9deg)}80%{transform:rotate(-5deg)}}
+.L27 .avvBanner{position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top));z-index:95;width:min(420px,calc(100% - 16px));transform:translateX(-50%);display:flex;gap:11px;align-items:center;padding:11px 13px;border-radius:18px;background:rgba(245,243,238,.97);color:#111;box-shadow:0 10px 30px rgba(0,0,0,.5);font:400 13.5px/1.35 Inter,sans-serif;cursor:pointer;animation:avvGiu .5s cubic-bezier(.2,1.3,.4,1) both}
+.L27 .avvBanner[hidden]{display:none}
+.L27 .avvBanner img{width:38px;height:38px;border-radius:9px;flex:none}
+.L27 .avvBanner small{display:block;font:600 10.5px Inter,sans-serif;letter-spacing:.06em;color:#666}
+.L27 .avvBanner b{display:block;font-weight:700}
+.L27 .avvBanner.via{animation:avvSu .4s ease both}
+@keyframes avvGiu{from{transform:translate(-50%,-140%)}to{transform:translate(-50%,0)}}
+@keyframes avvSu{to{transform:translate(-50%,-160%)}}
+.L27 .avvPan{position:fixed;inset:0;z-index:92;display:flex;align-items:flex-start;justify-content:center;background:rgba(3,6,20,.6);backdrop-filter:blur(3px)}
+.L27 .avvPan[hidden]{display:none}
+.L27 .avvBox{width:min(440px,calc(100% - 20px));margin-top:calc(64px + env(safe-area-inset-top));padding:14px;border-radius:20px;background:#0b1128;border:1.5px solid #f3d38a;color:#fff;font:400 14px/1.45 Inter,sans-serif;box-shadow:0 0 30px rgba(243,211,138,.3)}
+.L27 .avvTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.L27 .avvTop b{color:#f3d38a;font-size:16px}
+.L27 .avvTop button{background:none;border:0;color:#f3d38a;font-size:26px;cursor:pointer;line-height:1}
+.L27 .avvIt{padding:11px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(243,211,138,.25);margin-bottom:8px}
+.L27 .avvIt.nuovo{border-color:#e0262b;box-shadow:inset 3px 0 0 #e0262b}
+.L27 .avvIt b{display:block;color:#f3d38a}.L27 .avvIt small{color:#9a96a8;font-size:11px}
 </style>
 </head>
 <body>
 <div class="L27">
 <canvas id="cielo"></canvas>
-<button type="button" class="botBt lunaBt" id="botBt" hidden aria-label="Chiedi a Luna"><span id="lunaBtSlot"></span><b>Chiedi a Luna</b></button><div class="lunaSaluto" id="lunaSaluto" hidden></div>
-<div class="bot" id="bot" hidden><div class="botBox"><div class="botTop"><span id="lunaTopSlot"></span><div><b>Luna</b><small>La tua guida dentro Anima Mundi</small></div><button type="button" id="botX" aria-label="Chiudi">×</button></div><div class="botMsg" id="botMsg"></div><div class="botChip" id="botChip"></div><form class="botIn" id="botIn"><input id="botTxt" placeholder="Scrivi in due parole come ti senti o cosa cerchi…" autocomplete="off"><button type="submit">➤</button></form></div></div>
+<button type="button" class="botBt lunaBt" id="botBt" hidden aria-label="Chiedi a Moony"><span id="lunaBtSlot"></span><b>Chiedi a Moony</b></button><div class="lunaSaluto" id="lunaSaluto" hidden></div>
+<div class="avvBanner" id="avvBanner" hidden><img src="../icons/icon-192.png" alt=""><div><small>ANIMA MUNDI · ora</small><b id="avvBT"></b><span id="avvBB"></span></div></div>
+<div class="avvPan" id="avvPan" hidden><div class="avvBox"><div class="avvTop"><b>🔔 Avvisi</b><button type="button" id="avvX" aria-label="Chiudi">×</button></div><div id="avvLista"></div><button type="button" class="notifBt" id="notifBt2"></button></div></div>
+<div class="notifFoglio" id="notifFoglio" hidden><div class="nfBox"><div class="nfLuna" id="nfLuna"></div><p><b>Vuoi che Anima Mundi ti accompagni ogni giorno?</b> Attiva le notifiche: messaggi, lune, riti e novità solo per te 🌙</p><button type="button" class="btn nfSi" id="nfSi">Consenti le notifiche</button><button type="button" class="nfNo" id="nfNo">Più tardi</button></div></div>
+<div class="bot" id="bot" hidden><div class="botBox"><div class="botTop"><span id="lunaTopSlot"></span><div><b>Moony</b><small>La tua guida dentro Anima Mundi</small></div><button type="button" id="botX" aria-label="Chiudi">×</button></div><div class="botMsg" id="botMsg"></div><div class="botChip" id="botChip"></div><form class="botIn" id="botIn"><input id="botTxt" placeholder="Scrivi in due parole come ti senti o cosa cerchi…" autocomplete="off"><button type="submit">➤</button></form></div></div>
 
-<div class="rapidi" id="rapidi" hidden><a href="https://elenaronzio.socialacademy.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2 9l10 5 10-5-10-5z"/><path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5"/><path d="M22 9v6"/></svg><span>Accademia</span></a><a href="https://piumarosa.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Shop</span></a></div>
+<div class="rapidi" id="rapidi" hidden><button type="button" class="campana" id="campana" aria-label="Notifiche"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Avvisi</span><i class="campN" id="campN" hidden>1</i></button><a href="https://elenaronzio.socialacademy.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2 9l10 5 10-5-10-5z"/><path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5"/><path d="M22 9v6"/></svg><span>Accademia</span></a><a href="https://piumarosa.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Shop</span></a></div>
 <div class="installa" id="installa" hidden><img src="../icons/icon-192.png" alt=""><div><b>Porta Anima Mundi sul tuo telefono</b><span id="instTesto">Aggiungila alla schermata Home: la ritrovi ogni giorno come un'app.</span></div><button type="button" id="instBtn">Installa</button><button type="button" class="chiudi" id="instNo" aria-label="Chiudi">×</button></div>
 
 
@@ -1217,6 +1253,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
  
  <div class="firma rev">ELENA RONZIO</div>
  <button type="button" class="cambiaDatiFondo" hidden>Cambia nome o data di nascita</button>
+ <button type="button" class="notifBt" id="notifBt" hidden></button>
  <p class="copy">© 2026 Elena Ronzio · Tutti i diritti riservati.<br>I contenuti di questa pagina hanno scopo di crescita personale e non sostituiscono il parere di medici o psicologi.</p>
 </div>
 </div>
@@ -1865,7 +1902,7 @@ const FAQ=[
  
  {c:'pr',k:['spedizion estero','spedite','costi spedizione'],q:'Come funzionano le spedizioni?',a:'Lo shop <a href="https://piumarosa.com" target="_blank" rel="noopener">www.piumarosa.com</a> è aperto 24 ore su 24 e spedisce in tutta Italia con spedizioni veloci in 24/48 ore lavorative. Per domande su un ordine scrivi a <a href="mailto:piumamilano@gmail.com">piumamilano@gmail.com</a>.'},
  {c:'acc',k:['evento','eventi','dal vivo','presenza','magenta'],q:'Ci sono eventi dal vivo?',a:'Sì: sono gli eventi di Elena e dell\'Accademia Olistica dell\'Anima, a Magenta (MI) in via IV Giugno 67. Date e programma li trovi tutti qui: <a href="https://piumarosa.com/collections/eventi" target="_blank" rel="noopener">eventi dal vivo</a>.'}];
-function LUNA_SVG(cls){return '<span class="lunaF '+(cls||'')+'"><img src="../img/luna_guida.webp" alt="Luna"></span>'}
+window.LUNA_SVG=(c)=>LUNA_SVG(c);function LUNA_SVG(cls){return '<span class="lunaF '+(cls||'')+'"><img src="../img/luna_guida.webp" alt="Moony"></span>'}
 const LUOGHI=[
  // emozioni
  {t:'💧 Triste',k:['trist','giu','piang','pianto','malinconi','vuot','abbattut','depress','infelic','sto male','non sto bene','male dentro','dolore','soffro','sofferenz'],r:'Ti porto nel chakra del cuore, con l\'armonizzazione guidata dalla voce di Elena 🤍',st:'chakra',el:'chakraLista'},
@@ -1951,7 +1988,7 @@ function bot(){document.getElementById('lunaBtSlot').innerHTML=LUNA_SVG('lunaBtn
   if(!solo){scrive('Ciao'+(pr()?' '+pr():'')+' 🌙 Scrivimi in due parole come ti senti o cosa cerchi, oppure tocca qui sotto.',menu);return}
   scrive('Non ho trovato il posto giusto per questo. Scegli tu da qui 🌙',()=>chips([...STANZE_NOMI.map(([t,st])=>[t,()=>porta({r:'Ti porto in '+t.slice(2).trim()+' ✦',st})]),['✉ Contatti',umano]]))}
  function presenta(){M.innerHTML='';C.innerHTML='';
-  msg('<div class="lunaIntro">'+LUNA_SVG('lunaBig')+'</div>Ciao'+(pr()?' <b>'+pr()+'</b>':'')+'! Sono <b>Luna</b> 🌙 l\'assistente automatico di Anima Mundi.');
+  msg('<div class="lunaIntro">'+LUNA_SVG('lunaBig')+'</div>Ciao'+(pr()?' <b>'+pr()+'</b>':'')+'! Sono <b>Moony</b> 🌙 l\'assistente automatico di Anima Mundi.');
   scrive('<b>✦ Cosa faccio:</b> ti porto nel posto giusto dell\'app. Scrivimi in due parole come ti senti o cosa cerchi, oppure tocca qui sotto.<br><b>✦ Cosa non faccio:</b> non sono una persona, non do consigli medici o psicologici e non rispondo a domande personali.<br><br>🎓 Per i corsi: '+AC+'<br>🛍 Per cristalli, meditazione e Mindfulness: '+PG,()=>setTimeout(()=>scrive('Allora'+(pr()?' <b>'+pr()+'</b>':'')+', come stai oggi? 🌙<br>Toccami lo stato d\'animo che senti più vicino oppure scrivimelo in due parole.',menu),900))}
  function invia(R){try{localStorage.setItem('l27_sondaggio',JSON.stringify(R))}catch(e){}
   if(SONDAGGIO_FORM&&window.SOND_CAMPI){const fd=new FormData();Object.entries(R).forEach(([k,v])=>{if(SOND_CAMPI[k])fd.append(SOND_CAMPI[k],v)});fetch(SONDAGGIO_FORM,{method:'POST',mode:'no-cors',body:fd}).catch(()=>{})}}
@@ -1963,7 +2000,7 @@ function bot(){document.getElementById('lunaBtSlot').innerHTML=LUNA_SVG('lunaBtn
  window.apriAiuto=()=>{document.getElementById('botBt').click()};
  window.apriSondaggio=()=>{B.hidden=false;M.innerHTML='';C.innerHTML='';sondaggio()};
  document.getElementById('botBt').hidden=false;
- try{const oggi=new Date().toDateString();if(localStorage.getItem('l27_luna_saluto')!==oggi){const S=document.getElementById('lunaSaluto');setTimeout(()=>{if(document.getElementById('home').hidden)return;S.innerHTML='<div class="lsF">'+LUNA_SVG('lunaSal')+'</div><div>Ciao'+(pr()?' <b>'+pr()+'</b>':'')+'! Sono <b>Luna</b> 🌙<br>Come ti senti oggi? Toccami e ti porto nel posto giusto.</div>';S.hidden=false;localStorage.setItem('l27_luna_saluto',oggi);S.onclick=()=>{S.hidden=true;document.getElementById('botBt').click()};setTimeout(()=>S.hidden=true,9000)},2500)}}catch(e){}}
+ try{const oggi=new Date().toDateString();if(localStorage.getItem('l27_luna_saluto')!==oggi){const S=document.getElementById('lunaSaluto');setTimeout(()=>{if(document.getElementById('home').hidden)return;S.innerHTML='<div class="lsF">'+LUNA_SVG('lunaSal')+'</div><div>Ciao'+(pr()?' <b>'+pr()+'</b>':'')+'! Sono <b>Moony</b> 🌙<br>Come ti senti oggi? Toccami e ti porto nel posto giusto.</div>';S.hidden=false;localStorage.setItem('l27_luna_saluto',oggi);S.onclick=()=>{S.hidden=true;document.getElementById('botBt').click()};setTimeout(()=>S.hidden=true,9000)},2500)}}catch(e){}}
 
 // ===== VISION BOARD =====
 const SAGGI=[["Non è perché le cose sono difficili che non osiamo: è perché non osiamo che sono difficili.","Seneca, Lettere a Lucilio"],
@@ -2134,6 +2171,63 @@ try{const pr=JSON.parse(ls.get('l27_profilo')||'null');if(pr&&pr.nome&&pr.d&&pr.
 })();
 
 
+
+/* ===== NOTIFICHE ===== */
+const NOTIF_VAPID='BB8sT8WzU7-2kmssMIO3TWRKVZKWoDp4B-vzdc8EvmTu903CM3ifQp7cy5NwtDXU-Fsk4blVK49XbGOhY3UepY8';
+const NOTIF_FORM='';   // link formResponse del modulo Google delle iscrizioni (quando ci sarà)
+const NOTIF_CAMPO='';
+(function(){
+ const ok='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&(location.protocol==='https:'||location.hostname==='127.0.0.1');
+ const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
+ const $=id=>document.getElementById(id);
+ const F=$('notifFoglio'),BT=$('notifBt'),BT2=$('notifBt2'),CAMP=$('campana'),CN=$('campN'),BAN=$('avvBanner'),PAN=$('avvPan');
+ const PROVA={id:'prova1',t:'Prova notifica ✨',b:'Le notifiche di Anima Mundi sono attive: messaggi, lune, riti e novità solo per te 🌙'};
+ /* ---- avvisi dentro l'app ---- */
+ const avvisi=()=>{try{return JSON.parse(LS('l27_avvisi')||'[]')}catch(e){return[]}};
+ const salva=L=>LS('l27_avvisi',JSON.stringify(L));
+ const nonLetti=()=>avvisi().filter(a=>!a.letto).length;
+ function badge(){const n=nonLetti();CN.textContent=n;CN.hidden=!n;
+  try{if('setAppBadge' in navigator){n?navigator.setAppBadge(n):navigator.clearAppBadge()}}catch(e){}}
+ function aggiungi(a){const L=avvisi();if(L.some(x=>x.id===a.id))return false;L.unshift({...a,d:Date.now(),letto:false});salva(L);badge();return true}
+ function banner(a){$('avvBT').textContent=a.t;$('avvBB').textContent=a.b;BAN.classList.remove('via');BAN.hidden=false;CAMP.classList.remove('suona');void CAMP.offsetWidth;CAMP.classList.add('suona');
+  clearTimeout(banner.t);banner.t=setTimeout(()=>{BAN.classList.add('via');setTimeout(()=>BAN.hidden=true,400)},6000)}
+ function apri(){BAN.hidden=true;const L=avvisi();
+  $('avvLista').innerHTML=L.length?L.map(a=>'<div class="avvIt'+(a.letto?'':' nuovo')+'"><small>'+new Date(a.d).toLocaleDateString('it-IT',{day:'numeric',month:'long'})+'</small><b>'+a.t+'</b>'+a.b+'</div>').join(''):'<p>Nessun avviso per ora 🌙</p>';
+  PAN.hidden=false;salva(L.map(a=>({...a,letto:true})));badge();aggiorna()}
+ CAMP.onclick=apri;BAN.onclick=apri;$('avvX').onclick=()=>PAN.hidden=true;PAN.onclick=e=>{if(e.target===PAN)PAN.hidden=true};
+ /* ---- notifiche vere del telefono ---- */
+ const b64=s=>{const p='='.repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...r].map(c=>c.charCodeAt(0)))};
+ const reg=()=>navigator.serviceWorker.ready;
+ function manda(sub){if(!NOTIF_FORM||!NOTIF_CAMPO||!sub)return;if(LS('l27_notif_inviata')===sub.endpoint)return;
+  const fd=new FormData();fd.append(NOTIF_CAMPO,JSON.stringify(sub));fetch(NOTIF_FORM,{method:'POST',mode:'no-cors',body:fd}).then(()=>LS('l27_notif_inviata',sub.endpoint)).catch(()=>{})}
+ async function provaVera(){try{const r=await reg();await r.showNotification('Anima Mundi 🌙',{body:PROVA.t+' '+PROVA.b,icon:'../icons/icon-192.png',badge:'../icons/favicon.png',tag:'prova'})}catch(e){}}
+ async function attiva(){
+  if(!ok){LS('l27_notif','nonsupp');aggiorna();return}
+  try{const p=await Notification.requestPermission();if(p!=='granted'){LS('l27_notif','no');aggiorna();return}
+   LS('l27_notif','on');aggiorna();provaVera();
+   const r=await reg();let sub=await r.pushManager.getSubscription();
+   if(!sub)sub=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(NOTIF_VAPID)});
+   manda(sub.toJSON())}catch(e){aggiorna()}}
+ async function spegni(){try{const r=await reg();const sub=await r.pushManager.getSubscription();if(sub)await sub.unsubscribe()}catch(e){}LS('l27_notif','off');LS('l27_notif_inviata','');aggiorna()}
+ function aggiorna(){
+  let t,f;
+  if(!ok){t='🔔 Su iPhone le notifiche arrivano dopo aver aggiunto l\'app alla schermata Home';f=null}
+  else if(Notification.permission==='denied'){t='🔕 Notifiche bloccate dalle impostazioni del telefono';f=null}
+  else if(Notification.permission==='granted'&&LS('l27_notif')==='on'){t='🔔 Notifiche attive · tocca per spegnerle';f=spegni}
+  else{t='🔕 Notifiche spente · tocca per attivarle';f=attiva}
+  [BT,BT2].forEach(b=>{b.hidden=false;b.textContent=t;b.onclick=f})}
+ window.L27notif={attiva,spegni,aggiungi,banner};
+ aggiorna();badge();
+ if(ok&&Notification.permission==='granted'&&LS('l27_notif')!=='off')reg().then(r=>r.pushManager.getSubscription()).then(sub=>{if(sub){LS('l27_notif','on');manda(sub.toJSON());aggiorna()}}).catch(()=>{});
+ /* ---- prova: avviso con il bollino rosso 1 e notifica simulata ---- */
+ function simula(){setTimeout(()=>{if(aggiungi(PROVA))banner(PROVA)},900)}
+ const viste=+(LS('l27_notif_chiesto')||0),ult=+(LS('l27_notif_quando')||0);
+ const chiedi=(!ok||Notification.permission==='default')&&!LS('l27_notif')&&viste<2&&(viste===0||Date.now()-ult>3*864e5);
+ $('nfSi').onclick=()=>{F.hidden=true;attiva();simula()};
+ $('nfNo').onclick=()=>{F.hidden=true;simula()};
+ if(chiedi)setTimeout(()=>{$('nfLuna').innerHTML=window.LUNA_SVG?window.LUNA_SVG(''):'';F.hidden=false;LS('l27_notif_chiesto',viste+1);LS('l27_notif_quando',Date.now())},1200);
+ else simula();
+})();
 </script>
 </body>
 </html>
