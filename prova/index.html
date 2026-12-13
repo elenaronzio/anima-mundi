@@ -753,6 +753,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 @keyframes lunaVive{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .L27 .lunaBig{animation:lunaVive 5.5s ease-in-out infinite,lunaEntra .7s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes lunaEntra{from{opacity:0;transform:scale(.4) translateY(20px)}}
+.L27 .botChip button{opacity:0;animation:chipIn .45s ease forwards}@keyframes chipIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -1873,39 +1874,39 @@ const LUOGHI=[
  {t:'🔥 Arrabbiata/o',k:['arrabbiat','rabbia','incazz','furios','nervi','odio','irritat','esplod','frustrat'],r:'Ti porto nel respiro guidato: prima lasciamo uscire la rabbia con il fiato 🔥',st:'benessere',el:'s-respira'},
  {t:'🔋 Stanca/o',k:['stanc','energia','scaric','svuotat','sfinit','esaust','spossat','senza forze','debole'],r:'Ti porto in Chakra e cristalli: scegli un chakra e ascolta la sua armonizzazione 🔋',st:'chakra',el:'chakraLista'},
  {t:'🤲 Sola/o',k:['sola','solo','solitudin','nessuno','abbandon','isolat','non mi capisc'],r:'Ti porto nel cerchio delle candele dei tuoi antenati: accendile una alla volta 🤍',st:'radici',el:'s-antenati'},
- {t:'🕯 Chiudere un ciclo',k:['chiuder','chiudere un ciclo','lasciar','lasciare','andare avanti','addio','fine','finito','finita','delus','ferit','tradit','tradiment','cuore spezzat','lasciat','separaz','divorz','mio ex','mia ex'],r:'Ti porto nella pratica Chiudere un ciclo, in Lasciare andare 🕯',st:'lasciare',pz:4},
+ {t:'🕯 Chiudere un ciclo',k:['chiuder','chiudere un ciclo','lasciar','lasciare','andare avanti','addio','fine','finito','finita','delus','ferit','tradit','tradiment','cuore spezzat','lasciat','separaz','divorz','mio ex','mia ex','legami','tagliare','tossic','perdonar','perdono','rancore','fine anno','vecchio anno'],r:'Ti porto nella pratica Chiudere un ciclo, in Lasciare andare 🕯',st:'lasciare',pz:4},
  {t:'🕊 Mi manca qualcuno',k:['lutto','morto','morta','mort','scompars','mi manca','manca mia','manca mio','defunt','perso mia','perso mio'],r:'Ti porto nel cerchio delle candele: puoi accenderne una per questa persona 🕊',st:'radici',el:'s-antenati'},
  {t:'☀️ Sto bene',k:['felic','grat','content','sto bene','benissimo','seren','gioia','entusias','innamorat','grazie alla vita'],r:'Che bello! Ti porto nel Diario per custodire questo momento ☀️',st:'diario',el:'dTesto'},
- {t:'🤍 Non so cosa mi serve',k:['non so','boh','confus','persa','perso','aiut','consiglio','non lo so','cosa faccio','cosa devo fare'],r:'Ti porto in "Come ti senti oggi?": cinque domande veloci e ti indico la pratica giusta 🤍',st:'diario',el:'qz'},
+ {t:'🤍 Non so cosa mi serve',k:['non so','boh','confus','persa','perso','aiut','non lo so','come sto','non capisco come sto','smarrit','bloccat'],r:'Ti porto in "Come ti senti oggi?": cinque domande veloci e ti indico la pratica giusta 🤍',st:'diario',el:'qz'},
  // casa, purificazione
- {t:'🌿 Purificare la casa',k:['casa','purific','energia negativa','energie negative','salvia','palo santo','fumig','pulizia energetic','ambient','stanza'],r:'Ti porto in Fare spazio in casa, in Lasciare andare 🌿',st:'lasciare',pz:0},
+ {t:'🌿 Purificare la casa',k:['casa','purific','energia negativa','energie negative','negativita','malocchio','invidia','salvia','palo santo','incenso','fumig','pulizia energetic','pulire la casa','ambient','stanza'],r:'Ti porto in Fare spazio in casa, in Lasciare andare 🌿',st:'lasciare',pz:0},
  {t:'✨ Purificare me',k:['purificarmi','purificare me','mi sento pesante','pesantezza','scaric energ','pulirmi','bagno','sale'],r:'Ti porto in Purificare te stessa/o, in Lasciare andare ✨',st:'lasciare',pz:1},
  {t:'💎 Proteggere gli spazi',k:['protez','proteggere','proteggermi','tormalina','ametista','selenite','cristallo di rocca','cristalli per la casa','mappa dei cristalli'],r:'Ti porto nella mappa dei cristalli per proteggere ogni stanza 💎',st:'lasciare',pz:2},
  {t:'📦 Liberarmi degli oggetti',k:['oggett','armadio','cassett','disordine','decluttering','regalare','buttare','tenere','accumul'],r:'Ti porto in Lasciare andare gli oggetti: tre scatole e tre domande 📦',st:'lasciare',pz:3},
  {t:'🌱 Ricominciare',k:['ricominc','nuovo inizio','cambiare vita','rinasc','ripartire','nuovo anno','2027'],r:'Ti porto nella pratica Ricominciare, in Lasciare andare 🌱',st:'lasciare',pz:5},
  // carte
- {t:'🃏 Un messaggio per me',k:['messaggio','segno','carta','carte','oracolo','domanda','risposta','estrai','pescare','decision','decider','scelta','bivio','dubbi'],r:'Ti porto nel Messaggio del giorno: pensa alla tua domanda e tieni premuta la luna 🃏',st:'carte',el:'s-carta'},
+ {t:'🃏 Un consiglio: la carta del giorno',k:['messaggio','segno','carta','carte','oracolo','domanda','risposta','estrai','pescare','decision','decider','scelta','bivio','dubbi','consigl','guida','indicazion','chiarezza','cosa faccio','cosa devo fare','tarocc','carta del giorno','messaggio del giorno','cosa mi dice','ispirazion','orientar'],r:'Ti porto nel Messaggio del giorno: pensa alla tua domanda e tieni premuta la luna 🃏',st:'carte',el:'s-carta'},
  // lune
- {t:'🌕 La luna di oggi',k:['luna oggi','luna di oggi','che luna','fase','fasi','luna piena','luna nuova','superluna','calante','crescente','lune del mese','calendario lunare','eclissi'],r:'Ti porto in Cicli lunari: la luna di oggi e il calendario del mese 🌕',st:'oggi',el:'s-oggi'},
+ {t:'🌕 La luna di oggi',k:['luna oggi','luna di oggi','che luna','fase','fasi','luna piena','luna nuova','superluna','calante','crescente','lune del mese','calendario lunare','eclissi','lune','lunazion','novilunio','plenilunio','cicli lunari'],r:'Ti porto in Cicli lunari: la luna di oggi e il calendario del mese 🌕',st:'oggi',el:'s-oggi'},
  {t:'🔮 L\'arcano di oggi',k:['arcano di oggi','arcano del giorno','energia di oggi','oggi com','rituale di oggi','rito di oggi','frase di oggi'],r:'Ti porto all\'arcano che governa oggi e al rituale del giorno 🔮',st:'oggi',el:'arcOggi'},
  {t:'🩸 Il mio ciclo',k:['mestru','ciclo mestruale','period','ovulaz','mio ciclo','luna rossa'],r:'Ti porto nella sezione del tuo ciclo, in Cicli lunari 🩸',st:'oggi',el:'s-ciclo'},
  // impronta
- {t:'✨ Chi sono',k:['chi sono','me stessa','me stesso','conoscermi','arcano di nascita','mio arcano','luna di nascita','nascita','impronta','destino','carattere'],r:'Ti porto nella tua Impronta di nascita: il tuo arcano e la tua luna ✨',st:'cielo',el:'s-impronta'},
+ {t:'✨ Chi sono',k:['chi sono','me stessa','me stesso','conoscermi','arcano di nascita','mio arcano','luna di nascita','nascita','impronta','destino','carattere','personalita','talent','missione','scopo','vocazion','compleann','data di nascita','sono nata','sono nato','mio numero'],r:'Ti porto nella tua Impronta di nascita: il tuo arcano e la tua luna ✨',st:'cielo',el:'s-impronta'},
  {t:'📅 Il mio anno',k:['mio anno','anno personale','mese personale','giorno personale','tempo personale','i miei mesi','come sara','previsioni','futuro','lavoro','soldi','denaro','carriera','amore','relazion'],r:'Ti porto nel tuo tempo personale: l\'arcano del tuo anno, del mese e del giorno 📅',st:'cielo',el:'s-tempo'},
  {t:'🌟 Le mie lune di potere',k:['lune di potere','potere','calendario del telefono','segnare le lune','promemoria lune'],r:'Ti porto alle tue lune di potere del 2027 🌟',st:'cielo',el:'s-potere'},
  // albero
- {t:'🌳 La mia famiglia',k:['antenat','famiglia','nonna','nonno','madre','padre','mamma','papa','genitori','albero','genealog','radici','bisnonn','foto di famiglia','date della famiglia'],r:'Ti porto nel tuo Albero genealogico, con le candele e le foto 🌳',st:'radici',el:'albero'},
+ {t:'🌳 Lavorare sull\'albero genealogico',k:['antenat','famiglia','famigliar','nonna','nonno','madre','padre','mamma','papa','genitori','albero','genealog','radici','bisnonn','trisnonn','zia','zio','parenti','cognome','origini','eredit','lignaggio','trasgenerazional','transgenerazional','sistemic','costellazion','foto di famiglia','date della famiglia','candela per','accendere una candela'],r:'Ti porto nel tuo Albero genealogico, con le candele e le foto 🌳',st:'radici',el:'albero'},
  // ruota
- {t:'🔥 Un rituale',k:['rito','ritual','sabba','stagion','yule','solstizio','samhain','imbolc','ostara','beltane','litha','lammas','mabon','equinozio','ruota'],r:'Ti porto nella Ruota dell\'anno: vedi in che tempo siamo e il rito di ogni passaggio 🔥',st:'ruota',el:'s-ruota'},
+ {t:'🔥 Un rituale',k:['rito','ritual','sabba','stagion','yule','solstizio','samhain','imbolc','ostara','beltane','litha','lammas','mabon','equinozio','ruota','natale','vigilia','festa','celebra','inverno','primavera','estate','autunno'],r:'Ti porto nella Ruota dell\'anno: vedi in che tempo siamo e il rito di ogni passaggio 🔥',st:'ruota',el:'s-ruota'},
  // chakra
- {t:'🌀 I chakra',k:['chakra','armonizz','energia del corpo','radice','sacrale','plesso','cuore','gola','terzo occhio','corona','audio','voce di elena','meditaz guidat'],r:'Ti porto in Chakra e cristalli, con le armonizzazioni guidate 🌀',st:'chakra',el:'s-chakra'},
+ {t:'🌀 I chakra',k:['chakra','armonizz','energia del corpo','radice','sacrale','plesso','cuore','gola','terzo occhio','corona','audio','voce di elena','meditaz guidat','sblocc','riequilibr','equilibrio','centrar'],r:'Ti porto in Chakra e cristalli, con le armonizzazioni guidate 🌀',st:'chakra',el:'s-chakra'},
  {t:'💎 Cristalli',k:['cristall','pietr','quarzo','minerali','gemm'],r:'Ti porto ai cristalli dei chakra 💎',st:'chakra',el:'s-kit'},
  // benessere
  {t:'🌬️ Respirare',k:['respir','breath','fiato','apnea'],r:'Ti porto nel breathwork guidato 🌬️',st:'benessere',el:'s-respira'},
  {t:'🧘 Mindfulness',k:['mindful','meditar','meditazion','presenza','consapevolezz'],r:'Ti porto nelle pratiche di Benessere e Mindfulness 🧘',st:'benessere',el:'stati'},
  // diario
- {t:'✍ Scrivere',k:['diario','scriver','pagina','sfogar','annotar','appunti'],r:'Ti porto nel Diario: scrivi quello che hai dentro ✍',st:'diario',el:'dTesto'},
- {t:'🎯 Un\'intenzione',k:['intenzion','desider','obiettiv','manifest','realizzar','sogno','sogni'],r:'Ti porto all\'intenzione di questo ciclo lunare 🎯',st:'diario',el:'intBox'},
+ {t:'✍ Scrivere',k:['diario','scriver','pagina','sfogar','annotar','appunti','gratitudin','ringraziar'],r:'Ti porto nel Diario: scrivi quello che hai dentro ✍',st:'diario',el:'dTesto'},
+ {t:'🎯 Un\'intenzione',k:['intenzion','desider','obiettiv','manifest','realizzar','sogno','sogni','propositi','buoni propositi'],r:'Ti porto all\'intenzione di questo ciclo lunare 🎯',st:'diario',el:'intBox'},
  {t:'🔢 Segni e sincronicità',k:['sincronic','segni','numeri','11:11','coincidenz','animale','incontro strano'],r:'Ti porto nel diario delle sincronicità 🔢',st:'diario',el:'sTipi'},
  {t:'🖼 Vision board',k:['vision','board','tavola','collage','immagini del futuro'],r:'Ti porto nella tua vision board 🖼',st:'diario',el:'vb'}];
 const CRISI=['voglio morire','farla finita','uccidermi','ammazzarmi','suicid','farmi del male','non voglio piu vivere','non ce la faccio piu a vivere','tagliarmi','mi voglio fare del male','togliermi la vita','violenz','mi picchia','abus'];
@@ -1925,11 +1926,13 @@ const SOND_R={"stanza":{"Il messaggio del giorno":"Le carte ti parlano ✦ Per a
 function bot(){document.getElementById('lunaBtSlot').innerHTML=LUNA_SVG('lunaBtn');document.getElementById('lunaTopSlot').innerHTML=LUNA_SVG('lunaTop');const B=document.getElementById('bot'),M=document.getElementById('botMsg'),C=document.getElementById('botChip');
  const pr=()=>(L27S.profilo&&L27S.profilo.nome)||'';
  function msg(t,chi){const d=document.createElement('div');d.className='bm '+(chi||'b');d.innerHTML=t;M.appendChild(d);M.scrollTop=M.scrollHeight}
- function scrive(t,poi){const d=document.createElement('div');d.className='bm b scr';d.innerHTML='<i></i><i></i><i></i>';M.appendChild(d);M.scrollTop=M.scrollHeight;setTimeout(()=>{d.remove();msg(t);poi&&poi()},550+Math.min(900,t.length*4))}
- function chips(L){C.innerHTML='';L.forEach(([t,f])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{msg(t,'u');C.innerHTML='';f()};C.appendChild(b)});requestAnimationFrame(()=>M.scrollTop=M.scrollHeight)}
+ function scrive(t,poi){const d=document.createElement('div');d.className='bm b scr';d.innerHTML='<i></i><i></i><i></i>';M.appendChild(d);M.scrollTop=M.scrollHeight;setTimeout(()=>{d.remove();msg(t);poi&&setTimeout(poi,500)},900+Math.min(1500,t.length*6))}
+ function chips(L){C.innerHTML='';L.forEach(([t,f],i)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.style.animationDelay=(450+i*110)+'ms';b.onclick=()=>{msg(t,'u');C.innerHTML='';f()};C.appendChild(b)});requestAnimationFrame(()=>M.scrollTop=M.scrollHeight)}
  const PG='<a href="mailto:piumamilano@gmail.com">piumamilano@gmail.com</a>',AC='<a href="mailto:accademia@elenaronzio.it">accademia@elenaronzio.it</a>';
  const CAT={app:'📱 Domande sull\'app',acc:'🎓 Accademia e corsi',pr:'🛍 Piuma Rosa'};
- function menu(){chips([...LUOGHI.slice(0,10).map(l=>[l.t,()=>porta(l)]),['🗺 Tutte le stanze',stanze],...Object.entries(CAT).map(([k,t])=>[t,()=>cat(k)]),['✍ Rispondi al sondaggio',sondaggio],['✉ Contatti',umano]])}
+ function menu(){chips([...LUOGHI.slice(0,10).map(l=>[l.t,()=>porta(l)]),['🗺 Cerco qualcosa nell\'app',aree],['✦ Altro',altro]])}
+ function aree(){scrive('Scrivimi cosa cerchi oppure scegli qui sotto: ti porto subito nel punto giusto.',()=>chips([...LUOGHI.slice(10).map(l=>[l.t,()=>porta(l)]),['🗺 Tutte le stanze',stanze],['← Torna indietro',menu]]))}
+ function altro(){scrive('Ecco le altre cose in cui posso aiutarti.',()=>chips([...Object.entries(CAT).map(([k,t])=>[t,()=>cat(k)]),['🗺 Tutte le stanze',stanze],['✍ Rispondi al sondaggio',sondaggio],['✉ Contatti',umano],['← Torna indietro',menu]]))}
  function stanze(){scrive('Ecco tutte le stanze di Anima Mundi. Tocca dove vuoi andare.',()=>chips([...STANZE_NOMI.map(([t,st])=>[t,()=>porta({r:'Ti porto in '+t.slice(2).trim()+' ✦',st})]),['← Torna indietro',menu]]))}
  function porta(l){scrive(l.r,()=>setTimeout(()=>{B.hidden=true;vai(l.st);setTimeout(()=>{let el=null;if(l.pz!=null){el=document.querySelectorAll('[data-st="'+l.st+'"] details.pz')[l.pz];if(el)el.open=true}else if(l.el)el=document.getElementById(l.el);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},350)},1100))}
  function cat(k){scrive('Ecco le domande su <b>'+CAT[k].slice(2).trim()+'</b>.',()=>chips([...FAQ.filter(f=>f.c===k).map(f=>[f.q,()=>rispondi(f)]),['← Torna indietro',menu]]))}
@@ -1937,18 +1940,19 @@ function bot(){document.getElementById('lunaBtSlot').innerHTML=LUNA_SVG('lunaBtn
  function rispondi(f){scrive(f.a,()=>chips([['Ho un\'altra domanda',menu]]))}
  function cerca(t){const x=norm(t);
   if(CRISI.some(k=>x.includes(k))){scrive('Io sono un assistente automatico e non posso aiutarti in questo. Quello che mi scrivi è importante 🤍 Parlane subito con una persona di cui ti fidi, con un medico o con i servizi di emergenza.',()=>chips([['← Torna indietro',menu]]));return}
-  const sc=l=>l.k.filter(k=>x.includes(norm(k).slice(1,-1))).length;
+  const xs=x.replace(/'/g,' ');const sc=l=>l.k.filter(k=>xs.includes(' '+norm(k).replace(/'/g,' ').trim())).length;
   let bb=null,bsc=0;LUOGHI.forEach(l=>{const v=sc(l);if(v>bsc){bsc=v;bb=l}});
   let bf=null,bfs=0;FAQ.forEach(f=>{const v=sc(f);if(v>bfs){bfs=v;bf=f}});
   const domanda=/\?|come |dove |cos |cosa e|quanto|posso |si puo|funziona|costa|corso|corsi|spedizion|ordine|indirizzo|orari/.test(x);
-  if(bf&&(domanda&&bfs>=1||bfs>bsc)){rispondi(bf);return}
+  if(bf&&(bfs>bsc||domanda&&bfs>=1&&!bb)){rispondi(bf);return}
   if(bb){porta(bb);return}
-  const solo=x.replace(/ (ciao|salve|buongiorno|buonasera|buonanotte|hey|ehi|hello|luna|grazie) /g,' ').trim();
+  if(/ come stai | come va | tutto bene /.test(x)){scrive('Io sto benissimo, grazie 🌙 E tu come stai'+(pr()?', '+pr():'')+'? Toccami lo stato d\'animo più vicino oppure scrivimelo in due parole.',menu);return}
+  const solo=xs.split(' ').filter(w=>w&&!['ciao','salve','buongiorno','buonasera','buonanotte','hey','ehi','hello','luna','grazie'].includes(w)).join(' ');
   if(!solo){scrive('Ciao'+(pr()?' '+pr():'')+' 🌙 Scrivimi in due parole come ti senti o cosa cerchi, oppure tocca qui sotto.',menu);return}
   scrive('Non ho trovato il posto giusto per questo. Scegli tu da qui 🌙',()=>chips([...STANZE_NOMI.map(([t,st])=>[t,()=>porta({r:'Ti porto in '+t.slice(2).trim()+' ✦',st})]),['✉ Contatti',umano]]))}
  function presenta(){M.innerHTML='';C.innerHTML='';
   msg('<div class="lunaIntro">'+LUNA_SVG('lunaBig')+'</div>Ciao'+(pr()?' <b>'+pr()+'</b>':'')+'! Sono <b>Luna</b> 🌙 l\'assistente automatico di Anima Mundi.');
-  scrive('<b>✦ Cosa faccio:</b> ti porto nel posto giusto dell\'app. Scrivimi in due parole come ti senti o cosa cerchi, oppure tocca qui sotto.<br><b>✦ Cosa non faccio:</b> non sono una persona, non do consigli medici o psicologici e non rispondo a domande personali.<br><br>🎓 Per i corsi: '+AC+'<br>🛍 Per cristalli, meditazione e Mindfulness: '+PG,menu)}
+  scrive('<b>✦ Cosa faccio:</b> ti porto nel posto giusto dell\'app. Scrivimi in due parole come ti senti o cosa cerchi, oppure tocca qui sotto.<br><b>✦ Cosa non faccio:</b> non sono una persona, non do consigli medici o psicologici e non rispondo a domande personali.<br><br>🎓 Per i corsi: '+AC+'<br>🛍 Per cristalli, meditazione e Mindfulness: '+PG,()=>setTimeout(()=>scrive('Allora'+(pr()?' <b>'+pr()+'</b>':'')+', come stai oggi? 🌙<br>Toccami lo stato d\'animo che senti più vicino oppure scrivimelo in due parole.',menu),900))}
  function invia(R){try{localStorage.setItem('l27_sondaggio',JSON.stringify(R))}catch(e){}
   if(SONDAGGIO_FORM&&window.SOND_CAMPI){const fd=new FormData();Object.entries(R).forEach(([k,v])=>{if(SOND_CAMPI[k])fd.append(SOND_CAMPI[k],v)});fetch(SONDAGGIO_FORM,{method:'POST',mode:'no-cors',body:fd}).catch(()=>{})}}
  function sondaggio(){const R={};let i=0;
