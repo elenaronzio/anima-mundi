@@ -750,7 +750,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .L27 .lunaTop{width:64px;height:64px}
 .L27 .lunaBig{width:150px;height:150px;margin:0 auto 4px;display:block}
 .L27 .lunaSal{width:84px;height:84px}
-@keyframes lunaVive{0%,100%{transform:translateY(0) rotate(0) scale(1)}15%{transform:translateY(-3px) rotate(-6deg) scale(1.02)}30%{transform:translateY(0) rotate(-6deg) scale(1)}45%{transform:translateY(-2px) rotate(5deg) scale(1.03)}60%{transform:translateY(0) rotate(5deg) scale(1)}75%{transform:translateY(-3px) rotate(0) scale(1.02)}}
+@keyframes lunaVive{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .L27 .lunaBig{animation:lunaVive 5.5s ease-in-out infinite,lunaEntra .7s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes lunaEntra{from{opacity:0;transform:scale(.4) translateY(20px)}}
 </style>
@@ -1864,7 +1864,7 @@ const FAQ=[
  
  {c:'pr',k:['spedizion estero','spedite','costi spedizione'],q:'Come funzionano le spedizioni?',a:'Lo shop <a href="https://piumarosa.com" target="_blank" rel="noopener">www.piumarosa.com</a> è aperto 24 ore su 24 e spedisce in tutta Italia con spedizioni veloci in 24/48 ore lavorative. Per domande su un ordine scrivi a <a href="mailto:piumamilano@gmail.com">piumamilano@gmail.com</a>.'},
  {c:'acc',k:['evento','eventi','dal vivo','presenza','magenta'],q:'Ci sono eventi dal vivo?',a:'Sì: sono gli eventi di Elena e dell\'Accademia Olistica dell\'Anima, a Magenta (MI) in via IV Giugno 67. Date e programma li trovi tutti qui: <a href="https://piumarosa.com/collections/eventi" target="_blank" rel="noopener">eventi dal vivo</a>.'}];
-function LUNA_SVG(cls){return '<span class="lunaF '+(cls||'')+'"><img src="../img/luna_guida.png" alt="Luna"></span>'}
+function LUNA_SVG(cls){return '<span class="lunaF '+(cls||'')+'"><img src="../img/luna_guida.webp" alt="Luna"></span>'}
 const LUOGHI=[
  // emozioni
  {t:'💧 Triste',k:['trist','giu','piang','pianto','malinconi','vuot','abbattut','depress','infelic','sto male','non sto bene','male dentro','dolore','soffro','sofferenz'],r:'Ti porto nel chakra del cuore, con l\'armonizzazione guidata dalla voce di Elena 🤍',st:'chakra',el:'chakraLista'},
@@ -2127,6 +2127,25 @@ function albero(){const A=document.getElementById('albero');if(!A)return;let det
 function cambiaDati(){if(!confirm('Vuoi inserire un altro nome o un\'altra data di nascita?'))return;try{localStorage.removeItem('l27_profilo')}catch(e){}location.reload()}
 document.querySelectorAll('.cambiaDatiFondo').forEach(b=>b.onclick=cambiaDati);
 try{const pr=JSON.parse(ls.get('l27_profilo')||'null');if(pr&&pr.nome&&pr.d&&pr.m&&pr.y){apri(pr.nome,+pr.d,+pr.m,+pr.y,true);document.querySelectorAll('.cambiaDatiFondo').forEach(b=>b.hidden=false)}}catch(e){}
+})();
+
+/* Voce di Luna: "Ciao <nome>!" una volta per accesso, al primo tocco */
+(function(){
+ if(!('speechSynthesis' in window))return;
+ let fatto=false;try{fatto=sessionStorage.getItem('l27_luna_voce')==='1'}catch(e){}
+ if(fatto)return;
+ const scegli=()=>{const v=speechSynthesis.getVoices().filter(x=>/^it/i.test(x.lang));
+  return v.find(x=>/alice|federica|elsa|paola|female|donna|google italiano/i.test(x.name))||v[0]||null};
+ speechSynthesis.getVoices();
+ const parla=()=>{
+  if(fatto)return;fatto=true;try{sessionStorage.setItem('l27_luna_voce','1')}catch(e){}
+  ['pointerdown','touchstart','keydown'].forEach(ev=>document.removeEventListener(ev,parla,true));
+  let nome='';try{nome=((JSON.parse(localStorage.getItem('l27_profilo')||'{}').nome)||'').trim()}catch(e){}
+  const u=new SpeechSynthesisUtterance(nome?'Ciao '+nome+'!':'Ciao!');
+  u.lang='it-IT';u.pitch=1.45;u.rate=0.95;u.volume=1;const v=scegli();if(v)u.voice=v;
+  try{speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
+ };
+ ['pointerdown','touchstart','keydown'].forEach(ev=>document.addEventListener(ev,parla,{capture:true,passive:true}));
 })();
 </script>
 </body>
