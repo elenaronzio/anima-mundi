@@ -787,6 +787,15 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .L27 .avvIt{padding:11px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(243,211,138,.25);margin-bottom:8px}
 .L27 .avvIt.nuovo{border-color:#e0262b;box-shadow:inset 3px 0 0 #e0262b}
 .L27 .avvIt b{display:block;color:#f3d38a}.L27 .avvIt small{color:#9a96a8;font-size:11px}
+/* Moony più piccola */
+.L27 .botBt.lunaBt{padding:3px;gap:0;border-radius:50%}
+.L27 .botBt.lunaBt b{display:none}
+.L27 .lunaBtn{width:44px!important;height:44px!important}
+.L27 .lunaTop{width:44px!important;height:44px!important}
+.L27 .lunaBig{width:88px!important;height:88px!important}
+.L27 .lunaSaluto{max-width:215px;padding:9px 11px;gap:8px;font-size:12.5px;bottom:calc(160px + env(safe-area-inset-bottom))}
+.L27 .lunaSal{width:44px!important;height:44px!important}
+.L27 .nfLuna .lunaF{width:70px;height:70px}
 </style>
 </head>
 <body>
@@ -2000,7 +2009,7 @@ function bot(){document.getElementById('lunaBtSlot').innerHTML=LUNA_SVG('lunaBtn
  window.apriAiuto=()=>{document.getElementById('botBt').click()};
  window.apriSondaggio=()=>{B.hidden=false;M.innerHTML='';C.innerHTML='';sondaggio()};
  document.getElementById('botBt').hidden=false;
- try{const oggi=new Date().toDateString();if(localStorage.getItem('l27_luna_saluto')!==oggi){const S=document.getElementById('lunaSaluto');setTimeout(()=>{if(document.getElementById('home').hidden)return;S.innerHTML='<div class="lsF">'+LUNA_SVG('lunaSal')+'</div><div>Ciao'+(pr()?' <b>'+pr()+'</b>':'')+'! Sono <b>Moony</b> 🌙<br>Come ti senti oggi? Toccami e ti porto nel posto giusto.</div>';S.hidden=false;localStorage.setItem('l27_luna_saluto',oggi);S.onclick=()=>{S.hidden=true;document.getElementById('botBt').click()};setTimeout(()=>S.hidden=true,9000)},2500)}}catch(e){}}
+ try{const oggi=new Date().toDateString();if(localStorage.getItem('l27_luna_saluto')!==oggi){const S=document.getElementById('lunaSaluto');setTimeout(()=>{if(document.getElementById('home').hidden)return;S.innerHTML='<div class="lsF">'+LUNA_SVG('lunaSal')+'</div><div>Ciao'+(pr()?' <b>'+pr()+'</b>':'')+'! Sono <b>Moony</b> 🌙<br>Come ti senti oggi? Toccami e ti porto nel posto giusto.</div>';S.hidden=false;localStorage.setItem('l27_luna_saluto',oggi);S.onclick=()=>{S.hidden=true;document.getElementById('botBt').click()};setTimeout(()=>S.hidden=true,6000)},2500)}}catch(e){}}
 
 // ===== VISION BOARD =====
 const SAGGI=[["Non è perché le cose sono difficili che non osiamo: è perché non osiamo che sono difficili.","Seneca, Lettere a Lucilio"],
