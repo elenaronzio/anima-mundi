@@ -760,8 +760,8 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 <body>
 <div class="L27">
 <canvas id="cielo"></canvas>
-<button type="button" class="botBt lunaBt" id="botBt" hidden aria-label="Chiedi a Luna"><span id="lunaBtSlot"></span><b>Chiedi a Luna</b></button><div class="lunaSaluto" id="lunaSaluto" hidden></div>
-<div class="bot" id="bot" hidden><div class="botBox"><div class="botTop"><span id="lunaTopSlot"></span><div><b>Luna</b><small>La tua guida dentro Anima Mundi</small></div><button type="button" id="botX" aria-label="Chiudi">×</button></div><div class="botMsg" id="botMsg"></div><div class="botChip" id="botChip"></div><form class="botIn" id="botIn"><input id="botTxt" placeholder="Scrivi in due parole come ti senti o cosa cerchi…" autocomplete="off"><button type="submit">➤</button></form></div></div>
+<button type="button" class="botBt lunaBt" id="botBt" hidden aria-label="Chiedi a Moony"><span id="lunaBtSlot"></span><b>Chiedi a Moony</b></button><div class="lunaSaluto" id="lunaSaluto" hidden></div>
+<div class="bot" id="bot" hidden><div class="botBox"><div class="botTop"><span id="lunaTopSlot"></span><div><b>Moony</b><small>La tua guida dentro Anima Mundi</small></div><button type="button" id="botX" aria-label="Chiudi">×</button></div><div class="botMsg" id="botMsg"></div><div class="botChip" id="botChip"></div><form class="botIn" id="botIn"><input id="botTxt" placeholder="Scrivi in due parole come ti senti o cosa cerchi…" autocomplete="off"><button type="submit">➤</button></form></div></div>
 
 <div class="rapidi" id="rapidi" hidden><a href="https://elenaronzio.socialacademy.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2 9l10 5 10-5-10-5z"/><path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5"/><path d="M22 9v6"/></svg><span>Accademia</span></a><a href="https://piumarosa.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Shop</span></a></div>
 <div class="installa" id="installa" hidden><img src="icons/icon-192.png" alt=""><div><b>Porta Anima Mundi sul tuo telefono</b><span id="instTesto">Aggiungila alla schermata Home: la ritrovi ogni giorno come un'app.</span></div><button type="button" id="instBtn">Installa</button><button type="button" class="chiudi" id="instNo" aria-label="Chiudi">×</button></div>
@@ -1866,7 +1866,7 @@ const FAQ=[
  
  {c:'pr',k:['spedizion estero','spedite','costi spedizione'],q:'Come funzionano le spedizioni?',a:'Lo shop <a href="https://piumarosa.com" target="_blank" rel="noopener">www.piumarosa.com</a> è aperto 24 ore su 24 e spedisce in tutta Italia con spedizioni veloci in 24/48 ore lavorative. Per domande su un ordine scrivi a <a href="mailto:piumamilano@gmail.com">piumamilano@gmail.com</a>.'},
  {c:'acc',k:['evento','eventi','dal vivo','presenza','magenta'],q:'Ci sono eventi dal vivo?',a:'Sì: sono gli eventi di Elena e dell\'Accademia Olistica dell\'Anima, a Magenta (MI) in via IV Giugno 67. Date e programma li trovi tutti qui: <a href="https://piumarosa.com/collections/eventi" target="_blank" rel="noopener">eventi dal vivo</a>.'}];
-function LUNA_SVG(cls){return '<span class="lunaF '+(cls||'')+'"><img src="img/luna_guida.webp" alt="Luna"></span>'}
+function LUNA_SVG(cls){return '<span class="lunaF '+(cls||'')+'"><img src="img/luna_guida.webp" alt="Moony"></span>'}
 const LUOGHI=[
  // emozioni
  {t:'💧 Triste',k:['trist','giu','piang','pianto','malinconi','vuot','abbattut','depress','infelic','sto male','non sto bene','male dentro','dolore','soffro','sofferenz'],r:'Ti porto nel chakra del cuore, con l\'armonizzazione guidata dalla voce di Elena 🤍',st:'chakra',el:'chakraLista'},
@@ -1952,7 +1952,7 @@ function bot(){document.getElementById('lunaBtSlot').innerHTML=LUNA_SVG('lunaBtn
   if(!solo){scrive('Ciao'+(pr()?' '+pr():'')+' 🌙 Scrivimi in due parole come ti senti o cosa cerchi, oppure tocca qui sotto.',menu);return}
   scrive('Non ho trovato il posto giusto per questo. Scegli tu da qui 🌙',()=>chips([...STANZE_NOMI.map(([t,st])=>[t,()=>porta({r:'Ti porto in '+t.slice(2).trim()+' ✦',st})]),['✉ Contatti',umano]]))}
  function presenta(){M.innerHTML='';C.innerHTML='';
-  msg('<div class="lunaIntro">'+LUNA_SVG('lunaBig')+'</div>Ciao'+(pr()?' <b>'+pr()+'</b>':'')+'! Sono <b>Luna</b> 🌙 l\'assistente automatico di Anima Mundi.');
+  msg('<div class="lunaIntro">'+LUNA_SVG('lunaBig')+'</div>Ciao'+(pr()?' <b>'+pr()+'</b>':'')+'! Sono <b>Moony</b> 🌙 l\'assistente automatico di Anima Mundi.');
   scrive('<b>✦ Cosa faccio:</b> ti porto nel posto giusto dell\'app. Scrivimi in due parole come ti senti o cosa cerchi, oppure tocca qui sotto.<br><b>✦ Cosa non faccio:</b> non sono una persona, non do consigli medici o psicologici e non rispondo a domande personali.<br><br>🎓 Per i corsi: '+AC+'<br>🛍 Per cristalli, meditazione e Mindfulness: '+PG,()=>setTimeout(()=>scrive('Allora'+(pr()?' <b>'+pr()+'</b>':'')+', come stai oggi? 🌙<br>Toccami lo stato d\'animo che senti più vicino oppure scrivimelo in due parole.',menu),900))}
  function invia(R){try{localStorage.setItem('l27_sondaggio',JSON.stringify(R))}catch(e){}
   if(SONDAGGIO_FORM&&window.SOND_CAMPI){const fd=new FormData();Object.entries(R).forEach(([k,v])=>{if(SOND_CAMPI[k])fd.append(SOND_CAMPI[k],v)});fetch(SONDAGGIO_FORM,{method:'POST',mode:'no-cors',body:fd}).catch(()=>{})}}
@@ -1964,7 +1964,7 @@ function bot(){document.getElementById('lunaBtSlot').innerHTML=LUNA_SVG('lunaBtn
  window.apriAiuto=()=>{document.getElementById('botBt').click()};
  window.apriSondaggio=()=>{B.hidden=false;M.innerHTML='';C.innerHTML='';sondaggio()};
  document.getElementById('botBt').hidden=false;
- try{const oggi=new Date().toDateString();if(localStorage.getItem('l27_luna_saluto')!==oggi){const S=document.getElementById('lunaSaluto');setTimeout(()=>{if(document.getElementById('home').hidden)return;S.innerHTML='<div class="lsF">'+LUNA_SVG('lunaSal')+'</div><div>Ciao'+(pr()?' <b>'+pr()+'</b>':'')+'! Sono <b>Luna</b> 🌙<br>Come ti senti oggi? Toccami e ti porto nel posto giusto.</div>';S.hidden=false;localStorage.setItem('l27_luna_saluto',oggi);S.onclick=()=>{S.hidden=true;document.getElementById('botBt').click()};setTimeout(()=>S.hidden=true,9000)},2500)}}catch(e){}}
+ try{const oggi=new Date().toDateString();if(localStorage.getItem('l27_luna_saluto')!==oggi){const S=document.getElementById('lunaSaluto');setTimeout(()=>{if(document.getElementById('home').hidden)return;S.innerHTML='<div class="lsF">'+LUNA_SVG('lunaSal')+'</div><div>Ciao'+(pr()?' <b>'+pr()+'</b>':'')+'! Sono <b>Moony</b> 🌙<br>Come ti senti oggi? Toccami e ti porto nel posto giusto.</div>';S.hidden=false;localStorage.setItem('l27_luna_saluto',oggi);S.onclick=()=>{S.hidden=true;document.getElementById('botBt').click()};setTimeout(()=>S.hidden=true,9000)},2500)}}catch(e){}}
 
 // ===== VISION BOARD =====
 const SAGGI=[["Non è perché le cose sono difficili che non osiamo: è perché non osiamo che sono difficili.","Seneca, Lettere a Lucilio"],
