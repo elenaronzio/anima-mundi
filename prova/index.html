@@ -803,6 +803,20 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .L27 .c27presto{text-align:center;color:#f3d38a;font-size:14px;margin-top:18px}
 .L27 .c27sez{margin:34px 0 4px;text-align:center;font:600 12px Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#f3d38a}
 .L27 .c27grid{margin-top:16px}
+.L27 .c27tocca{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px auto 4px;padding:11px 16px;border-radius:999px;background:linear-gradient(90deg,#c9a84c,#ffd75e,#c9a84c);color:#141a38;font:700 12.5px/1.25 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-align:center;box-shadow:0 0 22px rgba(255,215,94,.45);animation:c27pulse 2.2s ease-in-out infinite}
+.L27 .c27tocca span{font-size:18px;text-transform:none}
+.L27 .c27tp{margin-top:8px;font-size:11px;padding:8px 14px}
+@keyframes c27pulse{0%,100%{transform:scale(1);box-shadow:0 0 14px rgba(255,215,94,.35)}50%{transform:scale(1.03);box-shadow:0 0 28px rgba(255,215,94,.7)}}
+.L27 .c27tile,.L27 .c27mt{position:relative;overflow:hidden;justify-content:flex-end;background:linear-gradient(180deg,rgba(8,12,30,.05) 0%,rgba(8,12,30,.55) 45%,rgba(8,12,30,.95) 100%),var(--im,none) center/cover,#0b1128!important}
+.L27 .c27tile{min-height:250px}
+.L27 .c27mt{min-height:168px;padding:10px 4px!important}
+.L27 .c27tile span,.L27 .c27mt span{text-shadow:0 2px 12px rgba(0,0,0,.9)}
+.L27 .c27sym{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:400 18px/1 'Segoe UI Symbol','Apple Symbols','Noto Sans Symbols',serif;font-style:normal;color:#ffd75e;background:rgba(11,17,40,.75);border:1px solid rgba(243,211,138,.8);box-shadow:0 0 12px rgba(255,215,94,.35)}
+.L27 .c27mt .c27sym{width:28px;height:28px;font-size:15px;top:6px}
+.L27 .c27tile .c27sym{width:40px;height:40px;font-size:21px;top:10px}
+body .c27foto{position:relative;height:210px;margin:-26px -20px 16px;border-radius:20px 20px 0 0;background-size:cover;background-position:center}
+body .c27foto::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(11,17,40,0) 40%,#1b2350 100%)}
+body .c27foto .c27sym{top:auto;bottom:-6px;z-index:2;width:48px;height:48px;font-size:24px}
 .L27 .c27big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 6px}
 .L27 .c27tile,.L27 .c27mt{font-family:inherit;cursor:pointer;text-align:center;color:#ece6d8;border:1.5px solid rgba(243,211,138,.7);border-radius:18px;background:linear-gradient(160deg,rgba(40,48,92,.92),rgba(11,17,40,.95));box-shadow:0 10px 26px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;gap:4px}
 .L27 .c27tile{padding:16px 10px 14px}
@@ -818,7 +832,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 body .c27det{position:fixed;inset:0;z-index:9999;background:rgba(5,8,22,.78);backdrop-filter:blur(6px);overflow-y:auto;padding:calc(18px + env(safe-area-inset-top)) 14px 40px}
 body .c27det[hidden]{display:none}
 body .c27detIn{position:relative;max-width:560px;margin:0 auto;background:linear-gradient(170deg,#1b2350,#0b1128 70%);border:1.5px solid rgba(243,211,138,.7);border-radius:22px;padding:26px 20px 24px;text-align:center;color:#ece6d8}
-body .c27x{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(243,211,138,.6);background:rgba(0,0,0,.3);color:#f3d38a;font-size:15px;cursor:pointer}
+body .c27x{position:absolute;top:10px;right:10px;z-index:5;width:34px;height:34px;border-radius:50%;border:1px solid rgba(243,211,138,.6);background:rgba(0,0,0,.3);color:#f3d38a;font-size:15px;cursor:pointer}
 body .c27k{font:500 10.5px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#f3d38a}
 body .c27n{font:400 64px/1 'Instrument Serif',serif;color:#ffd75e;margin-top:10px}
 body .c27detIn h3{font:400 32px/1.1 'Instrument Serif',serif;color:#fff;margin:4px 0 6px}
@@ -1095,12 +1109,14 @@ body .c27nav button{flex:0 1 auto;background:none;border:1px solid rgba(243,211,
    <div id="c27Taro" hidden>
     <button type="button" class="c27back" id="c27Torna">← Il mio cielo 2027</button>
     <h3 class="sub3">Oroscopo tarologico 2027</h3>
-    <p class="lead">Due piani da leggere insieme: l'arcano collettivo che fa da sfondo a tutti e il tuo arcano personale, calcolato sulla tua data di nascita. Tocca ogni card per aprirla.</p>
+    <p class="lead">Due piani da leggere insieme: l'arcano collettivo che fa da sfondo a tutti e il tuo arcano personale, calcolato sulla tua data di nascita.</p>
+    <div class="c27tocca"><span>☝</span> Tocca ogni carta per scoprire il suo messaggio</div>
     <div class="c27big">
-     <button type="button" class="c27tile c27coll" data-c27="coll"><small>Arcano collettivo</small><span>XI</span><b>La Forza</b><em>Lo sfondo del 2027 per tutti ›</em></button>
+     <button type="button" class="c27tile c27coll" data-c27="coll" style="--im:url(../img/tar/a11.jpg)"><i class="c27sym">♌&#xFE0E;</i><small>Arcano collettivo</small><span>XI</span><b>La Forza</b><em>Lo sfondo del 2027 per tutti ›</em></button>
      <button type="button" class="c27tile c27pers" data-c27="anno" id="c27AnnoT"></button>
     </div>
     <div class="c27sez">✦ I tuoi 12 mesi</div>
+    <div class="c27tocca c27tp"><span>☝</span> Tocca il mese per leggere amore, lavoro e consiglio</div>
     <div class="c27mesi" id="c27Mesi"></div>
     <button class="share" type="button" id="c27Share"><span>✦</span> Condividi il tuo cielo 2027 e tagga <b>@elena_ronzio</b></button>
     <div class="ctaOro"><div class="coK">✦ Per andare più a fondo</div><h3>La tua Mappa dei Talenti psicogenealogica</h3><p>L'arcano del tuo anno è solo una delle carte che porti con te. Nella tua data di nascita c'è una mappa intera: i talenti, le paure che ti frenano, i desideri profondi e le memorie che arrivano dalla tua famiglia. Nel corso <b>Mappa dei Talenti psicogenealogica</b> impari a calcolarla e a leggerla, per te e per le persone che ami.</p><a class="btnOro" href="https://elenaronzio.socialacademy.com/pages/corso-mappa-dei-talenti" target="_blank" rel="noopener">Scopri la Mappa dei Talenti psicogenealogica ›</a></div>
@@ -2242,12 +2258,15 @@ function cielo27(d,m,y){try{
  const apri=h=>{dc.innerHTML=h;det.hidden=false;det.scrollTop=0;document.body.style.overflow='hidden'};
  const chiudi=()=>{det.hidden=true;document.body.style.overflow=''};
  document.getElementById('c27X').onclick=chiudi;det.onclick=e=>{if(e.target===det)chiudi()};
+ const SYM=['','∞','☽','♀','♔','✚','♡','♞','⚖','✵','☸','♌','☋','♄','♒','♑','ϟ','★','☾','☉','✺','⊕','◯'].map(x=>x?x+'\uFE0E':x);
+ const FOTO={10:'a10',11:'a11',13:'a13',16:'a16',17:'a17',18:'a18',22:'a22'},im=k=>`url(../img/tar/${FOTO[k]||('g'+(k%5+1))}.jpg)`;
+ const testa=k=>`<div class="c27foto" style="background-image:${im(k)}"><i class="c27sym">${SYM[k]}</i></div>`;
  const X=C27X[annoP];
- document.getElementById('c27AnnoT').innerHTML=`<small>Il tuo arcano 2027</small><span>${ROM[annoP]}</span><b>${ARC[annoP]}</b><em>Il tuo anno in dettaglio ›</em>`;
- const vediAnno=()=>apri(`<small class="c27k">Il tuo arcano personale del 2027</small><div class="c27n">${ROM[annoP]}</div><h3>${ARC[annoP]}</h3><p class="c27kw">${X.k}</p><p class="c27t">${C27A[annoP]}</p>${sez('♡ Amore e relazioni',X.a)}${sez('✦ Lavoro e denaro',X.l)}${sez('☾ Crescita interiore',X.c)}${sez('◐ La sfida dell\'anno',X.o)}${sez('✧ Il gesto per il tuo 2027',X.g)}<p class="c27nota">Il tuo arcano nasce dalla somma del giorno e del mese di nascita con l'anno 2027, ridotta fino a un numero tra 1 e 22.</p>`);
- const vediColl=()=>apri(`<small class="c27k">L'arcano collettivo del 2027</small><div class="c27n">XI</div><h3>La Forza</h3><p class="c27kw">Coraggio · pazienza · potere gentile</p><p class="c27t">Somma le cifre dell'anno: 2+0+2+7 fa 11, La Forza. Sulla carta c'è una donna che apre la bocca a un leone con le mani, senza armi e senza paura. È la forza che non ha bisogno di alzare la voce per farsi rispettare.</p>${sez('Cosa porta a tutti','Un anno in cui le paure, personali e collettive, chiedono di essere guardate invece che evitate. Conterà la forza calma e paziente, quella capace di tenere insieme il cuore e l\'istinto.')}${sez('Come usarla','Ogni volta che senti l\'impulso di reagire d\'istinto, fermati un respiro e scegli come rispondere. Il tuo leone va ascoltato e guidato con amore.')}${sez('Il collettivo e il personale','La Forza è lo sfondo comune su cui si muove tutto il 2027. Sopra questo sfondo ognuna/o vive il proprio arcano personale, che trovi nella card accanto.')}`);
- const vediMese=i=>{const k=meseP(i+1),Z=C27MX[k];apri(`<small class="c27k">${cap(MESI[i])} 2027</small><div class="c27n">${ROM[k]}</div><h3>${ARC[k]}</h3><p class="c27kw">${C27X[k].k}</p><p class="c27t">${C27M[k]}</p>${sez('♡ Amore',Z[0])}${sez('✦ Lavoro',Z[1])}${sez('✧ Consiglio',MCONS[k])}<div class="c27nav">${i>0?`<button type="button" data-m="${i-1}">‹ ${cap(MESI[i-1])}</button>`:'<span></span>'}${i<11?`<button type="button" data-m="${i+1}">${cap(MESI[i+1])} ›</button>`:''}</div>`);dc.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>vediMese(+b.dataset.m))};
- document.getElementById('c27Mesi').innerHTML=MESI.map((n,i)=>{const k=meseP(i+1);return `<button type="button" class="c27mt" data-mi="${i}"><small>${cap(n)}</small><span>${ROM[k]}</span><b>${ARC[k]}</b></button>`}).join('');
+ const AT=document.getElementById('c27AnnoT');AT.style.setProperty('--im',im(annoP));AT.innerHTML=`<i class="c27sym">${SYM[annoP]}</i><small>Il tuo arcano 2027</small><span>${ROM[annoP]}</span><b>${ARC[annoP]}</b><em>Il tuo anno in dettaglio ›</em>`;
+ const vediAnno=()=>apri(`${testa(annoP)}<small class="c27k">Il tuo arcano personale del 2027</small><div class="c27n">${ROM[annoP]}</div><h3>${ARC[annoP]}</h3><p class="c27kw">${X.k}</p><p class="c27t">${C27A[annoP]}</p>${sez('♡ Amore e relazioni',X.a)}${sez('✦ Lavoro e denaro',X.l)}${sez('☾ Crescita interiore',X.c)}${sez('◐ La sfida dell\'anno',X.o)}${sez('✧ Il gesto per il tuo 2027',X.g)}<p class="c27nota">Il tuo arcano nasce dalla somma del giorno e del mese di nascita con l'anno 2027, ridotta fino a un numero tra 1 e 22.</p>`);
+ const vediColl=()=>apri(`${testa(11)}<small class="c27k">L'arcano collettivo del 2027</small><div class="c27n">XI</div><h3>La Forza</h3><p class="c27kw">Coraggio · pazienza · potere gentile</p><p class="c27t">Somma le cifre dell'anno: 2+0+2+7 fa 11, La Forza. Sulla carta c'è una donna che apre la bocca a un leone con le mani, senza armi e senza paura. È la forza che non ha bisogno di alzare la voce per farsi rispettare.</p>${sez('Cosa porta a tutti','Un anno in cui le paure, personali e collettive, chiedono di essere guardate invece che evitate. Conterà la forza calma e paziente, quella capace di tenere insieme il cuore e l\'istinto.')}${sez('Come usarla','Ogni volta che senti l\'impulso di reagire d\'istinto, fermati un respiro e scegli come rispondere. Il tuo leone va ascoltato e guidato con amore.')}${sez('Il collettivo e il personale','La Forza è lo sfondo comune su cui si muove tutto il 2027. Sopra questo sfondo ognuna/o vive il proprio arcano personale, che trovi nella card accanto.')}`);
+ const vediMese=i=>{const k=meseP(i+1),Z=C27MX[k];apri(`${testa(k)}<small class="c27k">${cap(MESI[i])} 2027</small><div class="c27n">${ROM[k]}</div><h3>${ARC[k]}</h3><p class="c27kw">${C27X[k].k}</p><p class="c27t">${C27M[k]}</p>${sez('♡ Amore',Z[0])}${sez('✦ Lavoro',Z[1])}${sez('✧ Consiglio',MCONS[k])}<div class="c27nav">${i>0?`<button type="button" data-m="${i-1}">‹ ${cap(MESI[i-1])}</button>`:'<span></span>'}${i<11?`<button type="button" data-m="${i+1}">${cap(MESI[i+1])} ›</button>`:''}</div>`);dc.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>vediMese(+b.dataset.m))};
+ document.getElementById('c27Mesi').innerHTML=MESI.map((n,i)=>{const k=meseP(i+1);return `<button type="button" class="c27mt" data-mi="${i}" style="--im:${im(k)}"><i class="c27sym">${SYM[k]}</i><small>${cap(n)}</small><span>${ROM[k]}</span><b>${ARC[k]}</b></button>`}).join('');
  document.querySelectorAll('#c27Mesi [data-mi]').forEach(b=>b.onclick=()=>vediMese(+b.dataset.mi));
  document.querySelector('[data-c27="anno"]').onclick=vediAnno;document.querySelector('[data-c27="coll"]').onclick=vediColl;
  const sh=document.getElementById('c27Share');sh.onclick=()=>{const t='Il mio cielo 2027 è '+ROM[annoP]+' '+ARC[annoP]+' ✧ Scopri il tuo nell\'app gratuita Anima Mundi di @elena_ronzio';if(navigator.share)navigator.share({text:t}).catch(()=>{});else{try{navigator.clipboard.writeText(t);sh.innerHTML='<span>✦</span> Testo copiato: incollalo nelle tue storie'}catch(e){}}};
