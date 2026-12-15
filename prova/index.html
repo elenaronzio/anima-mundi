@@ -817,6 +817,9 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 body .c27foto{position:relative;height:210px;margin:-26px -20px 16px;border-radius:20px 20px 0 0;background-size:cover;background-position:center}
 body .c27foto::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(11,17,40,0) 40%,#1b2350 100%)}
 body .c27foto .c27sym{top:auto;bottom:-6px;z-index:2;width:48px;height:48px;font-size:24px}
+body .c27sh{margin:20px 0 0;width:100%;border:0!important;background:linear-gradient(90deg,#c9a84c,#ffd75e,#c9a84c)!important;color:#141a38!important;font:700 14px/1.35 Inter,sans-serif!important;box-shadow:0 0 22px rgba(255,215,94,.45)}
+body .c27sh b,body .c27sh span{color:#141a38!important;font-weight:800}
+body .c27sh{padding:13px 16px!important}
 body .c27mappa{margin:18px 0 0;padding:18px 16px 16px;border-radius:16px;background:linear-gradient(160deg,rgba(201,168,76,.28),rgba(201,168,76,.08));border:1.5px solid #f3d38a;text-align:center;box-shadow:0 0 22px rgba(255,215,94,.25)}
 body .c27mappa small{font:600 10.5px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#ffd75e}
 body .c27mappa h4{font:400 23px/1.15 'Instrument Serif',serif;color:#fff;margin:6px 0 8px}
@@ -2173,7 +2176,30 @@ function cielo27(d,m,y){try{
  const det=document.getElementById('c27Det');if(det.parentNode!==document.body)document.body.appendChild(det);const dc=document.getElementById('c27DetC');
  const sez=(t,x)=>`<div class="c27s"><h4>${t}</h4><p>${x}</p></div>`;
  const MAPPA=`<div class="c27mappa"><small>✦ Per andare più a fondo</small><h4>Questo arcano è solo una delle tue carte</h4><p>Nella tua data di nascita c'è una mappa intera: i talenti che porti, le paure che ti frenano e le memorie che arrivano dalla tua famiglia. Con la <b>Mappa dei Talenti psicogenealogica</b> impari a leggerla tutta.</p><a class="btnOro" href="https://elenaronzio.socialacademy.com/pages/corso-mappa-dei-talenti" target="_blank" rel="noopener">Scopri la Mappa dei Talenti ›</a></div>`;
- const apri=h=>{dc.innerHTML=h+MAPPA;det.hidden=false;det.scrollTop=0;document.body.style.overflow='hidden'};
+ const storia=async(k,et,btn)=>{try{
+  await (document.fonts?document.fonts.ready:Promise.resolve());
+  const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  const img=new Image();img.src=im(k).slice(4,-1);await new Promise(r=>{img.onload=r;img.onerror=r});
+  x.fillStyle='#0b1128';x.fillRect(0,0,W,H);
+  if(img.naturalWidth){const sc=Math.max(W/img.naturalWidth,H/img.naturalHeight),iw=img.naturalWidth*sc,ih=img.naturalHeight*sc;x.drawImage(img,(W-iw)/2,(H-ih)/2,iw,ih)}
+  let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(8,12,30,.55)');g.addColorStop(.35,'rgba(8,12,30,.35)');g.addColorStop(.6,'rgba(8,12,30,.85)');g.addColorStop(1,'rgba(8,12,30,.97)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.strokeStyle='rgba(243,211,138,.85)';x.lineWidth=4;x.strokeRect(50,50,W-100,H-100);
+  x.textAlign='center';x.fillStyle='#f3d38a';x.font='600 34px Inter,sans-serif';x.letterSpacing='6px';
+  x.fillText('IL MIO OROSCOPO TAROLOGICO 2027',W/2,180);
+  x.font='500 40px Inter,sans-serif';x.fillText(et.toUpperCase(),W/2,1020);x.letterSpacing='0px';
+  x.fillStyle='#ffd75e';x.shadowColor='rgba(0,0,0,.8)';x.shadowBlur=30;x.font="400 260px 'Instrument Serif',serif";x.fillText(ROM[k],W/2,1290);
+  x.fillStyle='#fff';let fs=110;do{x.font=`400 ${fs}px 'Instrument Serif',serif`;fs-=4}while(x.measureText(ARC[k]).width>W-200&&fs>50);x.fillText(ARC[k],W/2,1430);x.shadowBlur=0;
+  x.fillStyle='#f3d38a';x.font='500 38px Inter,sans-serif';x.fillText(C27X[k].k,W/2,1510);
+  x.fillStyle='#ece6d8';x.font='400 38px Inter,sans-serif';x.fillText('Scopri il tuo nell\'app gratuita',W/2,1670);
+  x.fillStyle='#ffd75e';x.font="400 72px 'Instrument Serif',serif";x.fillText('ANIMA MUNDI',W/2,1765);x.fillStyle='#fff';x.font='600 46px Inter,sans-serif';x.fillText('@elena_ronzio',W/2,1835);
+  const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.9)),f=new File([blob],'mio-oroscopo-2027.jpg',{type:'image/jpeg'});
+  const txt='Il mio oroscopo tarologico 2027: '+et+' '+ROM[k]+' '+ARC[k]+' ✧ Scopri il tuo nell\'app gratuita Anima Mundi di @elena_ronzio';
+  if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt})}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mio-oroscopo-2027.jpg';a.click();try{navigator.clipboard.writeText(txt).catch(()=>{})}catch(e){}btn.innerHTML='<span>✦</span> Immagine salvata: pubblicala nelle storie e tagga <b>@elena_ronzio</b>'}
+ }catch(e){}};
+ let SH=null;
+ const SHBTN=`<button type="button" class="share c27sh" id="c27ShD"><span>✦</span> Condividi il tuo oroscopo tarologico nelle tue storie taggando <b>@elena_ronzio</b></button>`;
+ const apri=(h,k,et)=>{dc.innerHTML=h+SHBTN+MAPPA;SH=[k,et];document.getElementById('c27ShD').onclick=function(){storia(SH[0],SH[1],this)};det.hidden=false;det.scrollTop=0;document.body.style.overflow='hidden'};
  const chiudi=()=>{det.hidden=true;document.body.style.overflow=''};
  document.getElementById('c27X').onclick=chiudi;det.onclick=e=>{if(e.target===det)chiudi()};
  const SYM=['','∞','☽','♀','♔','✚','♡','♞','⚖','✵','☸','♌','☋','♄','♒','♑','ϟ','★','☾','☉','✺','⊕','◯'].map(x=>x?x+'\uFE0E':x);
@@ -2181,13 +2207,13 @@ function cielo27(d,m,y){try{
  const testa=k=>`<div class="c27foto" style="background-image:${im(k)}"><i class="c27sym">${SYM[k]}</i></div>`;
  const X=C27X[annoP];
  const AT=document.getElementById('c27AnnoT');AT.style.setProperty('--im',im(annoP));AT.innerHTML=`<i class="c27sym">${SYM[annoP]}</i><small>Il tuo arcano 2027</small><span>${ROM[annoP]}</span><b>${ARC[annoP]}</b><em>Il tuo anno in dettaglio ›</em>`;
- const vediAnno=()=>apri(`${testa(annoP)}<small class="c27k">Il tuo arcano personale del 2027</small><div class="c27n">${ROM[annoP]}</div><h3>${ARC[annoP]}</h3><p class="c27kw">${X.k}</p><p class="c27t">${C27A[annoP]}</p>${sez('♡ Amore e relazioni',X.a)}${sez('✦ Lavoro e denaro',X.l)}${sez('☾ Crescita interiore',X.c)}${sez('◐ La sfida dell\'anno',X.o)}${sez('✧ Il gesto per il tuo 2027',X.g)}<p class="c27nota">Il tuo arcano nasce dalla somma del giorno e del mese di nascita con l'anno 2027, ridotta fino a un numero tra 1 e 22.</p>`);
- const vediColl=()=>apri(`${testa(11)}<small class="c27k">L'arcano collettivo del 2027</small><div class="c27n">XI</div><h3>La Forza</h3><p class="c27kw">Coraggio · pazienza · potere gentile</p><p class="c27t">Somma le cifre dell'anno: 2+0+2+7 fa 11, La Forza. Sulla carta c'è una donna che apre la bocca a un leone con le mani, senza armi e senza paura. È la forza che non ha bisogno di alzare la voce per farsi rispettare.</p>${sez('Cosa porta a tutti','Un anno in cui le paure, personali e collettive, chiedono di essere guardate invece che evitate. Conterà la forza calma e paziente, quella capace di tenere insieme il cuore e l\'istinto.')}${sez('Come usarla','Ogni volta che senti l\'impulso di reagire d\'istinto, fermati un respiro e scegli come rispondere. Il tuo leone va ascoltato e guidato con amore.')}${sez('Il collettivo e il personale','La Forza è lo sfondo comune su cui si muove tutto il 2027. Sopra questo sfondo ognuna/o vive il proprio arcano personale, che trovi nella card accanto.')}`);
- const vediMese=i=>{const k=meseP(i+1),Z=C27MX[k];apri(`${testa(k)}<small class="c27k">${cap(MESI[i])} 2027</small><div class="c27n">${ROM[k]}</div><h3>${ARC[k]}</h3><p class="c27kw">${C27X[k].k}</p><p class="c27t">${C27M[k]}</p>${sez('♡ Amore',Z[0])}${sez('✦ Lavoro',Z[1])}${sez('✧ Consiglio',MCONS[k])}<div class="c27nav">${i>0?`<button type="button" data-m="${i-1}">‹ ${cap(MESI[i-1])}</button>`:'<span></span>'}${i<11?`<button type="button" data-m="${i+1}">${cap(MESI[i+1])} ›</button>`:''}</div>`);dc.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>vediMese(+b.dataset.m))};
+ const vediAnno=()=>apri(`${testa(annoP)}<small class="c27k">Il tuo arcano personale del 2027</small><div class="c27n">${ROM[annoP]}</div><h3>${ARC[annoP]}</h3><p class="c27kw">${X.k}</p><p class="c27t">${C27A[annoP]}</p>${sez('♡ Amore e relazioni',X.a)}${sez('✦ Lavoro e denaro',X.l)}${sez('☾ Crescita interiore',X.c)}${sez('◐ La sfida dell\'anno',X.o)}${sez('✧ Il gesto per il tuo 2027',X.g)}<p class="c27nota">Il tuo arcano nasce dalla somma del giorno e del mese di nascita con l'anno 2027, ridotta fino a un numero tra 1 e 22.</p>`,annoP,'Il mio arcano dell\'anno');
+ const vediColl=()=>apri(`${testa(11)}<small class="c27k">L'arcano collettivo del 2027</small><div class="c27n">XI</div><h3>La Forza</h3><p class="c27kw">Coraggio · pazienza · potere gentile</p><p class="c27t">Somma le cifre dell'anno: 2+0+2+7 fa 11, La Forza. Sulla carta c'è una donna che apre la bocca a un leone con le mani, senza armi e senza paura. È la forza che non ha bisogno di alzare la voce per farsi rispettare.</p>${sez('Cosa porta a tutti','Un anno in cui le paure, personali e collettive, chiedono di essere guardate invece che evitate. Conterà la forza calma e paziente, quella capace di tenere insieme il cuore e l\'istinto.')}${sez('Come usarla','Ogni volta che senti l\'impulso di reagire d\'istinto, fermati un respiro e scegli come rispondere. Il tuo leone va ascoltato e guidato con amore.')}${sez('Il collettivo e il personale','La Forza è lo sfondo comune su cui si muove tutto il 2027. Sopra questo sfondo ognuna/o vive il proprio arcano personale, che trovi nella card accanto.')}`,11,'L\'arcano collettivo');
+ const vediMese=i=>{const k=meseP(i+1),Z=C27MX[k];apri(`${testa(k)}<small class="c27k">${cap(MESI[i])} 2027</small><div class="c27n">${ROM[k]}</div><h3>${ARC[k]}</h3><p class="c27kw">${C27X[k].k}</p><p class="c27t">${C27M[k]}</p>${sez('♡ Amore',Z[0])}${sez('✦ Lavoro',Z[1])}${sez('✧ Consiglio',MCONS[k])}<div class="c27nav">${i>0?`<button type="button" data-m="${i-1}">‹ ${cap(MESI[i-1])}</button>`:'<span></span>'}${i<11?`<button type="button" data-m="${i+1}">${cap(MESI[i+1])} ›</button>`:''}</div>`,k,cap(MESI[i])+' 2027');dc.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>vediMese(+b.dataset.m))};
  document.getElementById('c27Mesi').innerHTML=MESI.map((n,i)=>{const k=meseP(i+1);return `<button type="button" class="c27mt" data-mi="${i}" style="--im:${im(k)}"><i class="c27sym">${SYM[k]}</i><small>${cap(n)}</small><span>${ROM[k]}</span><b>${ARC[k]}</b></button>`}).join('');
  document.querySelectorAll('#c27Mesi [data-mi]').forEach(b=>b.onclick=()=>vediMese(+b.dataset.mi));
  document.querySelector('[data-c27="anno"]').onclick=vediAnno;document.querySelector('[data-c27="coll"]').onclick=vediColl;
- const sh=document.getElementById('c27Share');sh.onclick=()=>{const t='Il mio cielo 2027 è '+ROM[annoP]+' '+ARC[annoP]+' ✧ Scopri il tuo nell\'app gratuita Anima Mundi di @elena_ronzio';if(navigator.share)navigator.share({text:t}).catch(()=>{});else{try{navigator.clipboard.writeText(t);sh.innerHTML='<span>✦</span> Testo copiato: incollalo nelle tue storie'}catch(e){}}};
+ const sh=document.getElementById('c27Share');sh.innerHTML='<span>✦</span> Condividi il tuo oroscopo tarologico nelle tue storie taggando <b>@elena_ronzio</b>';sh.onclick=()=>storia(annoP,'Il mio arcano dell\'anno',sh);
  const H=document.getElementById('c27Home'),T=document.getElementById('c27Taro');
  document.getElementById('c27ApriTaro').onclick=e=>{e.preventDefault();H.hidden=true;T.hidden=false;document.getElementById('s-cielo27').scrollIntoView()};
  document.getElementById('c27Torna').onclick=()=>{T.hidden=true;H.hidden=false;scrollTo(0,0)};
