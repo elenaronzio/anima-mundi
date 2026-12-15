@@ -803,6 +803,33 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .L27 .c27presto{text-align:center;color:#f3d38a;font-size:14px;margin-top:18px}
 .L27 .c27sez{margin:34px 0 4px;text-align:center;font:600 12px Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#f3d38a}
 .L27 .c27grid{margin-top:16px}
+.L27 .c27big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 6px}
+.L27 .c27tile,.L27 .c27mt{font-family:inherit;cursor:pointer;text-align:center;color:#ece6d8;border:1.5px solid rgba(243,211,138,.7);border-radius:18px;background:linear-gradient(160deg,rgba(40,48,92,.92),rgba(11,17,40,.95));box-shadow:0 10px 26px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;gap:4px}
+.L27 .c27tile{padding:16px 10px 14px}
+.L27 .c27tile small,.L27 .c27mt small{font:500 10px/1.2 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#f3d38a}
+.L27 .c27tile span{font:400 44px/1 'Instrument Serif',serif;color:#ffd75e;margin-top:6px}
+.L27 .c27tile b{font:400 21px/1.1 'Instrument Serif',serif;color:#fff}
+.L27 .c27tile em{font:500 11px/1.3 Inter,sans-serif;font-style:normal;color:#f3d38a;margin-top:6px}
+.L27 .c27pers{background:linear-gradient(160deg,rgba(120,92,30,.55),rgba(11,17,40,.95))}
+.L27 .c27mesi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 20px}
+.L27 .c27mt{padding:12px 4px 11px;border-width:1px}
+.L27 .c27mt span{font:400 26px/1 'Instrument Serif',serif;color:#ffd75e;margin-top:3px}
+.L27 .c27mt b{font:500 11.5px/1.2 Inter,sans-serif;color:#fff}
+body .c27det{position:fixed;inset:0;z-index:9999;background:rgba(5,8,22,.78);backdrop-filter:blur(6px);overflow-y:auto;padding:calc(18px + env(safe-area-inset-top)) 14px 40px}
+body .c27det[hidden]{display:none}
+body .c27detIn{position:relative;max-width:560px;margin:0 auto;background:linear-gradient(170deg,#1b2350,#0b1128 70%);border:1.5px solid rgba(243,211,138,.7);border-radius:22px;padding:26px 20px 24px;text-align:center;color:#ece6d8}
+body .c27x{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(243,211,138,.6);background:rgba(0,0,0,.3);color:#f3d38a;font-size:15px;cursor:pointer}
+body .c27k{font:500 10.5px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#f3d38a}
+body .c27n{font:400 64px/1 'Instrument Serif',serif;color:#ffd75e;margin-top:10px}
+body .c27detIn h3{font:400 32px/1.1 'Instrument Serif',serif;color:#fff;margin:4px 0 6px}
+body .c27kw{font:500 12px Inter,sans-serif;letter-spacing:.06em;color:#f3d38a;margin:0 0 14px}
+body .c27t{font:400 15.5px/1.6 Inter,sans-serif;margin:0 0 16px}
+body .c27s{text-align:left;background:rgba(255,255,255,.04);border:1px solid rgba(243,211,138,.25);border-radius:14px;padding:12px 14px;margin:0 0 10px}
+body .c27s h4{margin:0 0 4px;font:600 12.5px Inter,sans-serif;letter-spacing:.06em;color:#f3d38a}
+body .c27s p{margin:0;font:400 14.5px/1.55 Inter,sans-serif}
+body .c27nota{font:400 12px/1.5 Inter,sans-serif;opacity:.7;margin:12px 0 0}
+body .c27nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+body .c27nav button{flex:0 1 auto;background:none;border:1px solid rgba(243,211,138,.6);border-radius:999px;color:#f3d38a;font:500 13px Inter,sans-serif;padding:9px 14px;cursor:pointer}
 .L27 #c27Taro *{opacity:1!important}
 .L27 #c27Taro .lead,.L27 #c27Taro .sub3,.L27 #c27Taro .tempoBox,.L27 #c27Taro .tMesi,.L27 #c27Taro .ctaOro,.L27 #c27Taro .share{transform:none!important;visibility:visible!important}
 .L27 .c27soon{opacity:.82;cursor:default}
@@ -1062,21 +1089,23 @@ body{padding-bottom:env(safe-area-inset-bottom)}
     <p class="lead rev">Il tuo 2027 letto con due linguaggi diversi. Scegli da dove cominciare.</p>
     <div class="hgrid c27grid">
      <a class="hcard" href="#" id="c27ApriTaro"><div class="hbg" style="background-image:url(../img/c_cielo27.jpg)"></div><span class="hsim">✦</span><b>Oroscopo tarologico</b><i>Il tuo arcano del 2027 e quello di ogni tuo mese, calcolati sulla tua data di nascita.</i><em>Entra ›</em></a>
-     <a class="hcard c27soon" href="#" id="c27Astro"><div class="hbg" style="background-image:url(../img/notte.jpg)"></div><span class="hsim">✧</span><span class="hnew c27cs">Coming soon</span><b>Oroscopo astrologico</b><i>Il tuo cielo astrologico 2027, segno per segno.</i><em>In arrivo</em></a>
+     <a class="hcard c27soon" href="#" id="c27Astro"><div class="hbg" style="background-image:url(../img/c_astro27.jpg)"></div><span class="hsim">✧</span><span class="hnew c27cs">Coming soon</span><b>Oroscopo astrologico</b><i>Il tuo cielo astrologico 2027, segno per segno.</i><em>In arrivo</em></a>
     </div>
    </div>
    <div id="c27Taro" hidden>
     <button type="button" class="c27back" id="c27Torna">← Il mio cielo 2027</button>
     <h3 class="sub3">Oroscopo tarologico 2027</h3>
-    <p class="lead">Nei tarocchi il tempo si legge su due piani. C'è la frequenza collettiva, che nasce dai numeri dell'anno e ci attraversa tutti insieme. Poi c'è la tua frequenza personale, che nasce dalla tua data di nascita e non è uguale a quella di nessun altro. Leggi queste carte come il clima dei prossimi mesi: dentro quel clima, a scegliere sei sempre tu.</p>
-    <div class="tempoBox"><small>L'arcano che governa le frequenze collettive del 2027</small><div class="tArc"><span>XI</span><b>La Forza</b></div><p>Somma le cifre dell'anno: 2+0+2+7 fa 11. Sulla carta c'è una donna che apre la bocca a un leone con le mani, senza armi e senza paura. È la forza gentile, quella che non ha bisogno di alzare la voce per farsi rispettare: accompagna tutti noi per l'intero 2027 e ci chiede di affrontare le paure con pazienza invece di combatterle.</p></div>
-    <div class="c27sez">✦ La tua frequenza personale</div>
-    <div class="tempoBox" id="c27Anno"></div>
-    <h3 class="sub3">I tuoi mesi del 2027</h3>
-    <div class="tMesi" id="c27Mesi"></div>
+    <p class="lead">Due piani da leggere insieme: l'arcano collettivo che fa da sfondo a tutti e il tuo arcano personale, calcolato sulla tua data di nascita. Tocca ogni card per aprirla.</p>
+    <div class="c27big">
+     <button type="button" class="c27tile c27coll" data-c27="coll"><small>Arcano collettivo</small><span>XI</span><b>La Forza</b><em>Lo sfondo del 2027 per tutti ›</em></button>
+     <button type="button" class="c27tile c27pers" data-c27="anno" id="c27AnnoT"></button>
+    </div>
+    <div class="c27sez">✦ I tuoi 12 mesi</div>
+    <div class="c27mesi" id="c27Mesi"></div>
     <button class="share" type="button" id="c27Share"><span>✦</span> Condividi il tuo cielo 2027 e tagga <b>@elena_ronzio</b></button>
     <div class="ctaOro"><div class="coK">✦ Per andare più a fondo</div><h3>La tua Mappa dei Talenti psicogenealogica</h3><p>L'arcano del tuo anno è solo una delle carte che porti con te. Nella tua data di nascita c'è una mappa intera: i talenti, le paure che ti frenano, i desideri profondi e le memorie che arrivano dalla tua famiglia. Nel corso <b>Mappa dei Talenti psicogenealogica</b> impari a calcolarla e a leggerla, per te e per le persone che ami.</p><a class="btnOro" href="https://elenaronzio.socialacademy.com/pages/corso-mappa-dei-talenti" target="_blank" rel="noopener">Scopri la Mappa dei Talenti psicogenealogica ›</a></div>
    </div>
+   <div class="c27det L27" id="c27Det" hidden><div class="c27detIn"><button type="button" class="c27x" id="c27X" aria-label="Chiudi">✕</button><div id="c27DetC"></div></div></div>
   </div></section></div>
 <div class="stanza vista" data-st="cielo" hidden><div class="stTop"><a href="#home" data-st="home" class="stBack">← Home</a></div><section class="foto blocco" style="--t:#1c1438" id="s-impronta"><div class="bg" style="background-image:url(../img/sfera.jpg)"></div>
   <div class="wrap">
@@ -2160,16 +2189,73 @@ const C27M=["",
 "Un mese di risveglio. Senti una chiamata dentro: è il momento di rispondere e di fare la scelta che rimandi.",
 "Un mese di compimento. Chiudi un cerchio, raccogli i frutti e celebra la strada che hai fatto.",
 "Un mese di libertà. Esci dagli schemi, di' sì a un invito inatteso e lasciati sorprendere dalla strada."];
+const C27X=[null,
+{k:"Inizi · talento · iniziativa",a:"Porti leggerezza e voglia di conoscere. Se sei single è un anno buono per nuovi incontri. Se sei in coppia ravvivate il rapporto con qualcosa che non avete mai fatto insieme.",l:"Ottimo per avviare un progetto, una formazione o un'attività tua. Le capacità ci sono: mettile in vetrina senza aspettare di sentirti pronta/o.",c:"Scopri che il potere personale nasce dall'azione. Ogni piccola cosa che porti a termine rafforza la fiducia in te.",o:"Disperdere le energie in mille inizi senza portarne a termine nessuno. Oppure aspettare la condizione perfetta per partire.",g:"Scrivi su un foglio tre cose che sai fare bene e scegli un progetto in cui usarle entro gennaio."},
+{k:"Studio · intuito · gestazione",a:"Hai bisogno di intimità vera più che di conferme. Le relazioni crescono quando rispetti i tempi e i silenzi di ciascuno.",l:"Perfetto per studiare, specializzarti, scrivere o preparare un progetto senza fretta di mostrarlo. Quello che impari ora diventa la tua competenza di domani.",c:"Ritrovi la tua voce interiore. Tenere un diario e dare spazio ai sogni ti aiuta a capire cosa vuoi davvero.",o:"Chiuderti troppo, rimandare per paura di non sapere abbastanza, tenerti dentro quello che senti invece di dirlo.",g:"Scegli un libro o un corso che ti chiama da tempo e dedicagli un momento fisso ogni settimana."},
+{k:"Creatività · bellezza · espressione",a:"Sei magnetica/o e hai voglia di farti vedere. Le relazioni si nutrono di gesti affettuosi, parole dette e tempo di qualità.",l:"Un anno fertile per lanciare idee, comunicare e creare progetti che portano la tua firma. Le cose crescono in fretta se le annaffi ogni giorno.",c:"Fai pace con il tuo corpo e con il piacere. Prenderti cura di te diventa un modo per esprimerti.",o:"Seminare tanto e raccogliere poco, inseguire l'approvazione degli altri, perdere di vista la concretezza.",g:"Regalati ogni settimana un momento di bellezza solo per te: fiori, musica, una passeggiata o qualcosa creato con le tue mani."},
+{k:"Stabilità · struttura · responsabilità",a:"Cerchi solidità e impegno. È un anno per costruire basi comuni, prendere decisioni concrete e capire chi c'è davvero.",l:"Soldi, contratti e organizzazione chiedono ordine. È il momento di chiedere ciò che ti spetta, darti delle regole e pensare a lungo termine.",c:"Impari a stare in piedi da sola/o e a dare forma ai tuoi desideri. L'autorità che cercavi fuori la trovi dentro di te.",o:"Rigidità, bisogno di controllo, paura di perdere la sicurezza. Lavorare troppo e dimenticare tutto il resto.",g:"Metti nero su bianco un piano dei tuoi soldi e dei tuoi obiettivi e riguardalo all'inizio di ogni mese."},
+{k:"Conoscenza · guida · condivisione",a:"Le relazioni diventano un luogo di dialogo e di crescita. Un anno buono per promesse, impegni e unioni che contano.",l:"Formarti, insegnare, diventare un punto di riferimento. Se hai qualcosa da trasmettere, quest'anno trovi chi ha bisogno di ascoltarlo.",c:"Ti avvicini a ciò che per te è sacro. Incontri maestri, gruppi e percorsi che ti fanno sentire parte di qualcosa di più grande.",o:"Seguire regole che non senti tue, affidarti troppo al giudizio degli altri, insegnare a chi non te l'ha chiesto.",g:"Scegli una persona da cui vuoi imparare e una a cui puoi insegnare qualcosa: coltiva entrambi i legami."},
+{k:"Scelta · cuore · relazioni",a:"Un anno centrale per i sentimenti. Incontri, chiarimenti e decisioni: il cuore chiede di essere ascoltato e non vuole più aspettare.",l:"Ti trovi a scegliere tra due strade, due proposte, due modi di lavorare. Scegli quella che ti fa sentire viva/o anche se è la meno comoda.",c:"Capisci cosa ami davvero e separi i tuoi desideri da quelli che hai ereditato dalla tua famiglia.",o:"Indecisione, dipendenza dal parere degli altri, triangoli e situazioni ambigue.",g:"Davanti a ogni scelta importante chiediti: lo scelgo per amore o per paura? Scrivi la risposta."},
+{k:"Movimento · conquista · direzione",a:"Relazioni dinamiche, viaggi a due, progetti comuni. Se qualcosa ti tiene ferma/o in amore, è il momento di parlarne.",l:"Avanzamenti, cambi di ruolo, traguardi visibili. L'anno premia chi ha un obiettivo preciso e la costanza per raggiungerlo.",c:"Impari a guidare la tua vita senza lasciarti trascinare dalle emozioni del momento.",o:"Correre senza sapere dove, voler controllare tutto, trascurare il corpo e il riposo.",g:"Scegli un traguardo per il 2027 e dividilo in dodici piccoli passi, uno per ogni mese."},
+{k:"Equilibrio · verità · decisioni",a:"Relazioni più adulte e oneste. Quello che dai ti torna indietro e quello che non è in equilibrio viene a galla per essere sistemato.",l:"Contratti, accordi e questioni burocratiche si sbloccano. Ottimo per fare chiarezza su compensi e responsabilità.",c:"Impari a essere giusta/o anche con te: a darti quello che meriti senza sensi di colpa.",o:"Giudicare troppo, essere severa/o con te stessa/o, rimandare le decisioni per paura di sbagliare.",g:"Fai una lista di quello che dai e di quello che ricevi nelle tue relazioni importanti e riequilibra dove serve."},
+{k:"Introspezione · saggezza · silenzio",a:"Hai bisogno di spazi tuoi. Le relazioni sane quest'anno sono quelle che rispettano i tuoi tempi.",l:"Ottimo per specializzarti, approfondire e lavorare con calma su progetti importanti. Meno quantità e più profondità.",c:"Un anno di maturazione. Fai il punto su chi sei diventata/o e su cosa vuoi portare con te.",o:"Isolarti troppo, chiuderti nella malinconia, credere di dover fare tutto da sola/o.",g:"Concediti ogni settimana un'ora senza telefono, solo tu e i tuoi pensieri, magari camminando."},
+{k:"Cambiamento · occasioni · destino",a:"Incontri inattesi, ritorni dal passato, svolte. Lasciati sorprendere senza aggrapparti a come doveva andare.",l:"Le opportunità arrivano all'improvviso. Tieniti pronta/o: quest'anno il tempismo conta più della pianificazione.",c:"Riconosci i cicli che si ripetono nella tua vita e nella tua famiglia. Vederli è già il primo passo per cambiarli.",o:"Sentirti in balia degli eventi, aspettare che la fortuna faccia tutto, resistere al cambiamento.",g:"Scrivi quale situazione si ripete da anni nella tua vita e cosa potresti fare di diverso questa volta."},
+{k:"Coraggio · pazienza · potere personale",a:"Impari a dire ciò che senti con dolcezza e fermezza insieme. Un anno per domare la gelosia e la paura di perdere l'altro.",l:"Hai la grinta per affrontare le sfide che prima evitavi. Osa con calma e costanza: i risultati arrivano.",c:"Fai pace con la tua parte istintiva. Le emozioni forti diventano energia invece di spaventarti.",o:"Trattenere la rabbia fino a esplodere, voler controllare tutto, confondere la forza con la durezza.",g:"Scegli una paura concreta e affrontala a piccoli passi, un passo al mese."},
+{k:"Pausa · prospettiva · resa",a:"Alcune relazioni restano in sospeso. Invece di forzare, prova a guardare la situazione con gli occhi dell'altra persona.",l:"Rallentamenti, attese, progetti che chiedono più tempo. Usa la pausa per ripensare il modo in cui lavori.",c:"Impari ad arrenderti a ciò che non puoi controllare e scopri quanta libertà c'è in quella resa.",o:"Sentirti vittima, restare ferma/o per paura, sacrificarti per gli altri dimenticandoti di te.",g:"Quando ti senti bloccata/o, racconta la situazione per iscritto dal punto di vista di un'altra persona."},
+{k:"Trasformazione · fine · rinascita",a:"Finisce ciò che non ti nutre più. Le relazioni che restano diventano più vere e profonde.",l:"Chiusure e cambiamenti radicali in un ruolo, in un'attività, nel modo di lavorare. Fai spazio a quello che sta arrivando.",c:"Lasci andare vecchie identità e vecchie convinzioni. Ne esci più autentica/o.",o:"Aggrapparti a ciò che è già finito, temere il vuoto, tagliare con troppa durezza.",g:"Fai un grande repulisti di oggetti, contatti e impegni. Per ogni cosa che lasci andare, ringrazia."},
+{k:"Armonia · guarigione · pazienza",a:"Un anno per ricucire, perdonare e ritrovare dolcezza. Le relazioni si curano con piccoli gesti di ogni giorno.",l:"Collaborazioni, mediazione, lavori di cura. Procedi con calma: un ritmo costante vale più della fretta.",c:"Ritrovi l'equilibrio tra dare e ricevere, tra fare e riposare. Il tuo corpo ti ringrazia.",o:"Accontentarti per evitare i conflitti, rimandare all'infinito, mettere sempre gli altri prima di te.",g:"Scegli un piccolo rituale quotidiano di cura per te, anche solo dieci minuti e tienilo per tutto l'anno."},
+{k:"Passione · desiderio · libertà",a:"Attrazione forte e magnetismo. È anche l'anno giusto per riconoscere i legami che ti tolgono energia e le dipendenze affettive.",l:"Ambizione e creatività alle stelle. Un anno buono per soldi e successo se resti fedele a te stessa/o.",c:"Guardi in faccia le tue ombre e i desideri che hai sempre nascosto. Accoglierli ti rende libera/o.",o:"Abitudini che ti incatenano, relazioni che ti consumano, bisogno di controllo o di approvazione.",g:"Scrivi un'abitudine che ti tiene prigioniera/o e scegli una cosa concreta da fare per allentarla."},
+{k:"Liberazione · verità · rottura",a:"Scossoni, chiarimenti improvvisi, verità che escono. Quello che resiste dopo è solido e autentico.",l:"Cambiamenti improvvisi, strutture che cadono, nuove strade che si aprono. Non trattenere ciò che sta già crollando.",c:"Ti liberi di prigioni che avevi costruito con le tue mani. Dopo il crollo respiri meglio.",o:"Resistere con ostinazione, vivere nell'ansia del prossimo colpo, distruggere per rabbia.",g:"Chiediti cosa stai tenendo in piedi solo per paura e comincia a smontarlo tu, con calma, prima che crolli da solo."},
+{k:"Speranza · ispirazione · autenticità",a:"Relazioni sincere in cui ti mostri per come sei. Un anno buono per sognare insieme e guarire vecchie ferite.",l:"Visibilità, ispirazione, progetti creativi. Le cose fioriscono quando lavori su ciò in cui credi.",c:"Ritrovi fiducia nella vita e nel tuo valore. Torni a desiderare.",o:"Restare nel sogno senza agire, idealizzare persone e situazioni, sentirti mai abbastanza.",g:"Scrivi il tuo desiderio più grande per il 2027 e mettilo dove puoi vederlo ogni giorno."},
+{k:"Intuito · sogni · emozioni",a:"Emozioni profonde e a volte confuse. Ascolta cosa senti prima di decidere e diffida delle illusioni.",l:"Ottimo per lavori creativi, artistici e di cura. Fidati dell'intuito e leggi bene contratti e accordi.",c:"Entri in contatto con la memoria profonda, con la tua storia familiare e con la parte di te che sente prima di capire.",o:"Paure senza nome, ansia, malintesi, rifugiarti nel passato.",g:"Tieni un quaderno accanto al letto e scrivi i sogni appena sveglia/o."},
+{k:"Gioia · successo · chiarezza",a:"Relazioni luminose, calore e complicità. Ottimo per famiglia, figli, amicizie e nuove unioni.",l:"Riconoscimenti, visibilità, successo. Tutto quello che fai con trasparenza ed entusiasmo brilla.",c:"Ritrovi la parte bambina di te e la gioia semplice di esserci.",o:"Voler stare sempre al centro, nascondere le fragilità dietro un sorriso, bruciare troppa energia.",g:"Ogni sera scrivi una cosa bella che ti è successa durante la giornata."},
+{k:"Risveglio · vocazione · rinascita",a:"Relazioni che rinascono su basi nuove o che finalmente si chiariscono. Ti avvicini a chi ti fa crescere.",l:"La tua vocazione bussa alla porta. Un anno per fare il passo verso il lavoro che senti davvero tuo.",c:"Ti liberi da giudizi e memorie familiari che ti tenevano ferma/o. Senti chi sei davvero.",o:"Ignorare la chiamata, giudicarti troppo, restare nel passato.",g:"Scrivi cosa sognavi di fare da piccola/o e chiediti cosa puoi fare oggi per avvicinarti a quella parte di te."},
+{k:"Compimento · successo · pienezza",a:"Relazioni mature e appaganti. Un anno buono per i traguardi di coppia e per sentirti a casa con chi ami.",l:"Arrivano risultati, riconoscimenti e anche occasioni lontano da casa. Chiudi un ciclo con orgoglio.",c:"Senti di essere al tuo posto nel mondo. Ti riconosci per intero, luci e ombre.",o:"Paura di chiudere, accontentarti del traguardo raggiunto, non ripartire.",g:"Fai l'elenco di tutto quello che hai realizzato negli ultimi anni e festeggialo in un modo speciale."},
+{k:"Libertà · avventura · fiducia",a:"Relazioni libere e spontanee. Incontri fuori dagli schemi e voglia di leggerezza.",l:"Ottimo per cambiare strada, viaggiare e sperimentare. Esci dalla zona di comfort.",c:"Ti fidi della vita e di te. Lasci andare il bisogno di avere tutto sotto controllo.",o:"Scappare dalle responsabilità, cambiare tutto per noia, agire senza pensare.",g:"Fai almeno una volta al mese una cosa che non hai mai fatto."}];
+const C27MX=[null,
+["Fai tu il primo passo: un messaggio, un invito, una proposta.","Avvia quello che rimandi: le idee nuove trovano spazio."],
+["Ascolta più che parlare: capirai cosa prova davvero l'altra persona.","Studia e prepara: non è il mese per mostrare tutto."],
+["Coccole, bellezza, parole affettuose: esprimi quello che senti.","Comunica, crea, fatti vedere: le idee hanno successo."],
+["Chiarisci impegni e confini: la stabilità rassicura entrambi.","Organizza, chiedi ciò che ti spetta, sistema i conti."],
+["Un dialogo sincero risolve più di mille silenzi.","Chiedi consiglio a chi ne sa di più o insegna quello che sai."],
+["Il cuore chiede una scelta: ascoltalo con sincerità.","Due proposte o due strade: scegli quella che ami."],
+["Fate qualcosa insieme che vi porti fuori dalla routine.","Avanza decisa/o: è il momento di spingere i progetti."],
+["Cerca l'equilibrio tra dare e ricevere e di' con calma ciò che non va.","Firma, chiudi, sistema: contratti e accordi sono favoriti."],
+["Prenditi il tuo spazio senza sensi di colpa.","Lavora in profondità, lontano dalle distrazioni."],
+["Un incontro o un ritorno inatteso cambia le carte in tavola.","Cogli al volo le occasioni che arrivano."],
+["Dolcezza e fermezza insieme: di' ciò che senti senza aggredire.","Affronta la sfida che rimandi: hai le risorse per farlo."],
+["Se qualcosa è sospeso, aspetta e cambia punto di vista.","Sono possibili ritardi: usa il tempo per rivedere i piani."],
+["Chiudi ciò che è finito per fare spazio a qualcosa di vero.","Elimina ciò che non funziona più: impegni, abitudini, progetti."],
+["Ricuci, perdona, ritrova la dolcezza.","Collabora e procedi con calma costante."],
+["Passione forte: vivila restando libera/o.","Ambizione e creatività: osa chiedere di più."],
+["Una verità esce allo scoperto: lasciala uscire.","Cambiamenti improvvisi: resta flessibile."],
+["Mostrati per come sei: chi è giusto per te resta.","Lavora su ciò in cui credi: arriva ispirazione."],
+["Emozioni forti: non decidere tutto subito.","Fidati dell'intuito e rileggi bene ogni accordo."],
+["Calore e complicità: goditi chi ami.","Visibilità e riconoscimenti: fatti avanti."],
+["Un chiarimento fa rinascere un rapporto.","Rispondi alla chiamata e fai il passo che rimandi."],
+["Momenti pieni da celebrare insieme.","Arriva un traguardo: chiudi il cerchio con orgoglio."],
+["Leggerezza e spontaneità: lasciati sorprendere.","Sperimenta qualcosa di nuovo, anche fuori dagli schemi."]];
 function cielo27(d,m,y){try{
- const A=2027,annoP=red(sd(String(d)+String(m)+A)),meseP=mm=>red(annoP+mm);
- document.getElementById('c27Anno').innerHTML=`<small>Il tuo arcano personale del 2027</small><div class="tArc"><span>${ROM[annoP]}</span><b>${ARC[annoP]}</b></div><p>${C27A[annoP]}</p>`;
- document.getElementById('c27Mesi').innerHTML=MESI.map((n,i)=>{const k=meseP(i+1);return `<div class="tM"><b>${n}</b><span>${ROM[k]} · ${ARC[k]}</span><p class="tmT">${C27M[k]}</p><p class="tmC"><b>✦ Consiglio</b> ${MCONS[k]}</p></div>`}).join('');
+ const A=2027,annoP=red(sd(String(d)+String(m)+A)),meseP=mm=>red(annoP+mm),cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+ const det=document.getElementById('c27Det');if(det.parentNode!==document.body)document.body.appendChild(det);const dc=document.getElementById('c27DetC');
+ const sez=(t,x)=>`<div class="c27s"><h4>${t}</h4><p>${x}</p></div>`;
+ const apri=h=>{dc.innerHTML=h;det.hidden=false;det.scrollTop=0;document.body.style.overflow='hidden'};
+ const chiudi=()=>{det.hidden=true;document.body.style.overflow=''};
+ document.getElementById('c27X').onclick=chiudi;det.onclick=e=>{if(e.target===det)chiudi()};
+ const X=C27X[annoP];
+ document.getElementById('c27AnnoT').innerHTML=`<small>Il tuo arcano 2027</small><span>${ROM[annoP]}</span><b>${ARC[annoP]}</b><em>Il tuo anno in dettaglio ›</em>`;
+ const vediAnno=()=>apri(`<small class="c27k">Il tuo arcano personale del 2027</small><div class="c27n">${ROM[annoP]}</div><h3>${ARC[annoP]}</h3><p class="c27kw">${X.k}</p><p class="c27t">${C27A[annoP]}</p>${sez('♡ Amore e relazioni',X.a)}${sez('✦ Lavoro e denaro',X.l)}${sez('☾ Crescita interiore',X.c)}${sez('◐ La sfida dell\'anno',X.o)}${sez('✧ Il gesto per il tuo 2027',X.g)}<p class="c27nota">Il tuo arcano nasce dalla somma del giorno e del mese di nascita con l'anno 2027, ridotta fino a un numero tra 1 e 22.</p>`);
+ const vediColl=()=>apri(`<small class="c27k">L'arcano collettivo del 2027</small><div class="c27n">XI</div><h3>La Forza</h3><p class="c27kw">Coraggio · pazienza · potere gentile</p><p class="c27t">Somma le cifre dell'anno: 2+0+2+7 fa 11, La Forza. Sulla carta c'è una donna che apre la bocca a un leone con le mani, senza armi e senza paura. È la forza che non ha bisogno di alzare la voce per farsi rispettare.</p>${sez('Cosa porta a tutti','Un anno in cui le paure, personali e collettive, chiedono di essere guardate invece che evitate. Conterà la forza calma e paziente, quella capace di tenere insieme il cuore e l\'istinto.')}${sez('Come usarla','Ogni volta che senti l\'impulso di reagire d\'istinto, fermati un respiro e scegli come rispondere. Il tuo leone va ascoltato e guidato con amore.')}${sez('Il collettivo e il personale','La Forza è lo sfondo comune su cui si muove tutto il 2027. Sopra questo sfondo ognuna/o vive il proprio arcano personale, che trovi nella card accanto.')}`);
+ const vediMese=i=>{const k=meseP(i+1),Z=C27MX[k];apri(`<small class="c27k">${cap(MESI[i])} 2027</small><div class="c27n">${ROM[k]}</div><h3>${ARC[k]}</h3><p class="c27kw">${C27X[k].k}</p><p class="c27t">${C27M[k]}</p>${sez('♡ Amore',Z[0])}${sez('✦ Lavoro',Z[1])}${sez('✧ Consiglio',MCONS[k])}<div class="c27nav">${i>0?`<button type="button" data-m="${i-1}">‹ ${cap(MESI[i-1])}</button>`:'<span></span>'}${i<11?`<button type="button" data-m="${i+1}">${cap(MESI[i+1])} ›</button>`:''}</div>`);dc.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>vediMese(+b.dataset.m))};
+ document.getElementById('c27Mesi').innerHTML=MESI.map((n,i)=>{const k=meseP(i+1);return `<button type="button" class="c27mt" data-mi="${i}"><small>${cap(n)}</small><span>${ROM[k]}</span><b>${ARC[k]}</b></button>`}).join('');
+ document.querySelectorAll('#c27Mesi [data-mi]').forEach(b=>b.onclick=()=>vediMese(+b.dataset.mi));
+ document.querySelector('[data-c27="anno"]').onclick=vediAnno;document.querySelector('[data-c27="coll"]').onclick=vediColl;
  const sh=document.getElementById('c27Share');sh.onclick=()=>{const t='Il mio cielo 2027 è '+ROM[annoP]+' '+ARC[annoP]+' ✧ Scopri il tuo nell\'app gratuita Anima Mundi di @elena_ronzio';if(navigator.share)navigator.share({text:t}).catch(()=>{});else{try{navigator.clipboard.writeText(t);sh.innerHTML='<span>✦</span> Testo copiato: incollalo nelle tue storie'}catch(e){}}};
  const H=document.getElementById('c27Home'),T=document.getElementById('c27Taro');
  document.getElementById('c27ApriTaro').onclick=e=>{e.preventDefault();H.hidden=true;T.hidden=false;document.getElementById('s-cielo27').scrollIntoView()};
  document.getElementById('c27Torna').onclick=()=>{T.hidden=true;H.hidden=false;scrollTo(0,0)};
  document.getElementById('c27Astro').onclick=e=>e.preventDefault();
-}catch(e){}}
+}catch(e){console.error(e)}}
 function tempo(d,m,y){const oggi=new Date(),Y=oggi.getFullYear(),M=oggi.getMonth()+1;
  const annoP=a=>red(sd(String(d)+String(m)+a)),meseP=(a,mm)=>red(annoP(a)+mm),giornoP=(a,mm,gg)=>red(meseP(a,mm)+gg);
  const box=(lab,k,t,big)=>`<small>${lab}</small><div class="tArc"><span>${ROM[k]}</span><b>${ARC[k]}</b></div><p>${t}</p>`;
