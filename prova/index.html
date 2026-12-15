@@ -802,7 +802,13 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .L27 .campana{display:none!important}
 .L27 .c27presto{text-align:center;color:#f3d38a;font-size:14px;margin-top:18px}
 .L27 .c27sez{margin:34px 0 4px;text-align:center;font:600 12px Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#f3d38a}
-.L27 .c27astro{border-style:dashed;opacity:.9}
+.L27 .c27grid{margin-top:16px}
+.L27 #c27Taro *{opacity:1!important}
+.L27 #c27Taro .lead,.L27 #c27Taro .sub3,.L27 #c27Taro .tempoBox,.L27 #c27Taro .tMesi,.L27 #c27Taro .ctaOro,.L27 #c27Taro .share{transform:none!important;visibility:visible!important}
+.L27 .c27soon{opacity:.82;cursor:default}
+.L27 .c27cs{background:#2a2f4a!important;color:#f3d38a!important;letter-spacing:.14em}
+.L27 .c27back{display:block;margin:6px 0 14px;background:none;border:1px solid rgba(243,211,138,.6);border-radius:999px;color:#f3d38a;font:500 13px Inter,sans-serif;padding:8px 14px;cursor:pointer}
+.L27 #c27Taro[hidden],.L27 #c27Home[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -1052,19 +1058,25 @@ body{padding-bottom:env(safe-area-inset-bottom)}
    <div class="ava sez rev"><img src="../img/elena.jpg" alt="Elena Ronzio"></div>
    <h2 class="big rev">Il mio cielo <em class="oro">2027</em></h2>
    <p class="sottoT rev">Il tuo oroscopo 2027 tra tarocchi e astrologia</p>
-   <p class="lead rev">Qui trovi il tuo 2027 letto con due linguaggi: i tarocchi e l'astrologia. Nei tarocchi il tempo si legge su due piani. C'è il cielo di tutti, che nasce dai numeri dell'anno e dei mesi e ci attraversa insieme. Poi c'è il tuo, che nasce dalla tua data di nascita e non è uguale a quello di nessun altro.</p>
-   <p class="lead rev">Leggi queste carte come il clima dei prossimi mesi: dentro quel clima, a scegliere sei sempre tu.</p>
-   <div class="guida rev"><div class="gt">✦ Come si usa</div><ol><li><b>1</b><span>Leggi il tuo arcano del 2027: è il tema che ti accompagna per tutto l'anno.</span></li><li><b>2</b><span>Scorri i tuoi mesi: ognuno ha la sua carta e un consiglio pratico.</span></li><li><b>3</b><span>Più sotto trovi il cielo di tutti, mese per mese: confrontalo con il tuo.</span></li></ol></div>
-   <div class="c27sez rev">✦ L'oroscopo dei tarocchi</div>
-   <h3 class="sub3 rev">Il tuo cielo</h3>
-   <div class="tempoBox rev" id="c27Anno"></div>
-   <div class="tMesi rev" id="c27Mesi"></div>
-   <h3 class="sub3 rev">Il cielo di tutti</h3>
-   <div class="tempoBox rev"><small>L'anno di tutti</small><div class="tArc"><span>XI</span><b>La Forza</b></div><p>2+0+2+7 fa 11. È la forza gentile, quella che non ha bisogno di alzare la voce per farsi rispettare: ci accompagna per tutto il 2027.</p></div>
-   <div class="tMesi rev" id="c27Tutti"></div>
-   <button class="share rev" type="button" id="c27Share"><span>✦</span> Condividi il tuo cielo 2027 e tagga <b>@elena_ronzio</b></button>
-   <div class="c27sez rev">✧ L'oroscopo astrologico</div>
-   <div class="tempoBox rev c27astro"><small>In arrivo</small><div class="tArc"><b>Il tuo cielo astrologico 2027</b></div><p>Presto qui troverai anche la lettura astrologica del tuo anno, da affiancare a quella dei tarocchi.</p></div>
+   <div id="c27Home">
+    <p class="lead rev">Il tuo 2027 letto con due linguaggi diversi. Scegli da dove cominciare.</p>
+    <div class="hgrid c27grid">
+     <a class="hcard" href="#" id="c27ApriTaro"><div class="hbg" style="background-image:url(../img/c_cielo27.jpg)"></div><span class="hsim">✦</span><b>Oroscopo tarologico</b><i>Il tuo arcano del 2027 e quello di ogni tuo mese, calcolati sulla tua data di nascita.</i><em>Entra ›</em></a>
+     <a class="hcard c27soon" href="#" id="c27Astro"><div class="hbg" style="background-image:url(../img/notte.jpg)"></div><span class="hsim">✧</span><span class="hnew c27cs">Coming soon</span><b>Oroscopo astrologico</b><i>Il tuo cielo astrologico 2027, segno per segno.</i><em>In arrivo</em></a>
+    </div>
+   </div>
+   <div id="c27Taro" hidden>
+    <button type="button" class="c27back" id="c27Torna">← Il mio cielo 2027</button>
+    <h3 class="sub3">Oroscopo tarologico 2027</h3>
+    <p class="lead">Nei tarocchi il tempo si legge su due piani. C'è la frequenza collettiva, che nasce dai numeri dell'anno e ci attraversa tutti insieme. Poi c'è la tua frequenza personale, che nasce dalla tua data di nascita e non è uguale a quella di nessun altro. Leggi queste carte come il clima dei prossimi mesi: dentro quel clima, a scegliere sei sempre tu.</p>
+    <div class="tempoBox"><small>L'arcano che governa le frequenze collettive del 2027</small><div class="tArc"><span>XI</span><b>La Forza</b></div><p>Somma le cifre dell'anno: 2+0+2+7 fa 11. Sulla carta c'è una donna che apre la bocca a un leone con le mani, senza armi e senza paura. È la forza gentile, quella che non ha bisogno di alzare la voce per farsi rispettare: accompagna tutti noi per l'intero 2027 e ci chiede di affrontare le paure con pazienza invece di combatterle.</p></div>
+    <div class="c27sez">✦ La tua frequenza personale</div>
+    <div class="tempoBox" id="c27Anno"></div>
+    <h3 class="sub3">I tuoi mesi del 2027</h3>
+    <div class="tMesi" id="c27Mesi"></div>
+    <button class="share" type="button" id="c27Share"><span>✦</span> Condividi il tuo cielo 2027 e tagga <b>@elena_ronzio</b></button>
+    <div class="ctaOro"><div class="coK">✦ Per andare più a fondo</div><h3>La tua Mappa dei Talenti psicogenealogica</h3><p>L'arcano del tuo anno è solo una delle carte che porti con te. Nella tua data di nascita c'è una mappa intera: i talenti, le paure che ti frenano, i desideri profondi e le memorie che arrivano dalla tua famiglia. Nel corso <b>Mappa dei Talenti psicogenealogica</b> impari a calcolarla e a leggerla, per te e per le persone che ami.</p><a class="btnOro" href="https://elenaronzio.socialacademy.com/pages/corso-mappa-dei-talenti" target="_blank" rel="noopener">Scopri la Mappa dei Talenti psicogenealogica ›</a></div>
+   </div>
   </div></section></div>
 <div class="stanza vista" data-st="cielo" hidden><div class="stTop"><a href="#home" data-st="home" class="stBack">← Home</a></div><section class="foto blocco" style="--t:#1c1438" id="s-impronta"><div class="bg" style="background-image:url(../img/sfera.jpg)"></div>
   <div class="wrap">
@@ -2102,25 +2114,61 @@ const MCONS=["", "Scrivi su un foglio l'unica cosa che vuoi avviare e fai il pri
 const GPERS=["","Oggi inizia: fai il primo passo.","Oggi ascolta più di quanto parli.","Oggi crea e prenditi cura di te.","Oggi metti ordine e tieni il punto.","Oggi chiedi un consiglio o regalane uno.","Oggi scegli con il cuore.","Oggi agisci senza esitare.","Oggi sii giusta/o anche con te.","Oggi ritagliati un'ora di silenzio.","Oggi accogli il cambiamento.","Oggi usa la dolcezza ferma.","Oggi guarda la situazione da un altro lato.","Oggi lascia andare una cosa finita.","Oggi rallenta e trova la misura.","Oggi riconosci cosa ti tiene legata/o.","Oggi di' la verità.","Oggi concediti di sperare.","Oggi fidati dell'intuito.","Oggi brilla senza chiedere permesso.","Oggi ascolta la tua chiamata.","Oggi chiudi un cerchio.","Oggi lasciati sorprendere."];
 
 /* ===== IL MIO CIELO 2027 ===== */
-const C27T=[
- ["XII","L'Appeso","Gennaio non ha fretta e non dovresti averla nemmeno tu. L'Appeso sta a testa in giù e da lì vede il mondo come nessun altro lo vede. Se ti sembra che tutto sia fermo, approfittane per guardare le cose da un'altra prospettiva: spesso la risposta arriva proprio quando smetti di inseguirla."],
- ["XIII","L'Arcano senza nome","Febbraio fa pulizia. Quello che è finito, che sia un rapporto, un'abitudine o una vecchia idea di te, chiede di essere lasciato andare per davvero, senza voltarti indietro. Fa un po' paura, lo so. Ma ogni volta che chiudi una porta fai spazio a quello che deve ancora arrivare."],
- ["XIV","La Temperanza","Dopo tanto lasciare, a marzo ci si prende cura. La Temperanza versa l'acqua da un vaso all'altro con calma, senza farne cadere una goccia. Fai lo stesso con te: rallenta, ritrova il tuo ritmo, ricuci un rapporto che ti sta a cuore. È un mese gentile, lasciati coccolare."],
- ["XV","Il Diavolo","Aprile accende il desiderio: ti fa venire voglia di cose, di persone, di emozioni forti. Il Diavolo però ti chiede anche di guardare con onestà cosa ti tiene in trappola. Può essere un'abitudine, una paura, una relazione che ti toglie più di quanto ti dà. Non serve scappare: basta accorgersene per cominciare ad allentare la presa."],
- ["XVI","La Torre","A maggio qualcosa si smuove all'improvviso. Una notizia, una verità che viene a galla, un muro che crolla. Se senti tremare la terra sotto i piedi, respira: cade soltanto quello che non stava più in piedi da solo. E dalle crepe, vedrai, entra tantissima luce."],
- ["XVII","La Stella","Giugno porta pace. Dopo gli scossoni arriva finalmente la calma e torni a sentirti a casa nella tua pelle. La Stella versa acqua sulla terra senza paura di restare senza: è il mese per fidarti di nuovo, esprimere un desiderio e ricominciare a credere in te."],
- ["XVIII","La Luna","Luglio ci porta nel mondo dei sogni e delle emozioni. Qualcosa può sembrare confuso e di notte le paure si fanno più grandi. Non devi capire tutto subito: ascolta l'intuito, scrivi i tuoi sogni e lascia che le cose si chiariscano con il tempo."],
- ["XIX","Il Sole","Agosto è luce piena. Dopo le nebbie di luglio torna la chiarezza e torna la voglia di stare insieme, di ridere, di farti vedere per quello che sei. È il mese della gioia semplice: goditela senza sensi di colpa."],
- ["XX","Il Giudizio","Settembre suona la sveglia. Senti dentro una chiamata, qualcosa che ti chiede di rinascere e di fare la scelta che rimandi da tempo. È il momento di rispondere finalmente di sì a quella voce."],
- ["XXI","Il Mondo","Ottobre chiude un cerchio. Raccogli quello che hai seminato in questi mesi e ti accorgi di quanta strada hai fatto. Fermati a guardarla e ringrazia: ogni passo è stato tuo."],
- ["XXII","Il Matto","Novembre ha il passo leggero del Matto: zaino in spalla e via, verso qualcosa di nuovo. Non hai bisogno di avere tutto chiaro per partire. Fidati, sorridi e lasciati sorprendere dalla strada."],
- ["V","Il Papa","Dicembre ci riporta a casa, alle radici e alle persone che contano. Il Papa è il maestro che ascolta e consiglia: è il mese per chiedere un consiglio a chi stimi e per regalarne uno a chi ti cerca. Chiudi l'anno con gratitudine."]];
+const C27A=["",
+"Un anno di inizi. Il Mago ha sul tavolo tutti gli strumenti che gli servono e ti dice che anche tu li hai già: talenti, idee, mani capaci. Nel 2027 conta il primo passo, anche piccolo. Comincia quello che rimandi da tempo e impara facendo.",
+"Un anno di silenzio fertile. La Papessa custodisce un libro aperto: è il tempo di studiare, osservare e ascoltare l'intuito prima di agire. Quello che maturi dentro di te quest'anno darà frutti grandi più avanti. Fidati di ciò che senti anche quando non sai spiegarlo.",
+"Un anno di fioritura. L'Imperatrice è creatività, bellezza ed espressione: quello che hai seminato comincia a crescere e chiede di essere mostrato. Parla, crea, fatti vedere. È un anno buono per i progetti che ti stanno a cuore e per prenderti cura del tuo corpo e del tuo piacere.",
+"Un anno di fondamenta. L'Imperatore costruisce con pazienza e mette ordine in soldi, casa, lavoro e confini. Ti chiede di prendere in mano la tua vita con un'autorità gentile e di dare una struttura solida ai tuoi sogni. Quello che costruisci quest'anno ti terrà in piedi a lungo.",
+"Un anno di insegnamenti. Il Papa è il ponte tra ciò che sai e ciò che puoi trasmettere: incontrerai persone che ti guidano e momenti in cui sarai tu a guidare. È l'anno giusto per formarti, per approfondire una strada e per condividere quello che hai imparato.",
+"Un anno di scelte del cuore. Gli Amanti ti mettono davanti a un bivio e ti chiedono di scegliere ciò che ami davvero, nelle relazioni e nella vita. Le scelte fatte solo per dovere quest'anno pesano il doppio. Ascolta cosa ti fa vibrare e scegli da lì.",
+"Un anno di movimento. Il Carro avanza deciso e porta conquiste, viaggi e traguardi. Hai l'energia per andare lontano se tieni salde le redini e sai dove vuoi arrivare. Metti un obiettivo chiaro davanti a te e parti.",
+"Un anno di equilibrio e di verità. La Giustizia pesa le cose con onestà: quello che hai dato torna e quello che non funziona chiede di essere sistemato. È il momento di contratti, decisioni lucide e conti in ordine, anche con te stessa/o.",
+"Un anno per tornare a te. L'Eremita cammina con la sua lanterna e cerca la luce dentro di sé. Avrai bisogno di più silenzio, di meno rumore e di tempo per capire cosa conta davvero. Concediti questo ritorno a casa senza sensi di colpa.",
+"Un anno di svolte. La Ruota gira e porta cambiamenti, occasioni e incontri inattesi. Alcune cose arrivano senza che tu le cerchi: il segreto è salire sulla ruota quando passa e lasciare andare ciò che ha finito il suo giro.",
+"Un anno di potere gentile. La Forza ti chiede di domare le tue paure senza combatterle, con pazienza e con amore. Hai più risorse di quanto credi: usale per affrontare ciò che hai sempre evitato. Quest'anno scopri quanto sei capace di reggere.",
+"Un anno di pausa e di sguardo nuovo. L'Appeso sembra fermo e intanto vede il mondo da un'altra angolazione. Alcune cose andranno più lente del previsto: approfittane per lasciar maturare le idee e per cambiare prospettiva su ciò che ti blocca.",
+"Un anno di trasformazione profonda. L'Arcano senza nome taglia ciò che è secco per fare spazio al nuovo. Qualcosa finisce e va bene così. Lascia andare senza trattenere: dalla terra liberata nasce una vita più vera.",
+"Un anno di guarigione e di equilibrio. La Temperanza mescola con calma le acque della vita: emozioni, rapporti, ritmi. È un anno per curarti, ritrovare armonia e ricucire legami. Tutto procede con dolcezza, senza strappi.",
+"Un anno di passione e di potere personale. Il Diavolo accende desiderio, creatività, magnetismo e ambizione. Ti chiede anche di guardare con onestà cosa ti tiene in trappola: abitudini, dipendenze, relazioni. Riconoscerle è il primo passo per riprenderti la tua libertà.",
+"Un anno di liberazione. La Torre fa crollare ciò che era costruito su basi fragili e apre le finestre a una luce nuova. Possono arrivare scossoni, verità improvvise, cambiamenti che non avevi previsto. Quello che resta in piedi dopo è davvero tuo.",
+"Un anno di speranza e di ispirazione. La Stella versa acqua sulla terra con fiducia: è il tempo per credere di nuovo nei tuoi sogni, per mostrarti per come sei e per lasciarti guidare dalla tua stella. Le cose arrivano quando smetti di forzarle.",
+"Un anno di intuito e di emozioni profonde. La Luna ti porta nel mondo dei sogni e della memoria. Alcune cose sembreranno confuse prima di chiarirsi: affidati alle sensazioni di pancia, scrivi i sogni e ascolta le emozioni senza averne paura.",
+"Un anno di luce. Il Sole porta gioia, chiarezza, successo e relazioni sincere. È il momento di farti vedere, di goderti le cose belle e di condividerle con chi ami. Quello che fai con il cuore quest'anno brilla.",
+"Un anno di risveglio. Il Giudizio suona la tromba e ti chiama a rinascere: una vocazione, una scelta rimandata, una parte di te che chiede di uscire. Rispondi a quella chiamata. È l'anno in cui diventi ciò che sei sempre stata/o.",
+"Un anno di compimento. Il Mondo chiude un grande ciclo e ti mostra quanta strada hai fatto. Arrivano riconoscimenti, traguardi e un senso di pienezza. Celebra quello che hai costruito e preparati a un nuovo inizio, ancora più grande.",
+"Un anno di libertà. Il Matto parte con lo zaino in spalla verso l'ignoto, leggero e curioso. Nel 2027 ti chiede di fidarti della vita, di uscire dagli schemi e di dire sì all'avventura. Non serve avere tutto chiaro per cominciare."];
+const C27M=["",
+"Un mese per cominciare. Hai già quello che ti serve: scegli un'idea e falle fare il primo passo, anche se non è perfetto.",
+"Un mese di ascolto. Rallenta, leggi, osserva: le risposte arrivano più dal silenzio che dalle chiacchiere.",
+"Un mese creativo e fertile. Esprimiti, fatti vedere e dedica tempo alla bellezza: ogni cosa che crei ti restituisce energia.",
+"Un mese per mettere ordine. Conti, spazi, confini: dai una struttura alle cose e sentirai il terreno più solido sotto i piedi.",
+"Un mese di incontri che insegnano. Chiedi consiglio a chi stimi e condividi quello che sai: la conoscenza circola e torna moltiplicata.",
+"Un mese di scelte. Il cuore ti mette davanti a due strade: ascolta cosa desideri davvero e lascia stare quello che dovresti volere.",
+"Un mese di azione. Le cose si muovono: fissa un obiettivo preciso e vai, con le redini ben salde in mano.",
+"Un mese di equilibrio. Sistema ciò che è in sospeso, chiudi pratiche e conti e sii giusta/o anche con te stessa/o.",
+"Un mese per te. Ritagliati momenti di silenzio e di solitudine buona: la luce che cerchi è già dentro di te.",
+"Un mese di svolte. Qualcosa cambia all'improvviso: cogli le occasioni che passano e lascia andare ciò che ha finito il suo giro.",
+"Un mese di coraggio dolce. Affronta una paura con pazienza e tenerezza: scoprirai che sei più forte di quanto pensavi.",
+"Un mese di pausa. Se tutto rallenta non forzare: guarda la situazione da un'altra prospettiva e la soluzione arriva.",
+"Un mese di tagli netti. Lascia andare ciò che è finito senza voltarti indietro: stai facendo spazio al nuovo.",
+"Un mese di cura. Ritrova il tuo ritmo, ricuci un rapporto e trattati con la stessa dolcezza che riservi agli altri.",
+"Un mese di desiderio. Senti forte la passione: usala per creare e guarda con onestà cosa invece ti tiene in trappola.",
+"Un mese di scossoni. Qualcosa crolla o viene a galla: respira, cade solo ciò che non reggeva più e dalle crepe entra luce.",
+"Un mese di speranza. Torna la fiducia: esprimi un desiderio, coltiva i tuoi sogni e lasciati guidare dall'ispirazione.",
+"Un mese di sogni e di emozioni. Qualcosa sembra confuso: ascolta l'intuito, annota i sogni e dai tempo alle cose di chiarirsi.",
+"Un mese di luce. Gioia, chiarezza, amicizie sincere: goditi i momenti belli e condividili con chi ami.",
+"Un mese di risveglio. Senti una chiamata dentro: è il momento di rispondere e di fare la scelta che rimandi.",
+"Un mese di compimento. Chiudi un cerchio, raccogli i frutti e celebra la strada che hai fatto.",
+"Un mese di libertà. Esci dagli schemi, di' sì a un invito inatteso e lasciati sorprendere dalla strada."];
 function cielo27(d,m,y){try{
  const A=2027,annoP=red(sd(String(d)+String(m)+A)),meseP=mm=>red(annoP+mm);
- document.getElementById('c27Anno').innerHTML=`<small>Il tuo arcano del 2027</small><div class="tArc"><span>${ROM[annoP]}</span><b>${ARC[annoP]}</b></div><p>${ANNO[annoP]}</p>`;
- document.getElementById('c27Mesi').innerHTML=MESI.map((n,i)=>{const k=meseP(i+1);return `<div class="tM"><b>${n}</b><span>${ROM[k]} · ${ARC[k]}</span><p class="tmT">${MESE[k]}</p><p class="tmC"><b>✦ Consiglio</b> ${MCONS[k]}</p></div>`}).join('');
- document.getElementById('c27Tutti').innerHTML=MESI.map((n,i)=>`<div class="tM"><b>${n}</b><span>${C27T[i][0]} · ${C27T[i][1]}</span><p class="tmT">${C27T[i][2]}</p></div>`).join('');
+ document.getElementById('c27Anno').innerHTML=`<small>Il tuo arcano personale del 2027</small><div class="tArc"><span>${ROM[annoP]}</span><b>${ARC[annoP]}</b></div><p>${C27A[annoP]}</p>`;
+ document.getElementById('c27Mesi').innerHTML=MESI.map((n,i)=>{const k=meseP(i+1);return `<div class="tM"><b>${n}</b><span>${ROM[k]} · ${ARC[k]}</span><p class="tmT">${C27M[k]}</p><p class="tmC"><b>✦ Consiglio</b> ${MCONS[k]}</p></div>`}).join('');
  const sh=document.getElementById('c27Share');sh.onclick=()=>{const t='Il mio cielo 2027 è '+ROM[annoP]+' '+ARC[annoP]+' ✧ Scopri il tuo nell\'app gratuita Anima Mundi di @elena_ronzio';if(navigator.share)navigator.share({text:t}).catch(()=>{});else{try{navigator.clipboard.writeText(t);sh.innerHTML='<span>✦</span> Testo copiato: incollalo nelle tue storie'}catch(e){}}};
+ const H=document.getElementById('c27Home'),T=document.getElementById('c27Taro');
+ document.getElementById('c27ApriTaro').onclick=e=>{e.preventDefault();H.hidden=true;T.hidden=false;document.getElementById('s-cielo27').scrollIntoView()};
+ document.getElementById('c27Torna').onclick=()=>{T.hidden=true;H.hidden=false;scrollTo(0,0)};
+ document.getElementById('c27Astro').onclick=e=>e.preventDefault();
 }catch(e){}}
 function tempo(d,m,y){const oggi=new Date(),Y=oggi.getFullYear(),M=oggi.getMonth()+1;
  const annoP=a=>red(sd(String(d)+String(m)+a)),meseP=(a,mm)=>red(annoP(a)+mm),giornoP=(a,mm,gg)=>red(meseP(a,mm)+gg);
