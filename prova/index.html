@@ -817,6 +817,11 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 body .c27foto{position:relative;height:210px;margin:-26px -20px 16px;border-radius:20px 20px 0 0;background-size:cover;background-position:center}
 body .c27foto::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(11,17,40,0) 40%,#1b2350 100%)}
 body .c27foto .c27sym{top:auto;bottom:-6px;z-index:2;width:48px;height:48px;font-size:24px}
+body .c27mappa{margin:18px 0 0;padding:18px 16px 16px;border-radius:16px;background:linear-gradient(160deg,rgba(201,168,76,.28),rgba(201,168,76,.08));border:1.5px solid #f3d38a;text-align:center;box-shadow:0 0 22px rgba(255,215,94,.25)}
+body .c27mappa small{font:600 10.5px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#ffd75e}
+body .c27mappa h4{font:400 23px/1.15 'Instrument Serif',serif;color:#fff;margin:6px 0 8px}
+body .c27mappa p{font:400 14px/1.55 Inter,sans-serif;margin:0 0 14px;color:#ece6d8}
+body .c27mappa .btnOro{display:inline-block}
 .L27 .c27big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 6px}
 .L27 .c27tile,.L27 .c27mt{font-family:inherit;cursor:pointer;text-align:center;color:#ece6d8;border:1.5px solid rgba(243,211,138,.7);border-radius:18px;background:linear-gradient(160deg,rgba(40,48,92,.92),rgba(11,17,40,.95));box-shadow:0 10px 26px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;gap:4px}
 .L27 .c27tile{padding:16px 10px 14px}
@@ -2167,7 +2172,8 @@ function cielo27(d,m,y){try{
  const A=2027,annoP=red(sd(String(d)+String(m)+A)),meseP=mm=>red(annoP+mm),cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
  const det=document.getElementById('c27Det');if(det.parentNode!==document.body)document.body.appendChild(det);const dc=document.getElementById('c27DetC');
  const sez=(t,x)=>`<div class="c27s"><h4>${t}</h4><p>${x}</p></div>`;
- const apri=h=>{dc.innerHTML=h;det.hidden=false;det.scrollTop=0;document.body.style.overflow='hidden'};
+ const MAPPA=`<div class="c27mappa"><small>✦ Per andare più a fondo</small><h4>Questo arcano è solo una delle tue carte</h4><p>Nella tua data di nascita c'è una mappa intera: i talenti che porti, le paure che ti frenano e le memorie che arrivano dalla tua famiglia. Con la <b>Mappa dei Talenti psicogenealogica</b> impari a leggerla tutta.</p><a class="btnOro" href="https://elenaronzio.socialacademy.com/pages/corso-mappa-dei-talenti" target="_blank" rel="noopener">Scopri la Mappa dei Talenti ›</a></div>`;
+ const apri=h=>{dc.innerHTML=h+MAPPA;det.hidden=false;det.scrollTop=0;document.body.style.overflow='hidden'};
  const chiudi=()=>{det.hidden=true;document.body.style.overflow=''};
  document.getElementById('c27X').onclick=chiudi;det.onclick=e=>{if(e.target===det)chiudi()};
  const SYM=['','∞','☽','♀','♔','✚','♡','♞','⚖','✵','☸','♌','☋','♄','♒','♑','ϟ','★','☾','☉','✺','⊕','◯'].map(x=>x?x+'\uFE0E':x);
